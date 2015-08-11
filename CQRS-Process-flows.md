@@ -9,21 +9,21 @@ This article will discuss the idea of having a micro service based event driven 
 ##Diagram
 ![Process flow](https://raw.githubusercontent.com/cdmdotnet/CQRS/master/wiki/Process-flow.png)
 
-##Step 1 - A.P.I. - Call made
+###Step 1 - A.P.I. - Call made
 
-##Step 2 - A.P.I. - Request authorised
+###Step 2 - A.P.I. - Request authorised
 
-##Step 3 - A.P.I. - Create service request
+###Step 3 - A.P.I. - Create service request
 
-##Step 4 - A.P.I. - Send service request to service layer
+###Step 4 - A.P.I. - Send service request to service layer
 Maybe via WCF.
 
-##Step 5 - Service Layer - Create new command
+###Step 5 - Service Layer - Create new command
 
-##Step 6 - Service Layer - Publish command
+###Step 6 - Service Layer - Publish command
 Send the command to the command bus.
 
-##Step 7 - Domain - Create command handler
+###Step 7 - Domain - Create command handler
 The command is received from the command bus.
 The corresponding command handler (only one can exist) is instantiated to handle the command
 The command is passed into the command handler for processing
