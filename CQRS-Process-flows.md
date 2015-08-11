@@ -24,6 +24,6 @@ Maybe via WCF.
 Send the command to the command bus.
 
 ###Step 7 - Domain - Create command handler
-The command is received from the command bus.
-The corresponding command handler (only one can exist) is instantiated to handle the command
-The command is passed into the command handler for processing
+* The command is received from the command bus. 
+* The corresponding command handler (only one can exist) is instantiated to handle the command. 
+* The command is passed into the command handler for processing. 
