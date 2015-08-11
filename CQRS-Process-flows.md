@@ -36,3 +36,26 @@ Maybe via WCF.
 
 ###Step 10 - Domain - Rehydrate aggregate
 * If the command is intended to change the state of an instance of an existing aggregate, the aggregate is rehydrated.
+
+###Step 11 - Domain - Apply command
+* The command is applied. Business logic and rules are evaluated, **state is not changed**.
+
+###Step 11.1 - Domain - Create new event
+* Depending on the work flow taken based on your business logic and the commands values, one or more events are created.
+
+###Step 12 - Domain - Publish event
+* Send the event to the event bus.
+
+###Step 12.1 - Domain - Apply event to aggregate
+* The event is applied to the aggregate, here the state if the aggregate is finally updated.
+
+###Step 13 - Domain - Create event handler(s)
+* The event is received from the event bus. 
+* The corresponding event handler(s) are instantiated to handle the event. 
+* The event is passed into each event handler for processing. 
+
+###Step 14 - Domain - Apply event
+* Such as updating a projection.
+
+###Step 14.1 - Domain Edge - Republish event to an external system
+* Such as publishing to front-end client via web-sockets.
