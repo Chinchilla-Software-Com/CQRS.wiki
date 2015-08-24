@@ -28,7 +28,7 @@ The outer most layer, holding component 12 is the API layer.
 
 Here all business logic exists. These are considered private or internal visible within your business, or in a simple read/write model, these are the write operations.
 
-#### 2 Events Entities and Projects
+#### 2 Events, Entities and Projections
 
 Here all shared components exists. These are considered public or externally visible, or in a simple read/write model, these are the read operations.
 
@@ -44,10 +44,20 @@ Here all shared components exists. These are considered public or externally vis
 
 #### 8 Repositories
 
+Provides based CRUD operators for projections.
+
 #### 9 Projection Builders
+
+These are event handlers (7) solely focused on creating, updating and deleting projections (2).
 
 #### 10 Query Strategies
 
+An abstracted way to build domain projection, business logic based queries. Think LINQ.... but more business logic orientated and completed technology independent.
+
 #### 11 Query Strategy Builders
 
+Converts query strategies into projection queries
+
 #### 12 API Services
+
+The API services generally create commands (1) and send them to the command bus (5), as well as execute projection queries in repositories (8) by creating query strategies (10) and converting them into queries via query strategy builders (11).
