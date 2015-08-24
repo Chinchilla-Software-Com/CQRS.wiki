@@ -24,7 +24,7 @@ The outer most layer, holding component 12 is the API layer.
 
 ### Components
 
-#### 1 Commands and Aggregates
+#### 1 Commands, Command Handlers and Aggregates
 
 Here all business logic exists. These are considered private or internal visible within your business, or in a simple read/write model, these are the write operations.
 
@@ -34,9 +34,15 @@ Here all shared components exists. These are considered public or externally vis
 
 #### 3 Event Bus
 
+Distributes events (2) to event handlers (7) and projection builders (9)
+
 #### 4 Event Store
 
+Used to re-hydrate aggregates and the source of event reply for event handlers (7) and projection builders (9).
+
 #### 5 Command Bus
+
+Distributes commands (1) to command handlers (1)
 
 #### 6 Data and Read Stores
 
