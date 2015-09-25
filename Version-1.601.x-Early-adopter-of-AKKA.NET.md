@@ -1,3 +1,5 @@
+![AKKA.NET](http://getakka.net/images/akkalogo.png)
+
 Starting from version 1.601 CQRS will now have support for using [AKKA.NET](AKKA.NET). This isn't to say you HAVE to use [AKKA.NET](AKKA.NET), just that it's an option for event and command handlers.
 
 We're starting with event handlers first, then we'll slow roll out support for command handlers as they're a little trickier with the Event Store.
