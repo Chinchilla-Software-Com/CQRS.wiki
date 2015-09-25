@@ -4,7 +4,7 @@ Starting from version 1.601 CQRS will now have support for using [AKKA.NET](AKKA
 
 We're starting with event handlers first, then we'll slow roll out support for command handlers as they're a little trickier with the Event Store.
 
-Most of this support will be in the UML models. To enable [AKKA.NET](AKKA.NET) just update the Cqrs.Modelling package, go to your **Domain** node and look for the two new options:
+Most of this support will be in the UML models. To enable [AKKA.NET](AKKA.NET) just update the Cqrs.Modelling package, go to your **Domain** node,  and look for the two new options on the **Domain** *Stereotype*:
 * CommandHandlerTechnology
 * EventHandlerTechnology
 
