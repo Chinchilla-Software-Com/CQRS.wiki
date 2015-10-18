@@ -2,6 +2,34 @@ Here are some things to note:
 * Any setting name in _italics_ is optional and not required.
 * Any setting with a default value is inherently optional, but still essentially required from a coding sense.
 
+## Greg Youngs EventStore Module Settings
+
+**Setting Name:** Cqrs.EventStoreIp  
+**Purpose:** The IP address of the EventStore to use.  
+**Default Value:** 127.0.0.1
+
+**Setting Name:** Cqrs.EventStorePort  
+**Purpose:** The port the EventStore is listening on.  
+**Default Value:** 1113
+
+**Setting Name:** Cqrs.EventStoreClientName  
+**Purpose:** The name of the application (or instance/process/server name) connecting to the EventStore for debugging purposes.  
+**Default Value:** Cqrs Default Client
+
+**Setting Name:** Cqrs.EventStoreConnectionLogStreamName  
+**Purpose:** The name of the log stream to use.  
+**Default Value:** EventStore Connection Log Stream
+
+## MongoDB Data Store Module Settings
+
+**Setting Name:** CqrsMongoDb  
+**Purpose:** The connection string of the database to connect to.  
+**Default Value:**
+
+**Setting Name:** CqrsMongoDbDatabaseName  
+**Purpose:** The name of the database in Azure DocumentDB to use for the **data store**  
+**Default Value:**
+
 ## Azure Service Bus Module Settings
 ### Command Bus Settings
 
@@ -81,5 +109,5 @@ Here are some things to note:
 **Default Value:** CqrsStore
 
 **Setting Name:** Cqrs.Azure.DocumentDb.CollectionName  
-**Purpose:** The name of the collect in the above database in Azure DocumentDB to use for the **data store**  
+**Purpose:** The prefix of the name of the collections in the above database in Azure DocumentDB to use for the **data store**  
 **Default Value:** CqrsDataStore
