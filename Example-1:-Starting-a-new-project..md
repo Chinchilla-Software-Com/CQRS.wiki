@@ -14,3 +14,7 @@ If you navigate to the "Domain" node and open the "Properties" dialog you will s
 framework components.
 
 ![](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Example-1-Step-1-1.png)
+
+### At this point you should be able to compile the solution and run the sample website seeing the below simple message.
+
+![](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Example-1-Step-1-1.png)
