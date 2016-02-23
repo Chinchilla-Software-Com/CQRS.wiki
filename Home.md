@@ -1,5 +1,16 @@
-Welcome to the CQRS wiki!
+# What is CS-CQRS?
 
-The wiki is a work in-progress but will be populated with guidelines and documentation as quickly as we can draft it out.
+## A scalable, distributed real-time platform
+We believe you shouldn't have to write your code. You should write your logic.
 
-Contributions are welcome, but please be aware that much of this will be in a draft state as we try to get the main concepts down and padded out later on.
+Most of the time, that's because we are using the wrong tools and the wrong level of abstraction. CS-CQRS is here to change that.
+Many people are more visual. They can respond well to a diagram. And yet we right epic novels trying to communicate our intent.
+
+So if you can draw a diagram illistrating what you want your logic to do, then you shouldn't need to code it. To archieve this we've raised the abstraction levels and providing a better platform to build scalable, resilient and responsive applications.
+
+CS-CQRS is Open Source and available under the [Apache 2 License](http://www.apache.org/licenses/LICENSE-2.0) -- [explained in plain english here](https://www.tldrlegal.com/l/apache2).
+
+Download from https://github.com/Chinchilla-Software-Com/CQRS.
+
+Commercial Support
+CS-CQRS is supported by Chinchilla Software, the company making distributed, realtime computing easy for .NET developers.
