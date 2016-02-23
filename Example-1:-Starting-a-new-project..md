@@ -85,6 +85,6 @@ Replace the `internal static void RegisterServices(IKernel kernel)` method with 
 			// Tell ASP.NET MVC 3 to use our Ninject DI Container 
 			DependencyResolver.SetResolver(new NinjectDependencyResolver(kernel));
 
-, you should be able to compile the solution and run the sample website again.
+You should be able to compile the solution and run the sample website again. Nothing will have changed visually, but the core of the Cqrs platform is now running.
 
 ![](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Example-1-Step-1-3.png)
