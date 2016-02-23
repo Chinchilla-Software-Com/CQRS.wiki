@@ -19,3 +19,9 @@ framework components.
 At this point you should be able to compile the solution and run the sample website seeing the below simple message.
 
 ![](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Example-1-Step-1-2.png)
+
+### Generate
+Right click on the root level node in the UML Model Explorer and select "Generate Code". This will automatically generate all the core level code necessary for you. No need to mash a keyboard to code things that should be done for you. Here is where you will see how using this platform will save you hours of work.
+Once the code generate is completed, you should be able to compile the solution and run the sample website again.
+
+![](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Example-1-Step-1-3.png)
