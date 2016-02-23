@@ -1,8 +1,11 @@
-Our example project is an ATM machine. This example will allow you to view your accounts and withdraw money. All rather simple.
+Our example project for the tutorial series is a bank teller and ATM machine. This sample project will allow you to create an account with a teller, view your accounts and withdraw money from the ATM. All rather simple.
 
 To start:
 ### Check out the code and navigate to the /Step 1 folder.
 ### Install Visual Studio Requirements
+
+Please note that if you do not have a version of Visual Studio compatible with the Modeling SDK mentioned below, you can still use the Cqrs framework, however you won't have the Visual Studio graphical interface, and more code will have to be written by hand. For the sake of this tutorial we are demonstrating how the whole platform can save you time, so the Visual Studio graphical interface will be heavily used. Everything still ends up as c-sharp code, so you can still write the code by hand and look to the code from the next step in the tutorial.
+
 Ensure you have a version of Visual Studio that supports UML Class diagrams (see https://msdn.microsoft.com/en-us/library/hh871439.aspx#VersionSupport). If your version is not supported you cannot use the graphical interface for defining your models and must write all the code by hand.
 
 Ensure you have the Modeling SDK for Microsoft Visual Studio installed (see https://www.microsoft.com/en-us/download/details.aspx?id=48148)
