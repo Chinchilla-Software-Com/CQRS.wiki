@@ -29,7 +29,7 @@ Add the following namespace
 `using MyCompany.MyProject.Domain.Configuration;`
 
 Replace the `internal static void RegisterServices(IKernel kernel)` method with the following content:
-`
+
 			Cqrs.Ninject.Configuration.NinjectDependencyResolver.ModulesToLoad.Clear();
 
 			// Core Module
@@ -46,7 +46,7 @@ Replace the `internal static void RegisterServices(IKernel kernel)` method with 
 
 			// Tell ASP.NET MVC 3 to use our Ninject DI Container 
 			DependencyResolver.SetResolver(new NinjectDependencyResolver(kernel));
-`
+
 , you should be able to compile the solution and run the sample website again.
 
 ![](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Example-1-Step-1-3.png)
