@@ -24,12 +24,15 @@ At this point you should be able to compile the solution and run the sample webs
 Right click on the root level node in the UML Model Explorer and select "Generate Code". This will automatically generate all the core level code necessary for you. No need to mash a keyboard to code things that should be done for you. Here is where you will see how using this platform will save you hours of work.
 
 ![](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Example-1-Step-1-3.png)
+
 ![](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Example-1-Step-1-4.png)
 
 ### Configuration Updating
 
 Once the code generate is completed:
+
 Navigate to the `\MyCompany.MyProject.Domain.Ninject\MyCompany\MyProject\Configuration` folder
+
 Create a new class `BaseModule` and include the following code to complete the `Ninject` configuration (later we'll explain why we leave the final running configuration up to you).
 
 	using cdmdotnet.Logging;
