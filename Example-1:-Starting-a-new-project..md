@@ -22,6 +22,31 @@ At this point you should be able to compile the solution and run the sample webs
 
 ### Generate
 Right click on the root level node in the UML Model Explorer and select "Generate Code". This will automatically generate all the core level code necessary for you. No need to mash a keyboard to code things that should be done for you. Here is where you will see how using this platform will save you hours of work.
-Once the code generate is completed, you should be able to compile the solution and run the sample website again.
+
+### Configuration Updating
+Once the code generate is completed, navigate to the MyCompany.MyProject.Web.Mvc\App_Start\NinjectWebCommon.cs file.
+Add the following namespace
+`using MyCompany.MyProject.Domain.Configuration;`
+
+Replace the `internal static void RegisterServices(IKernel kernel)` method with the following content:
+`
+			Cqrs.Ninject.Configuration.NinjectDependencyResolver.ModulesToLoad.Clear();
+
+			// Core Module
+			Cqrs.Ninject.Configuration.NinjectDependencyResolver.ModulesToLoad.Add(new CqrsModule<ISingleSignOnToken, SingleSignOnTokenValueHelper>());
+			// Event Store Module
+			Cqrs.Ninject.Configuration.NinjectDependencyResolver.ModulesToLoad.Add(new InProcessEventStoreModule<ISingleSignOnToken>());
+			// Command Bus Module
+			Cqrs.Ninject.Configuration.NinjectDependencyResolver.ModulesToLoad.Add(new InProcessCommandBusModule<ISingleSignOnToken>());
+			// Event Bus Module
+			Cqrs.Ninject.Configuration.NinjectDependencyResolver.ModulesToLoad.Add(new InProcessEventBusModule<ISingleSignOnToken>());
+			// Domain Core Module
+			Cqrs.Ninject.Configuration.NinjectDependencyResolver.ModulesToLoad.Add(new DomainNinjectModule());
+			Cqrs.Ninject.Configuration.NinjectDependencyResolver.Start(kernel, true);
+
+			// Tell ASP.NET MVC 3 to use our Ninject DI Container 
+			DependencyResolver.SetResolver(new NinjectDependencyResolver(kernel));
+`
+, you should be able to compile the solution and run the sample website again.
 
 ![](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Example-1-Step-1-3.png)
