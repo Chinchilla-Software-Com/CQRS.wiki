@@ -1,0 +1,14 @@
+Our example project is an ATM machine. This example will allow you to view your accounts and withdraw money. All rather simple.
+
+To start:
+### Check out the code and navigate to the /Step 1 folder.
+### Install Visual Studio Requirements
+Ensure you have a version of Visual Studio that supports UML Class diagrams (see https://msdn.microsoft.com/en-us/library/hh871439.aspx#VersionSupport). If your version is not supported you cannot use the graphical interface for defining your models and must write all the code by hand.
+
+Ensure you have the Modeling SDK for Microsoft Visual Studio installed (see https://www.microsoft.com/en-us/download/details.aspx?id=48148)
+
+### Open the MyCompany.MyProject.sln solution.
+Locate the UML Model Explorer. Here you will see three nodes, Cqrs, MyCompany and System. Cqrs and System are models mapping to .net framework requirements and the core Cqrs package requirements. Inside the MyCompany node you will find a MyProject node. At this point you should be able to visualise how these match to recommended conventions for namespacing your code. Changing the names of these node will change the namespaces of all the generated code.
+
+If you navigate to the "Domain" node and open the "Properties" dialog you will see the "Domain" stereotype has been applied. Expanding this stereotype will show you several configuration options that will be applied to all domain code. For the sake of this example we will be using an in-process persistence layer (i.e. no database) and the standard built-in 
+framework components.
