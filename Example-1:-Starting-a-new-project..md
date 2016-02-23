@@ -12,3 +12,5 @@ Locate the UML Model Explorer. Here you will see three nodes, Cqrs, MyCompany an
 
 If you navigate to the "Domain" node and open the "Properties" dialog you will see the "Domain" stereotype has been applied. Expanding this stereotype will show you several configuration options that will be applied to all domain code. For the sake of this example we will be using an in-process persistence layer (i.e. no database) and the standard built-in 
 framework components.
+
+![](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Example-1-Step-1-1.png)
