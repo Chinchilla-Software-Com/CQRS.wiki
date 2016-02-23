@@ -10,7 +10,7 @@ So if you can draw a diagram illistrating what you want your logic to do, then y
 
 CS-CQRS is Open Source and available under the [Apache 2 License](http://www.apache.org/licenses/LICENSE-2.0) -- [explained in plain english here](https://www.tldrlegal.com/l/apache2).
 
-Download from https://github.com/Chinchilla-Software-Com/CQRS.
+Download the source from https://github.com/Chinchilla-Software-Com/CQRS or started with the [nuget packages](nuget-packages).
 
 Commercial Support
 CS-CQRS is supported by Chinchilla Software, the company making distributed, realtime computing easy for .NET developers.
