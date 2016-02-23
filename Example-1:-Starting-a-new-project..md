@@ -24,13 +24,51 @@ At this point you should be able to compile the solution and run the sample webs
 Right click on the root level node in the UML Model Explorer and select "Generate Code". This will automatically generate all the core level code necessary for you. No need to mash a keyboard to code things that should be done for you. Here is where you will see how using this platform will save you hours of work.
 
 ### Configuration Updating
-Once the code generate is completed, navigate to the MyCompany.MyProject.Web.Mvc\App_Start\NinjectWebCommon.cs file.
-Add the following namespace
-`using MyCompany.MyProject.Domain.Configuration;`
+Once the code generate is completed:
+Navigate to the `\MyCompany.MyProject.Domain.Ninject\MyCompany\MyProject\Configuration` folder
+Create a new class `BaseModule` and include the following code to complete the `Ninject` configuration (later we'll explain why we leave the final running configuration up to you).
+
+	using cdmdotnet.Logging;
+	using cdmdotnet.Logging.Configuration;
+	using Ninject.Modules;
+
+	namespace MyCompany.MyProject.Configuration
+	{
+		public class BaseModule : NinjectModule
+		{
+			public override void Load()
+			{
+				Bind<ILoggerSettings>()
+					.To<LoggerSettingsConfigurationSection>()
+					.InSingletonScope();
+
+				RegisterLogger();
+			}
+
+			/// <summary>
+			/// Register the <see cref="ILogger"/>
+			/// </summary>
+			protected virtual void RegisterLogger()
+			{
+				Kernel.Unbind<ILogger>();
+
+				Bind<ILogger>()
+					.To<ConsoleLogger>()
+					.InSingletonScope();
+			}
+		}
+	}
+
+Next, navigate to the `MyCompany.MyProject.Web.Mvc\App_Start\NinjectWebCommon.cs` file.
+Add the following namespaces
+`MyCompany.MyProject.Domain.Configuration` and `MyCompany.MyProject.Configuration`
 
 Replace the `internal static void RegisterServices(IKernel kernel)` method with the following content:
 
 			Cqrs.Ninject.Configuration.NinjectDependencyResolver.ModulesToLoad.Clear();
+
+			// Base Module
+			Cqrs.Ninject.Configuration.NinjectDependencyResolver.ModulesToLoad.Add(new BaseModule());
 
 			// Core Module
 			Cqrs.Ninject.Configuration.NinjectDependencyResolver.ModulesToLoad.Add(new CqrsModule<ISingleSignOnToken, SingleSignOnTokenValueHelper>());
