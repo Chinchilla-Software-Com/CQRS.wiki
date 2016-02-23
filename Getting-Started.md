@@ -1,3 +1,3 @@
-Getting started with an example,
+Getting started with a tutorial,
 
-Example 1: [Starting a new project](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Example-1:-Starting-a-new-project.).
+Example 1: [Starting a new project](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Starting-a-new-project.).
