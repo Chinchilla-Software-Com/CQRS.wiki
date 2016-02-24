@@ -4,4 +4,11 @@ This tutorial is intended to give an introduction to using CS-CQRS by creating a
 
 This is not going to be a "Hello World" example. Because enterprise grade applications and intelligence engines aren't as simple as displaying the words "Hello" and "World" on-screen, we'll start with some real-world scenarios, then continue to add on to them, eventually building up a whole ATM and teller terminal.
 
+## Tutorials
+
 Tutorial 1: [Starting a new project](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Starting-a-new-project.).
+## Basic Workflow
+
+Here is a workflow diagram showing the basic logic this tutorial will implement.
+
+![My Bank UX Workflows](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/My%20Bank%20ATM%20-%20UX%20Work%20Flows.png)
