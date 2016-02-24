@@ -26,4 +26,4 @@ With this diagram, we have the following improvements:
 * Business rules `Amount < Account Balance`. This is not validation as it requires knowing the state of the Account aggregate.
 * We've also identified that we are crossing two aggregates and show we need an event to command converter.
 
-This isn't a lot more work, but the advantage is that with details this explicit, code can be created for you by Visual Studio. What takes 5 minutes to add into a model, save 15 minutes of coding. In the next tutorial we'll show you how.
+This isn't a lot more work, but the advantage is that with details this explicit, code can be created for you by Visual Studio. What takes 5 minutes to add into a model can save 15 minutes of coding. In the next tutorial we'll show you how.
