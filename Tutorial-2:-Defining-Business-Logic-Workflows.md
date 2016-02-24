@@ -1,0 +1,26 @@
+The single most important part of working with CS-CQRS is to understand what the business rules are that need to be executed.
+
+For our example we have a rather basic UX workflow
+
+![UX workflow](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/My%20Bank%20ATM%20-%20UX%20Work%20Flows.png)
+
+For this step we are going to model the major requirement of the business... withdrawing money from an ATM, since that's the whole point of this system if it were the real world.
+
+### Withdraw Funds
+
+Taking the above UX workflow, the business has identified the below business rules that must be followed.
+
+![Business logic](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/My%20Bank%20ATM%20-%20Withdraw%20Fund%20-%201.png)
+
+### Modelling in a different way
+
+Taking the above business rules workflow diagram and making some adjustments, we can express the same business rules in an explicit way, removing any ambiguities and then identify the necessary aggregates.
+
+![Business logic improved](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/My%20Bank%20ATM%20-%20Withdraw%20Fund%20-%201.png)
+
+With this diagram, we have the following improvements:
+* Events and commands - the core component of CQRS
+* Explicit responses stating error conditions, not "Raise an error"
+* Aggregate boundaries showing context boundaries. If this concept is foreign or new to you, I suggest you read up on Domain Driven Design and the purpose of aggregates.
+* Basic data validation - `Amount > 0`
+* Business rules `Amount < Account Balance`. This is not validation as it requires knowing the state of the Account aggregate.
