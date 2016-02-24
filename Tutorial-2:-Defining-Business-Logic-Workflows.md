@@ -24,6 +24,14 @@ With this diagram, we have the following improvements:
 * Aggregate boundaries showing context boundaries. If this concept is foreign or new to you, I suggest you read up on Domain Driven Design and the purpose of aggregates.
 * Basic data validation - `Amount > 0`
 * Business rules `Amount < Account Balance`. This is not validation as it requires knowing the state of the Account aggregate.
-* We've also identified that we are crossing two aggregates and show we need an event to command converter.
+* We've also identified that we are crossing two aggregates and show we need an ability to do that. This is done via an event to command converter.
+
+![Business logic improved](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/My%20Bank%20ATM%20-%20Withdraw%20Fund%20-%203.png)
+
+Here we've added a new event and command to allow two aggregates to be involved in the same workflow.
+
+If we go one step further we can now apply some naming conventions and improve our [DDD driven DSL](http://www.infoq.com/presentations/ddd-dsl-evans). By having very explicit object names, if you were to print out and put all your workflow diagrams on a wall, you would never have two objects with the same name. Ambiguity removed.
+
+![Business logic improved](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/My%20Bank%20ATM%20-%20Withdraw%20Fund%20-%203.png)
 
 This isn't a lot more work, but the advantage is that with details this explicit, code can be created for you by Visual Studio. What takes 5 minutes to add into a model can save 15 minutes of coding. In the next tutorial we'll show you how.
