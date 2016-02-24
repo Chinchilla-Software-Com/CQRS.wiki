@@ -19,7 +19,7 @@ Taking the above business rules workflow diagram and making some adjustments, we
 ![Business logic improved](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/My%20Bank%20ATM%20-%20Withdraw%20Fund%20-%202.png)
 
 With this diagram, we have the following improvements:
-* Events and commands - the core component of CQRS
+* Events and commands - the core components of CQRS
 * Explicit responses stating error conditions, not "Raise an error"
 * Aggregate boundaries showing context boundaries. If this concept is foreign or new to you, I suggest you read up on Domain Driven Design and the purpose of aggregates.
 * Basic data validation - `Amount > 0`
