@@ -14,3 +14,4 @@ This wiki makes several assumptions about your level of knowledge of what [Comma
 * [Installation](installation)
 * [Getting Started](getting-started)
  * [Tutorial 1: Starting a new project](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Starting-a-new-project.)
+ * [Tutorial 2: Defining Business Logic Workflows](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-2:-Defining-Business-Logic-Workflows)
