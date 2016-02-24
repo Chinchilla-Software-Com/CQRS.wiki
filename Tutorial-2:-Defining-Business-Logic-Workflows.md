@@ -16,7 +16,7 @@ Taking the above UX workflow, the business has identified the below business rul
 
 Taking the above business rules workflow diagram and making some adjustments, we can express the same business rules in an explicit way, removing any ambiguities and then identify the necessary aggregates.
 
-![Business logic improved](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/My%20Bank%20ATM%20-%20Withdraw%20Fund%20-%201.png)
+![Business logic improved](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/My%20Bank%20ATM%20-%20Withdraw%20Fund%20-%202.png)
 
 With this diagram, we have the following improvements:
 * Events and commands - the core component of CQRS
