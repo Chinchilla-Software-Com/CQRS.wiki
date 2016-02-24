@@ -6,7 +6,8 @@ This is not going to be a "Hello World" example. Because enterprise grade applic
 
 ## Tutorials
 
-Tutorial 1: [Starting a new project](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Starting-a-new-project.).
+Tutorial 1: [Starting a new project](Tutorial-1:-Starting-a-new-project.).
+Tutorial 2: [Defining Business Logic Workflows](Tutorial-2:-Defining-Business-Logic-Workflows)
 ## Basic Workflow
 
 Here is a workflow diagram showing the basic logic this tutorial will implement.
