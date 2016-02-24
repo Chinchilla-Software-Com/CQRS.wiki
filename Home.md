@@ -5,6 +5,11 @@ This wiki makes several assumptions about your level of knowledge of what [Comma
 ### Basics
 * [What is CS-CQRS](what-is-cs-cqrs)
 
+### Concepts
+* [Message Distribution](Message-Distribution)
+* [Architecture](CQRS-Architecture)
+* [Process flows](CQRS-Process-flows)
+
 ### Getting into it
 * [Installation](installation)
 * [Getting Started](getting-started)
