@@ -24,3 +24,4 @@ With this diagram, we have the following improvements:
 * Aggregate boundaries showing context boundaries. If this concept is foreign or new to you, I suggest you read up on Domain Driven Design and the purpose of aggregates.
 * Basic data validation - `Amount > 0`
 * Business rules `Amount < Account Balance`. This is not validation as it requires knowing the state of the Account aggregate.
+* We've also identified that we are crossing two aggregates and show we need an event to command converter.
