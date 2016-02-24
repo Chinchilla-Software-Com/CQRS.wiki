@@ -96,3 +96,6 @@ Replace the `internal static void RegisterServices(IKernel kernel)` method with 
 			DependencyResolver.SetResolver(new NinjectDependencyResolver(kernel));
 
 You should be able to compile the solution and run the sample website again. Nothing will have changed visually, but the core of the Cqrs platform is now running.
+
+### Tutorial 2
+You have now completed the first tutorial. Your code is now ready for tutorial 2.
