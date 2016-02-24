@@ -32,6 +32,6 @@ Here we've added a new event and command to allow two aggregates to be involved 
 
 If we go one step further we can now apply some naming conventions and improve our [DDD driven DSL](http://www.infoq.com/presentations/ddd-dsl-evans). By having very explicit object names, if you were to print out and put all your workflow diagrams on a wall, you would never have two objects with the same name. Ambiguity removed.
 
-![Business logic improved](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/My%20Bank%20ATM%20-%20Withdraw%20Fund%20-%203.png)
+![Business logic improved](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/My%20Bank%20ATM%20-%20Withdraw%20Fund%20-%204.png)
 
 This isn't a lot more work, but the advantage is that with details this explicit, code can be created for you by Visual Studio. What takes 5 minutes to add into a model can save 15 minutes of coding. In the next tutorial we'll show you how.
