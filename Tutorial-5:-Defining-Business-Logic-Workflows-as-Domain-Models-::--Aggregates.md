@@ -44,3 +44,5 @@ A `datastore` is the class responsible for persisting `viewstate`, a concept we'
 A `repository` is the class responsible for querying `viewstate`, this follows the standard repository pattern. We'll be needing a `repository` so leave this option enabled.
 
 A `service` is the class responsible for providing a S.O.A. pattern over the command based nature of CQRS systems. This provides a much more family pattern for developers and third parties to work with, such as WCF and WebAPI endpoints. We'll be needing a `service` so leave this option enabled.
+
+![CRUD based properties set to false](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-5-Step-2.png)
