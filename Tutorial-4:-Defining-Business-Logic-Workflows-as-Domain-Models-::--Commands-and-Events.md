@@ -5,6 +5,8 @@ Domain modelling here is the process of taking a workflow diagram and defining a
 
 Since `commands` and `events` are the core of any CQRS system, it's best to start with these two types of objects.
 
+![Business logic improved](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/My%20Bank%20ATM%20-%20Withdraw%20Fund%20-%204.png)
+
 Referring back to our diagram from the previous step, we have two `commands` and four `events`:
 * Commands
   * WithdrawFundsFromAtm
@@ -14,8 +16,6 @@ Referring back to our diagram from the previous step, we have two `commands` and
   * WithdrawValidated
   * WithdrawFailedDueInsufficientFunds
   * WithdrawFundsFromAccountSucceeded
-
-![Business logic improved](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/My%20Bank%20ATM%20-%20Withdraw%20Fund%20-%204.png)
 
 ### To create a command
 * Create classes for each command in the `Command` package. 
