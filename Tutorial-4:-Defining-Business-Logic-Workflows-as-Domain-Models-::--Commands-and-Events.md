@@ -7,7 +7,7 @@ Since `commands` and `events` are the core of any CQRS system, it's best to star
 
 ![Business logic improved](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/My%20Bank%20ATM%20-%20Withdraw%20Fund%20-%204.png)
 
-Referring back to our diagram from the previous step, we have two `commands` and four `events`:
+Referring back to our diagram from step 2, we have two `commands` and four `events`:
 * Commands
   * WithdrawFundsFromAtm
   * WithdrawFundsFromAccount
