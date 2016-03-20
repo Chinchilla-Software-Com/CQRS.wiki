@@ -3,7 +3,7 @@ Domain modelling here is the process of taking a workflow diagram and defining a
 
 ## Aggregates
 
-The core of any domain driven designed software is its `aggregates`. `Aggregates` based on the CQRS platform have methods that respond in-directly to incoming commands, later on we'll discuss how and why they respond indirectly and not directly. `Aggregates` can be thought of as micro-services, or at-least their methods can be. Just looking at our diagram from step 2, you can see how each step is extremely small and light weight, making any operation (box in the diagram) able to be scaled or throttled individually.
+The core of any domain driven designed software is its `aggregates`. `Aggregates` based on the CQRS platform have methods that respond in-directly to incoming commands, later on we'll discuss how and why they respond indirectly and not directly. `Aggregates` can be thought of as micro-services, or at-least their methods can be. Just looking at our diagram from step 2, you can see how each step is extremely small and light weight, making any operation (box in the diagram) able to be scaled or throttled individually. In the case of this tutorial there's little more than a condition check (an if statement), creating an event and sending it. Lots of little operations like this enable your software to operate at `hyper-scale` level.
 
 ![Business logic improved](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/My%20Bank%20ATM%20-%20Withdraw%20Fund%20-%204.png)
 
