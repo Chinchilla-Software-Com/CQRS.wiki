@@ -7,4 +7,13 @@ The first, and sometimes hardest step, in modelling is naming `modules`. `Module
 
 For now we're not going to focus on concepts like authentication or authorisation, but we will create our first `module`. The name of this `module` may change over time and may be broken up into more than one `module` as our model evolves over time. This is to be expected and is normal.
 
-For now we'll create a `module` named `Terminals`. This isn't very imaginative, but it does generically cover our `ATM` and `Teller`. Later on our system might have concepts for applying for and accept loans, 
+For now we'll create a `module` named `Terminals`. This isn't very imaginative, but it does generically cover our `ATM` and `Teller`. Later on our system might have concepts for applying for and accept loans.
+
+### Creating a Module
+
+From Visual Studio, create a new `Package`.
+Name the Package, `Terminals`.
+From the list of `Stereotypes`, apply the `Module` stereotype.
+
+![New Package](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-3-Step-1.png)
+![Module Stereotype](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-3-Step-2.png)
