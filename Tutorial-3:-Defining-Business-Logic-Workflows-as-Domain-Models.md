@@ -30,3 +30,5 @@ For now we'll create a `module` named `Terminals`. This isn't very imaginative, 
 * Services
 
 Create `packages` for each of these and apply the `C# Namespace` stereotype.
+
+![Default Packages](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-3-Step-3.png)
