@@ -11,9 +11,9 @@ For now we'll create a `module` named `Terminals`. This isn't very imaginative, 
 
 ### Creating a Module
 
-From Visual Studio, create a new `Package`.
-Name the Package, `Terminals`.
-From the list of `Stereotypes`, apply the `Module` stereotype.
+* From Visual Studio, create a new `Package`.
+* Name the Package, `Terminals`.
+* From the list of `Stereotypes`, apply the `Module` stereotype.
 
 ![New Package](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-3-Step-1.png)
 ![Module Stereotype](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-3-Step-2.png)
