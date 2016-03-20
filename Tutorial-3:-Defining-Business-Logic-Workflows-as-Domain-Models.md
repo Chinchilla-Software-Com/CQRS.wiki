@@ -29,6 +29,6 @@ For now we'll create a `module` named `Terminals`. This isn't very imaginative, 
     * Strategies
 * Services
 
-Create `packages` for each of these and apply the `C# Namespace` stereotype.
+Create `packages` for each of these and apply the `C# Namespace` stereotype to each `package`.
 
 ![Default Packages](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-3-Step-3.png)
