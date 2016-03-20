@@ -60,5 +60,7 @@ To create an event:
 
 
 ![Adding New Command Classes](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-3-Step-4.png)
+
 ![Adding an Amount property and applying the System:double Type](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-3-Step-5.png)
+
 ![All commands and events](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-3-Step-6.png)
