@@ -8,7 +8,11 @@ This is not going to be a "Hello World" example. Because enterprise grade applic
 
 * Tutorial 1: [Starting a new project](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Starting-a-new-project.).
 * Tutorial 2: [Defining Business Logic Workflows](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-2:-Defining-Business-Logic-Workflows)
-* Tutorial 3: [Defining Business Logic Workflows as Domain Models](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-3:-Defining-Business-Logic-Workflows-as-Domain-Models)
+
+* Defining Business Logic Workflows as Domain Models
+  * Tutorial 3: [Modules](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-3:-Defining-Business-Logic-Workflows-as-Domain-Models-::--Modules)
+  * Tutorial 4: [Commands and Events](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-4:-Defining-Business-Logic-Workflows-as-Domain-Models-::--Commands-and-Events)
+  * Tutorial 5: [Aggregates](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-5:-Defining-Business-Logic-Workflows-as-Domain-Models-::--Aggregates)
 
 ## Basic Workflow
 
