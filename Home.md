@@ -21,3 +21,5 @@ Commercial support is now available from [Chinchilla Software](http://www.chinch
   * Defining Business Logic Workflows as Domain Models
     * [Tutorial 3: Modules](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-3:-Defining-Business-Logic-Workflows-as-Domain-Models-::--Modules)
     * [Tutorial 4: Commands and Events](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-4:-Defining-Business-Logic-Workflows-as-Domain-Models-::--Commands-and-Events)
+    * [Tutorial 5: Aggregates](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-5:-Defining-Business-Logic-Workflows-as-Domain-Models-::--Aggregates)
+
