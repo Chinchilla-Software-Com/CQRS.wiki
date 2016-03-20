@@ -13,7 +13,20 @@ For now we'll create a `module` named `Terminals`. This isn't very imaginative, 
 
 * From Visual Studio, create a new `Package`.
 * Name the Package, `Terminals`.
-* From the list of `Stereotypes`, apply the `Module` stereotype.
+* From the list of `Stereotypes`, apply the `Module` and `C# Namespace` stereotypes.
 
 ![New Package](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-3-Step-1.png)
 ![Module Stereotype](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-3-Step-2.png)
+
+### Module defaults
+
+`Modules` all have the same requirements, a series of default, fixed name `Packages`. These are:
+* Commands
+* Entities
+* Events
+* Repositories
+  * Queries
+    * Strategies
+* Services
+
+Create `packages` for each of these and apply the `C# Namespace` stereotype.
