@@ -4,6 +4,8 @@ For our example we have a rather basic UX workflow
 
 ![UX workflow](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/My%20Bank%20ATM%20-%20UX%20Work%20Flows.png)
 
+There are various group orientated/collaborative ways to come up with business requirements. The purpose of this article isn't to get into the specifics of any particular approach such as [Event Storming](http://techbeacon.com/introduction-event-storming-easy-way-achieve-domain-driven-design?beta=1), we'll leave those discussions and research activities to you. What is important is to identify is that to succeed your business needs to think from different perspectives. That is the purpose of this article.
+
 For this step we are going to model the major requirement of the business... withdrawing money from an ATM, since that's the whole point of this system if it were the real world.
 
 ### Withdraw Funds
