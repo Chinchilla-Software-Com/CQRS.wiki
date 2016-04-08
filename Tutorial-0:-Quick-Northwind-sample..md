@@ -78,7 +78,24 @@ Now add the following class under the `Cqrs\Authentication` node/package, with t
 
 ![Add Required Authentication Classes](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/Add-Required-Authentication-Classes.png)
 
-Now search for the NuGet package `Cqrs.Modelling` and add it to the solution. This will automatically start the installer for the modelling project, a requirement to continue. Close Visual Studio and re-open it.
+### Adding  class library projects
+
+Add the following new class library projects to the solution:
+* Northwind
+* Northwind.Domain
+* Northwind.Domain.Ninject
+* Northwind.ServiceHost.Ninject
+
+### Getting the Modelling extension installed and ready
+
+Now search for the NuGet package `Cqrs.Modelling` and add it to the solution. This will automatically start the installer for the modelling project, a requirement to continue. Close Visual Studio. 
+Navigate to `Northwind.Models.uml` file located in the `` folder.
+
+At the beginning of line 5, which should contain an xml node `profileInstances`, add the new node from the xml file [code generation node](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/code-generation-nodes.xml). This is the fastest way of adding all the code generation settings. If you are interested in see what is added, right click on the top level package/node in the UML Explorer and select `Set Up Code Generation`
+
+![Set Up Code Generation](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Set-Up-Code-Generation.png)
+
+
 
 Now add a package named `Domain` under the `Northwind` node/package, that will hold our domain models.
 
