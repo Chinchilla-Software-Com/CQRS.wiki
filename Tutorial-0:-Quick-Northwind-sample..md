@@ -124,14 +124,12 @@ Navigate to the `Domain` node and open the "Properties" dialog. Add the `Domain`
 ![Domain Stereotypes](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/Domain-Stereotypes.png)
 
 ### Compile and Run
-At this point you should be able to compile the solution and run the sample website seeing the below simple message.
-
-![](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Example-1-Step-1-2.png)
+At this point you should be able to compile the solution and run the sample website seeing the Northwind dashboard. Any issues here are most likely related to the database connection string for entity framework.
 
 ### Generate
 Right click on the root level node in the UML Model Explorer and select "Generate Code". This will automatically generate all the core level code necessary for you. No need to mash a keyboard to code things that should be done for you. Here is where you will see how using this platform will save you hours of work.
 
-![](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Example-1-Step-1-3.png)
+![Set Up Code Generation](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/Set-Up-Code-Generation.png)
 
 ![](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Example-1-Step-1-4.png)
 
