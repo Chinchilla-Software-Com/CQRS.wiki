@@ -3,13 +3,13 @@ If you are wanting an in-depth run over how best to utilise the framework head o
 This very basic sample project for this specific tutorial the popular Northwind database (https://www.microsoft.com/en-us/download/details.aspx?id=23654) example. This sample project starts off with an existing sample (taken from Telerik). Systematically we'll replace the entity framework back-end (this is not focusing at all on the front end) with a CQRS scalable back-end.
 
 To start:
-### Check out the code and navigate to the /NorthwindDemo/Original folder.
+### Check out the code and navigate to the `/NorthwindDemo/step-1` folder.
 ### Install Visual Studio Requirements
 
 Refer to [Tutorial: Install Visual Studio requirements
 ](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial:-Install-Visual-Studio-requirements)
 
-### Open the MyCompany.MyProject.sln solution.
+### Open the `aspnet-mvc\kendoui-northwind-dashboard.sln` solution.
 Locate the UML Model Explorer. Here you will see three nodes, Cqrs, MyCompany and System. Cqrs and System are models mapping to .net framework requirements and the core Cqrs package requirements. Inside the MyCompany node you will find a MyProject node. At this point you should be able to visualise how these match to recommended conventions for namespacing your code. Changing the names of these node will change the namespaces of all the generated code.
 
 If you navigate to the "Domain" node and open the "Properties" dialog you will see the "Domain" stereotype has been applied. Expanding this stereotype will show you several configuration options that will be applied to all domain code. For the sake of this example we will be using an in-process persistence layer (i.e. no database) and the standard built-in 
