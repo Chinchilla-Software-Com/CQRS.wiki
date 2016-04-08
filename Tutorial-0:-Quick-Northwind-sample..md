@@ -95,6 +95,7 @@ Add the following new class library projects to the solution:
   * References:
     * Northwind
     * Northwind.Domain
+    * System.Configuration
   * NuGet Packages:
     * Cqrs
     * Cqrs.Ninject
@@ -137,7 +138,7 @@ Right click on the root level node in the UML Model Explorer and select "Generat
 
 Once the code generate is completed:
 
-Navigate to the `\MyCompany.MyProject.Domain.Ninject\MyCompany\MyProject\Configuration` folder
+Navigate to the `\Northwind.Domain.Ninject\Northwind\Configuration` folder
 
 Create a new class `BaseModule` and include the following code to complete the `Ninject` configuration (later we'll explain why we leave the final running configuration up to you).
 
@@ -145,7 +146,7 @@ Create a new class `BaseModule` and include the following code to complete the `
 	using cdmdotnet.Logging.Configuration;
 	using Ninject.Modules;
 
-	namespace MyCompany.MyProject.Configuration
+	namespace Northwind.Configuration
 	{
 		public class BaseModule : NinjectModule
 		{
@@ -172,9 +173,9 @@ Create a new class `BaseModule` and include the following code to complete the `
 		}
 	}
 
-Next, navigate to the `MyCompany.MyProject.Web.Mvc\App_Start\NinjectWebCommon.cs` file.
+Next, navigate to the `Northwind.Web.Dashboard\App_Start\NinjectWebCommon.cs` file.
 Add the following namespaces
-`MyCompany.MyProject.Domain.Configuration` and `MyCompany.MyProject.Configuration`
+`Northwind.Domain.Configuration` and `Northwind.Configuration`
 
 Replace the `internal static void RegisterServices(IKernel kernel)` method with the following content:
 
