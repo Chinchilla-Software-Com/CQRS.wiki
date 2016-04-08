@@ -3,14 +3,69 @@ If you are wanting an in-depth run over how best to utilise the framework head o
 This very basic sample project for this specific tutorial the popular Northwind database (https://www.microsoft.com/en-us/download/details.aspx?id=23654) example. This sample project starts off with an existing sample (taken from Telerik). Systematically we'll replace the entity framework back-end (this is not focusing at all on the front end) with a CQRS scalable back-end.
 
 To start:
-### Check out the code and navigate to the `/NorthwindDemo/step-1` folder.
+### Check out the code and navigate to the `/NorthwindDemo/original-modified` folder.
 ### Install Visual Studio Requirements
 
 Refer to [Tutorial: Install Visual Studio requirements
 ](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial:-Install-Visual-Studio-requirements)
 
 ### Open the `aspnet-mvc\northwind.sln` solution.
-Locate the UML Model Explorer. Here you will see three nodes, Cqrs, MyCompany and System. Cqrs and System are models mapping to .net framework requirements and the core Cqrs package requirements. Inside the MyCompany node you will find a MyProject node. At this point you should be able to visualise how these match to recommended conventions for namespacing your code. Changing the names of these node will change the namespaces of all the generated code.
+Add a new `Moddeling Project` to the solution, named `Northwind.Models`
+![Adding Models Project](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/Adding-Models-Project.png)
+
+Locate the UML Model Explorer. 
+
+Start by adding some system level required packages:
+* Cqrs
+  * Authentication
+  * Entities
+  * Repositories
+    * Queries
+      * SortParameter
+* System
+  * Collections
+    * Generic
+Cqrs and System are models mapping to .net framework requirements and the core Cqrs package requirements.
+
+Now add a package named `Northwind` that will hold our domain models. At this point you should note that these node and all child nodes will map to namespaces within your code. Changing the names of this node will change the namespaces of all the generated code.
+
+![Add Required Packages](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/Add-Required-Packages.png)
+
+rename the root level node to an empty string. This is required otherwise the `System` node/package doesn't match the .net `System` namespace.
+
+Now add the following classes under the `System` node/package:
+* DateTime
+* double
+* Guid
+* long
+* short
+* Type
+
+![Add Required System Classes](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/Add-Required-System-Classes.png)
+
+Now add the following classes under the `Cqrs\Entities` node/package, with the following child properties:
+* DateRange
+  * From (Type: `System:DateTime`)
+  * To (Type: `System:DateTime`)
+  * IsFromInclusive (Type: `Boolean`)
+  * IsToInclusive (Type: `Boolean`)
+* Range (Add a Template Parameter `TPrimitive`)
+  * From (Type: `TPrimitive`)
+  * To (Type: `TPrimitive`)
+  * IsFromInclusive (Type: `Boolean`)
+  * IsToInclusive (Type: `Boolean`)
+
+Now add the following enumeration under the `Cqrs\Repositories\Queries\SortParameter` node/package, with the following literals:
+* SortParameterDirectionType
+  * Ascending
+  * Descending
+
+Now add the following classes under the `Cqrs\Repositories\Queries` node/package, with the following child properties:
+* SortParameter (Add a Template Parameter `TSortBy`)
+  * Direction (Type: `Cqrs::Repositories::Queries::SortParameter::SortParameterDirectionType`)
+  * SortBy (Type: `TSortBy`)
+
+![Add Required Cqrs Classes](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/Add-Required-Cqrs-Classes.png)
 
 If you navigate to the "Domain" node and open the "Properties" dialog you will see the "Domain" stereotype has been applied. Expanding this stereotype will show you several configuration options that will be applied to all domain code. For the sake of this example we will be using an in-process persistence layer (i.e. no database) and the standard built-in 
 framework components.
