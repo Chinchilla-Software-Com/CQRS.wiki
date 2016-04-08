@@ -7,6 +7,7 @@ This is not going to be a "Hello World" example. Because enterprise grade applic
 ## Tutorials
 
 * Tutorial 0: [Converting a Northwind example to CQRS](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-0:-Quick-Northwind-sample.).
+
 * Tutorial 1: [Starting a new project](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Starting-a-new-project.).
 * Tutorial 2: [Defining Business Logic Workflows](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-2:-Defining-Business-Logic-Workflows)
 
