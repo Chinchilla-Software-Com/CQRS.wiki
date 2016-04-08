@@ -91,9 +91,9 @@ Add the following new class library projects to the solution:
 Now search for the NuGet package `Cqrs.Modelling` and add it to the solution. This will automatically start the installer for the modelling project, a requirement to continue. Close Visual Studio. 
 Navigate to `Northwind.Models.uml` file located in the `` folder.
 
-At the beginning of line 5, which should contain an xml node `profileInstances`, add the new node from the xml file [code generation node](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/code-generation-nodes.xml). This is the fastest way of adding all the code generation settings. If you are interested in see what is added, right click on the top level package/node in the UML Explorer and select `Set Up Code Generation`
+At the beginning of line 5, which should contain an xml node `profileInstances`, add the new node from the xml file [code generation node](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/code-generation-nodes.xml). This is the fastest way of adding all the code generation settings. If you are interested in see what is added, right click on the top level package/node in the UML Explorer and select `Set Up Code Generation`
 
-![Set Up Code Generation](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Set-Up-Code-Generation.png)
+![Set Up Code Generation](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/Set-Up-Code-Generation.png)
 
 
 
