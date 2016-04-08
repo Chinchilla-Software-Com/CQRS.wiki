@@ -213,6 +213,8 @@ Replace the `internal static void RegisterServices(IKernel kernel)` method with 
 			// Tell ASP.NET MVC 3 to use our Ninject DI Container 
 			DependencyResolver.SetResolver(new NinjectDependencyResolver(kernel));
 
+In the `web.config` file in the root of the website, location the `EditingEnabled` appSetting and change the value to `true`. This will enable us to demonstrate both reading and editing data.
+
 You should be able to compile the solution and run the sample website again. Nothing will have changed visually, but the core of the Cqrs platform is now running.
 
 ### Tutorial 0 Step 2
