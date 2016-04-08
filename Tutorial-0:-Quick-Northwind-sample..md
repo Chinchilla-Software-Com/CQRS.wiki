@@ -101,7 +101,7 @@ Open the "Properties" dialog of the root node and add the `Text Template Binding
 
 Now add a package named `Domain` under the `Northwind` node/package, that will hold our domain models.
 
-Navigate to the `Domain` node and open the "Properties" dialog. Add the `Domain` stereotype. Expanding this stereotype will show you several configuration options that will be applied to all domain code. For the sake of this example we will be using the `Built-in Sql` technology for `Entity Persistence` and `Event Store Persistence`, as well as the standard built-in framework components. You will need to change the setting of the `Entity Persistence` and `Event Store Persistence` settings to `Built-in Sql`.
+Navigate to the `Domain` node and open the "Properties" dialog. Add the `Domain` stereotype. Expanding this stereotype will show you several configuration options that will be applied to all domain code. For the sake of this example we will be using the `Simplified Sql` technology for `Entity Persistence` and `Event Store Persistence`, as well as the standard built-in framework components. You will need to change the setting of the `Entity Persistence` and `Event Store Persistence` settings to `Simplified Sql`.
 
 ![](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Example-1-Step-1-1.png)
 
