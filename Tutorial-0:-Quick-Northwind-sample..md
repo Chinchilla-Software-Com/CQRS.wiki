@@ -78,6 +78,10 @@ Now add the following class under the `Cqrs\Authentication` node/package, with t
 
 ![Add Required Authentication Classes](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/Add-Required-Authentication-Classes.png)
 
+Now search for the NuGet package `Cqrs.Modelling` and add it to the solution. This will automatically start the installer for the modelling project, a requirement to continue. Close Visual Studio and re-open it.
+
+Now add a package named `Domain` under the `Northwind` node/package, that will hold our domain models.
+
 If you navigate to the "Domain" node and open the "Properties" dialog you will see the "Domain" stereotype has been applied. Expanding this stereotype will show you several configuration options that will be applied to all domain code. For the sake of this example we will be using an in-process persistence layer (i.e. no database) and the standard built-in 
 framework components.
 
