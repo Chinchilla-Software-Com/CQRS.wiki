@@ -25,6 +25,7 @@ Start by adding some system level required packages:
 * System
   * Collections
     * Generic
+
 Cqrs and System are models mapping to .net framework requirements and the core Cqrs package requirements.
 
 Now add a package named `Northwind` that will hold our domain models. At this point you should note that these node and all child nodes will map to namespaces within your code. Changing the names of this node will change the namespaces of all the generated code.
