@@ -32,8 +32,9 @@ Now add a package named `Northwind` that will hold our domain models. At this po
 
 ![Add Required Packages](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/Add-Required-Packages.png)
 
-rename the root level node to an empty string. This is required otherwise the `System` node/package doesn't match the .net `System` namespace.
+Rename the root level node to an empty string. This is required otherwise the `System` node/package doesn't match the .net `System` namespace.
 
+![Rename Root Package](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/Rename-Root-Package.png)
 Now add the following classes under the `System` node/package:
 * DateTime
 * double
