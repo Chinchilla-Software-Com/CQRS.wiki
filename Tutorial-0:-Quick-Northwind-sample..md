@@ -173,9 +173,20 @@ Create a new class `BaseModule` and include the following code to complete the `
 		}
 	}
 
+Add the following Project references packages:
+  * Northwind
+  * Northwind.Domain
+  * Northwind.Domain.Ninject
+
+Add the following NuGet packages:
+  * Cqrs
+  * Cqrs.Ninject
+  * Cqrs.Ninject.InProcess.CommandBus
+  * Cqrs.Ninject.InProcess.EventBus
+  * Ninject.MVC3
+
 Next, navigate to the `Northwind.Web.Dashboard\App_Start\NinjectWebCommon.cs` file.
-Add the following namespaces
-`Northwind.Domain.Configuration` and `Northwind.Configuration`
+Add the following namespaces `System.Web.Mvc`, `Northwind.Domain.Configuration`, `Northwind.Configuration`, `Cqrs.Authentication`, `Cqrs.Ninject.Configuration`, `Cqrs.Ninject.InProcess.CommandBus.Configuration`, `Cqrs.Ninject.InProcess.EventBus.Configuration` and `NinjectDependencyResolver = Ninject.Web.Mvc.NinjectDependencyResolver`
 
 Replace the `internal static void RegisterServices(IKernel kernel)` method with the following content:
 
@@ -187,7 +198,7 @@ Replace the `internal static void RegisterServices(IKernel kernel)` method with 
 			// Core Module
 			Cqrs.Ninject.Configuration.NinjectDependencyResolver.ModulesToLoad.Add(new CqrsModule<ISingleSignOnToken, SingleSignOnTokenValueHelper>());
 			// Event Store Module
-			Cqrs.Ninject.Configuration.NinjectDependencyResolver.ModulesToLoad.Add(new InProcessEventStoreModule<ISingleSignOnToken>());
+			Cqrs.Ninject.Configuration.NinjectDependencyResolver.ModulesToLoad.Add(new SimplifiedSqlModule<ISingleSignOnToken>());
 			// Command Bus Module
 			Cqrs.Ninject.Configuration.NinjectDependencyResolver.ModulesToLoad.Add(new InProcessCommandBusModule<ISingleSignOnToken>());
 			// Event Bus Module
