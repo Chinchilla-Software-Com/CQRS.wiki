@@ -95,12 +95,13 @@ At the beginning of line 5, which should contain an xml node `profileInstances`,
 
 ![Set Up Code Generation](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/Set-Up-Code-Generation.png)
 
+### Adding in the `Domain`
 
+Open the "Properties" dialog of the root node and add the `Text Template Bindings` and `Cqrs Profile` profiles from the list of Profiles. 
 
 Now add a package named `Domain` under the `Northwind` node/package, that will hold our domain models.
 
-If you navigate to the "Domain" node and open the "Properties" dialog you will see the "Domain" stereotype has been applied. Expanding this stereotype will show you several configuration options that will be applied to all domain code. For the sake of this example we will be using an in-process persistence layer (i.e. no database) and the standard built-in 
-framework components.
+Navigate to the `Domain` node and open the "Properties" dialog. Add the `Domain` stereotype. Expanding this stereotype will show you several configuration options that will be applied to all domain code. For the sake of this example we will be using the `Built-in Sql` technology for `Entity Persistence` and `Event Store Persistence`, as well as the standard built-in framework components. You will need to change the setting of the `Entity Persistence` and `Event Store Persistence` settings to `Built-in Sql`.
 
 ![](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Example-1-Step-1-1.png)
 
