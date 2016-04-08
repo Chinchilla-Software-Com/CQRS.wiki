@@ -82,16 +82,27 @@ Now add the following class under the `Cqrs\Authentication` node/package, with t
 
 Add the following new class library projects to the solution:
 * Northwind
+  * References:
+    * System.ServiceModel
+  * NuGet Packages:
+    * Cqrs
 * Northwind.Domain
   * References:
     * Northwind
+  * NuGet Packages:
+    * Cqrs
 * Northwind.Domain.Ninject
   * References:
     * Northwind
     * Northwind.Domain
+  * NuGet Packages:
+    * Cqrs
+    * Cqrs.Ninject
 * Northwind.ServiceHost.Ninject
   * References:
     * Northwind
+  * NuGet Packages:
+    * Cqrs
 
 ### Getting the Modelling extension installed and ready
 
