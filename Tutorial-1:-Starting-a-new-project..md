@@ -4,11 +4,8 @@ To start:
 ### Check out the code and navigate to the /Step 1 folder.
 ### Install Visual Studio Requirements
 
-Please note that if you do not have a version of Visual Studio compatible with the Modeling SDK mentioned below, you can still use the Cqrs framework, however you won't have the Visual Studio graphical interface, and more code will have to be written by hand. For the sake of this tutorial we are demonstrating how the whole platform can save you time, so the Visual Studio graphical interface will be heavily used. Everything still ends up as c-sharp code, so you can still write the code by hand and look to the code from the next step in the tutorial.
-
-Ensure you have a version of Visual Studio that supports UML Class diagrams (see https://msdn.microsoft.com/en-us/library/hh871439.aspx#VersionSupport). If your version is not supported you cannot use the graphical interface for defining your models and must write all the code by hand.
-
-Ensure you have the Modeling SDK for Microsoft Visual Studio installed (see https://www.microsoft.com/en-us/download/details.aspx?id=48148)
+Refer to [Tutorial: Install Visual Studio requirements
+](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial:-Install-Visual-Studio-requirements)
 
 ### Open the MyCompany.MyProject.sln solution.
 Locate the UML Model Explorer. Here you will see three nodes, Cqrs, MyCompany and System. Cqrs and System are models mapping to .net framework requirements and the core Cqrs package requirements. Inside the MyCompany node you will find a MyProject node. At this point you should be able to visualise how these match to recommended conventions for namespacing your code. Changing the names of these node will change the namespaces of all the generated code.
