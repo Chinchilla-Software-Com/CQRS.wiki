@@ -96,6 +96,7 @@ Add the following new class library projects to the solution:
     * System.ServiceModel
   * NuGet Packages:
     * Cqrs
+    * cdmdotnet.AutoMapper
 * Northwind.Domain.Ninject
   * References:
     * Northwind
