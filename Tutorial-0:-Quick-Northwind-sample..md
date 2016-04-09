@@ -92,6 +92,7 @@ Add the following new class library projects to the solution:
 * Northwind.Domain
   * References:
     * Northwind
+    * System.Runtime.Serialization
     * System.ServiceModel
   * NuGet Packages:
     * Cqrs
