@@ -1,3 +1,6 @@
+To start:
+### Check out the code and navigate to the `/NorthwindDemo/step-1` folder.
+
 ### Add a new `Module`
 
 From the UML Explorer add a new package named `Orders` and one named `Common`. Add the `Module` stereotype from the properties dialog to both nodes/packages.
