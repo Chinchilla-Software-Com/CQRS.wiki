@@ -108,8 +108,11 @@ Add the following new class library projects to the solution:
 * Northwind.ServiceHost.Ninject
   * References:
     * Northwind
+    * System.Runtime.Serialization
+    * System.ServiceModel
   * NuGet Packages:
     * Cqrs
+    * Cqrs.Ninject.ServiceHost
 
 ### Getting the Modelling extension installed and ready
 
