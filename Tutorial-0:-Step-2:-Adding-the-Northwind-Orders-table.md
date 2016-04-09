@@ -52,3 +52,4 @@ The following properties require a custom value for the `ColumnName` property un
 * EmployeeId (ColumnName: `EmployeeID`)
 * ShipViaId (ColumnName: `ShipVia`)
 
+![Add Order Class With Properties](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/Step-2/Add-Order-Class-With-Properties.png)
