@@ -151,4 +151,4 @@ At this point the code should now compile and is just about ready to run, all we
 
 ### Summary
 
-The best part of all, is that you now have a highly scableable, cloud solution, with WCF end-points, ready out of the box with only 10 lines of code written.
+The best part of all, is that you now have a highly scableable, cloud solution, with WCF end-points, ready out of the box with only 10 lines of code written. This is the exciting, highly productive part of the CS-CQRS platform.
