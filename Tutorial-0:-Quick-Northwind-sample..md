@@ -38,6 +38,7 @@ Rename the root level node to an empty string. This is required otherwise the `S
 
 Now add the following classes under the `System` node/package:
 * DateTime
+* decimal
 * double
 * Guid
 * long
