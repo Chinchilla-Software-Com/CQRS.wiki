@@ -66,3 +66,5 @@ From the UML Explorer:
     * Under the `Parameters` property:
       * Add the following members
         * `orderId` (Type: `Integer`)
+
+![Query Strategy Members](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/Step-2/Query-Strategy-Members.png)
