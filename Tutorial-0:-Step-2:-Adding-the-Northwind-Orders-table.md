@@ -24,9 +24,9 @@ Add the following additional packages to each `Module`
 
 From the UML Explorer:
 * Add a new class named `Orders` in the `Orders` node/package.
-* Add the `Aggregate Root` and `Entity` stereotypes from the properties dialog to class.
-* Under the `Entity` stereotype:
-  * Add the value `Orders` to the `TableName` property. This value matches up with the name of the table in the SQL database.
+  * Add the `Aggregate Root` and `Entity` stereotypes from the properties dialog to class.
+  * Under the `Entity` stereotype:
+    * Add the value `Orders` to the `TableName` property. This value matches up with the name of the table in the SQL database.
 
 For each field in the `Orders` table, add a property to the new class as an `attribute`:
 * OrderId (Type: `Integer`)
@@ -53,3 +53,16 @@ The following properties require a custom value for the `ColumnName` property un
 * ShipViaId (ColumnName: `ShipVia`)
 
 ![Add Order Class With Properties](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/Step-2/Add-Order-Class-With-Properties.png)
+
+### Adding a Query Strategy
+
+From the UML Explorer:
+* Add a new class named `InvoicesQueryStrategy` in the `Orders`\`Repositories`\`Queries`\`Strategies` node/package.
+  * Add the `Query Strategy` stereotype from the properties dialog to class.
+  * Under the `Query Strategy` stereotype:
+    * Add the value `Orders` to the `AggregateRootName` property.
+  * Add an operation named `WithOrderId`
+    * Add the `Query Strategy Method` stereotype from the properties dialog to class.
+    * Under the `Parameters` property:
+      * Add the following members
+        * `orderId` (Type: `Integer`)
