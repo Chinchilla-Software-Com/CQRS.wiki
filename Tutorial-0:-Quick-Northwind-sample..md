@@ -49,8 +49,8 @@ Now add the following classes under the `System` node/package:
 
 Now add the following classes under the `Cqrs\Entities` node/package, with the following child properties:
 * DateRange
-  * From (Type: `System:DateTime`)
-  * To (Type: `System:DateTime`)
+  * From (Type: `System::DateTime`)
+  * To (Type: `System::DateTime`)
   * IsFromInclusive (Type: `Boolean`)
   * IsToInclusive (Type: `Boolean`)
 * Range (Add a Template Parameter `TPrimitive`)
@@ -73,8 +73,8 @@ Now add the following class under the `Cqrs\Repositories\Queries` node/package, 
 
 Now add the following class under the `Cqrs\Authentication` node/package, with the following child properties:
 * ISingleSignOnToken
-  * DateIssued (Type: `System:DateTime`)
-  * TimeOfExpiry (Type: `System:DateTime`)
+  * DateIssued (Type: `System::DateTime`)
+  * TimeOfExpiry (Type: `System::DateTime`)
   * Token (Type: `String`)
 
 ![Add Required Authentication Classes](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/Add-Required-Authentication-Classes.png)
