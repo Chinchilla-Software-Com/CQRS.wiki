@@ -102,12 +102,20 @@ Of note the following items are some of the more important items generated for y
 * Query Strategies
   * OrderQueryStrategy
   * OrderQueryStrategyBuilder
+* Service Contracts
+  * OrderAggregateService
+* WCF Services
+  * HttpOrderServiceChannelFactory (WCF channel factory)
+  * OrderAggregateServiceResolvers (WCF contract resolver)
+  * app.config settings
+* Data Factories
+  * SimplifiedSqlDataStoreFactory
 
 ### Manual Coding
 
 Everything at this point should compile, but a small amount of code is required to resolve run-time issues.
 
-In the `\aspnet-mvc\Northwind.Domain\Northwind\Domain\Orders\Repositories\Queries\Strategies` folder located and open the `OrderQueryStrategyBuilder.cs` file. This file is a generated stub for you, it will not be over-written so you can safely code here, and in fact that's exactly what we need to do.
+In the `\aspnet-mvc\Northwind.Domain\Northwind\Domain\Orders\Repositories\Queries\Strategies` folder locate and open the `OrderQueryStrategyBuilder.cs` file. This file is a generated stub for you, it will not be over-written so you can safely code here, and in fact that's exactly what we need to do.
 
 Remove the `throw new NotImplementedException();` code from the `GeneratePredicateWithOrderId` stub method and add the following block of code.
 
@@ -132,4 +140,14 @@ and then add the following method to the bottom of the file
 
 		#endregion
 
-### At this point the code should now compile and is just about ready to run.
+Right click on the `Northwind.Web.Dashboard` web project and select `Properties`. Under `Build Events` add the following to the `Post-build event command line`
+    COPY $(ProjectDir)..\Northwind.ServiceHost.Ninject\system.serviceModel.serviceHostingEnvironment.config $(ProjectDir)
+    COPY $(ProjectDir)..\Northwind.ServiceHost.Ninject\system.serviceModel.services.config $(ProjectDir)
+
+In the `\aspnet-mvc\Northwind.ServiceHost.Ninject\` folder locate and open the `app.config` file. Copy the contents of the `<system.serviceModel>` node into the `Web.config` file in the `\aspnet-mvc\Northwind.Web.Dashboard` folder.
+
+At this point the code should now compile and is just about ready to run, all we have to do is plug it into the existing demo code.
+
+### Summary
+
+The best part of all, is that you now have a highly scableable, cloud solution, with WCF end-points, ready out of the box with only 10 lines of code written.
