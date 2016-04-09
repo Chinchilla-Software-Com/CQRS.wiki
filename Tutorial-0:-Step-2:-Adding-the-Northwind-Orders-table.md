@@ -4,3 +4,6 @@ From the UML Explorer add a new package named `Orders` and one named `Common`. A
 
 `Modules` are logical groups of entities.
 
+![Add New Module Packages](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/Step-2/Add-New-Module-Packages.png)
+
+![Set Module Stereotype To Packages](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/Step-2/Set-Module-Stereotype-To-Packages.png)
