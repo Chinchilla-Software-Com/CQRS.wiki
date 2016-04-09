@@ -147,8 +147,8 @@ Right click on the `Northwind.Web.Dashboard` web project and select `Properties`
 
 In the `\aspnet-mvc\Northwind.ServiceHost.Ninject\` folder locate and open the `app.config` file. Copy the contents of the `<system.serviceModel>` node into the `Web.config` file in the `\aspnet-mvc\Northwind.Web.Dashboard` folder.
 
-At this point the code should now compile and is just about ready to run, all we have to do is plug it into the existing demo code.
-
 ### Summary
+
+At this point the code should now compile and is just about ready to run, all we have to do is plug it into the existing demo code. The website will still operate using it's existing entity framework based code.
 
 The best part of all, is that you now have a highly scableable, cloud solution, with WCF end-points, ready out of the box with only 10 lines of code written. This is the exciting, highly productive part of the CS-CQRS platform.
