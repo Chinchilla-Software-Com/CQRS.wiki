@@ -49,7 +49,7 @@ Add another class named `DomainConfiguration.cs` adding the following content.
 	public class DomainConfiguration<THostModule>
 			where THostModule : NinjectModule, new()
 	{
-		public void Start()
+		public virtual void Start()
 		{
 			NinjectDependencyResolver.ModulesToLoad.Add(new THostModule());
 			NinjectDependencyResolver.ModulesToLoad.Add(new CqrsModule<ISingleSignOnToken, SingleSignOnTokenValueHelper>());
@@ -57,7 +57,10 @@ Add another class named `DomainConfiguration.cs` adding the following content.
 			NinjectDependencyResolver.ModulesToLoad.Add(new InProcessEventBusModule<ISingleSignOnToken>());
 			NinjectDependencyResolver.ModulesToLoad.Add(new InProcessCommandBusModule<ISingleSignOnToken>());
 			NinjectDependencyResolver.ModulesToLoad.Add(new DomainNinjectModule());
+		}
 
+		protected virtual void StartResolver()
+		{
 			NinjectDependencyResolver.Start();
 		}
 	}
@@ -129,11 +132,43 @@ Create a new folder `Configuration`, and add a new class `WebHostModule` and add
 		}
 	}
 
+Add another new class named `WebDomainConfiguration`  and add the following content:
+	using Cqrs.Ninject.Configuration;
+	using Ninject;
+	using Ninject.Extensions.Wcf;
+	using Northwind.Domain.Host.Configuration;
+
+	public class WebDomainConfiguration : DomainConfiguration<WebHostModule>
+	{
+		#region Overrides of DomainConfiguration<WebHostModule>
+
+		protected override void StartResolver()
+		{
+			// NinjectDependencyResolver.Start();
+			var kernel = new StandardKernel();
+			// This is only done so the follow Wcf safe method can be called. Otherwise use the commented out line above.
+			NinjectDependencyResolver.Start(kernel, true);
+			BaseNinjectServiceHostFactory.SetKernel(kernel);
+		}
+
+		#endregion
+	}
+
 Add a new class to the root folder of your new WCF ASP.NET Web Application named `WebHost` and add the following content:
+	using Northwind.Domain.Host.Configuration;
 	using Northwind.Domain.Host.Web.Configuration;
 
 	public class WebHost : DomainHost<WebHostModule>
 	{
+		#region Overrides of DomainHost<WebHostModule>
+
+		protected override DomainConfiguration<WebHostModule> GetDomainConfiguration()
+		{
+			return new WebDomainConfiguration();
+		}
+
+		#endregion
+
 		protected override void Run()
 		{
 		}
