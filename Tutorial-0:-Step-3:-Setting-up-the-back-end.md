@@ -96,6 +96,8 @@ Right click on the `Northwind.Domain.Host.Web` web project and (just like in ste
 
 In the `\aspnet-mvc\Northwind.ServiceHost.Ninject\` folder locate and open the `app.config` file. Copy the contents of the `<system.serviceModel>` node into the `Web.config` file in the `\aspnet-mvc\Northwind.Domain.Host.Web` folder.
 
+Add your connection string to the web.config, naming it `NorthwindEntities`;
+
 Create a new folder `Configuration`, and add a new class `WebHostModule` and add the following content.
 
 	using cdmdotnet.Logging;
