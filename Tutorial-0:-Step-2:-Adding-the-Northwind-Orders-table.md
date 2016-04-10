@@ -1,3 +1,6 @@
+### Tutorial 0 Step 1
+If you missed it, this is the second step, following on from [step 1](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-0:-Quick-Northwind-sample.).
+
 ### To start:
 Check out the code and navigate to the `/NorthwindDemo/step-1` folder.
 
@@ -155,3 +158,6 @@ In the `\aspnet-mvc\Northwind.ServiceHost.Ninject\` folder locate and open the `
 At this point the code should now compile and is just about ready to run, all we have to do is plug it into the existing demo code. The website will still operate using it's existing entity framework based code.
 
 The best part of all, is that you now have a highly scableable, cloud solution, with WCF end-points, ready out of the box with only 10 lines of code written. This is the exciting, highly productive part of the CS-CQRS platform.
+
+### Tutorial 0 Step 3
+You have now completed the second step of this tutorial. Your code is now ready for [step 3](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-0:-Step-3:-Setting-up-the-back-end).
