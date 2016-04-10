@@ -316,12 +316,12 @@ Locate the stubb class `OrderService.cs` in the `Northwind.Domain\Northwind\Doma
 
 			// Retrieve Data
 			query = OrderRepository.Retrieve(query);
-			IEnumerable<OrderEntity> currencies = query.Result;
+			IEnumerable<OrderEntity> orders = query.Result;
 
 			results = new ServiceResponseWithResultData<IEnumerable<OrderEntity>>
 			{
 				State = ServiceResponseStateType.Succeeded,
-				ResultData = currencies
+				ResultData = orders
 			};
 		}
 	}
