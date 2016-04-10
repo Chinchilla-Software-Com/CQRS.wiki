@@ -1,5 +1,5 @@
-To start:
-### Check out the code and navigate to the `/NorthwindDemo/step-1` folder.
+### To start:
+Check out the code and navigate to the `/NorthwindDemo/step-1` folder.
 
 ### Add a new `Module`
 
