@@ -15,6 +15,8 @@ To prepare your solution for WCF we need to create some new projects. These proj
     * Northwind.Domain
     * Northwind.Domain.Ninject
     * System.Configuration
+    * System.Runtime.Serialization
+    * System.ServiceModel
   * NuGet Packages:
     * Cqrs
     * Cqrs.Ninject
@@ -60,6 +62,11 @@ Add another class named `DomainConfiguration.cs` adding the following content.
 		}
 	}
 
+### Getting the Modelling extension updated and ready for the Host
+
+As in the first step, navigate to the `Northwind.Models.uml` file located in the `Northwind.Models\ModelDefinition` folder.
+
+At the beginning of line 5, which should contain the xml node `appliedStereotypesInternal` from step 1, replace the originally added xml node with the updated content from the xml file [code generation node 2](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/code-generation-nodes-2.xml).
 
 ### Tutorial 0 Step 4
 You have now completed the third step of this tutorial. Your code is now ready for step 4.
