@@ -150,6 +150,7 @@ Your new WCF ASP.NET Web Application should be missing the Global Application Cl
 		protected void Application_Start(object sender, EventArgs e)
 		{
 			var host = new WebHost();
+			host.Configure();
 			host.Start();
 
 			try
