@@ -301,7 +301,7 @@ Right click on the root level node in the UML Model Explorer and select "Generat
 ![Set Up Code Generation](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/Set-Up-Code-Generation.png)
 
 ### Writing your first bit of code
-Locate the stubb class `OrderService.cs` in the `Northwind.Domain\Northwind\Domain\Orders\Services` folder. Be specific not to open the `.generated.cs` file as this will be over-written the next time you regenerate all code. Replace the contents of the generated file with the follow:
+Locate the stub class `OrderService.cs` in the `Northwind.Domain\Northwind\Domain\Orders\Services` folder. Be specific not to open the `.generated.cs` file as this will be over-written the next time you regenerate all code. Replace the contents of the generated file with the follow:
 
 	using System.Collections.Generic;
 	using Cqrs.Repositories.Queries;
@@ -327,6 +327,10 @@ Locate the stubb class `OrderService.cs` in the `Northwind.Domain\Northwind\Doma
 			};
 		}
 	}
+
+That's it. That's all the data you need to write... a simple query with no methods. In the more advanced tutorials we'll show you how to write complex queries, but for now, this is all you have to write.
+
+### Configuration updates
 
 Finally, in the `web.config` file in the `Northwind.Web.Dashboard` project, replace the `system.serviceModel` nodes contents with the following (taking note to replace the `localhost:19759` value with the hostname and port of the WCF site):
 
@@ -385,7 +389,6 @@ As the CS-CQRS has some base requirements to ensure a safe migration for existin
 	ALTER TABLE dbo.Orders SET (LOCK_ESCALATION = TABLE)
 	GO
 	COMMIT
-
 
 ### Tutorial 0 Step 4
 You have now completed the third step of this tutorial. Your code is now ready for step 4.
