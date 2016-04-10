@@ -224,4 +224,4 @@ In the `web.config` file in the root of the website, location the `EditingEnable
 You should be able to compile the solution and run the sample website again. Nothing will have changed visually, but the core of the Cqrs platform is now running.
 
 ### Tutorial 0 Step 2
-You have now completed the first tutorial. Your code is now ready for step 2.
+You have now completed the first tutorial. Your code is now ready for [step 2](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-0:-Step-2:-Adding-the-Northwind-Orders-table).
