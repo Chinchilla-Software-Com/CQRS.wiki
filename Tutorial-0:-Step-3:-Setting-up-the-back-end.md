@@ -359,5 +359,31 @@ Finally, in the `web.config` file in the `Northwind.Web.Dashboard` project, repl
 		</diagnostics>
 	</system.serviceModel>
 
+### Sql updates
+
+As the CS-CQRS has some base requirements to ensure a safe migration for existing system three new columns/fields need to be added to the `Orders` table:
+
+	/* To prevent any potential data loss issues, you should review this script in detail before running it outside the context of the database designer.*/
+	BEGIN TRANSACTION
+	SET QUOTED_IDENTIFIER ON
+	SET ARITHABORT ON
+	SET NUMERIC_ROUNDABORT OFF
+	SET CONCAT_NULL_YIELDS_NULL ON
+	SET ANSI_NULLS ON
+	SET ANSI_PADDING ON
+	SET ANSI_WARNINGS ON
+	COMMIT
+	BEGIN TRANSACTION
+	GO
+	ALTER TABLE dbo.Orders ADD
+		Rsn uniqueidentifier NOT NULL CONSTRAINT DF_Orders_Rsn DEFAULT newId(),
+		SortingOrder int NOT NULL CONSTRAINT DF_Orders_SortingOrder DEFAULT 0,
+		IsLogicallyDeleted bit NOT NULL CONSTRAINT DF_Orders_IsLogicallyDeleted DEFAULT 0
+	GO
+	ALTER TABLE dbo.Orders SET (LOCK_ESCALATION = TABLE)
+	GO
+	COMMIT
+
+
 ### Tutorial 0 Step 4
 You have now completed the third step of this tutorial. Your code is now ready for step 4.
