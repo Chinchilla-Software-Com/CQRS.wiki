@@ -293,5 +293,76 @@ From the UML Explorer:
     * Set the `Return Type` to `Northwind::Domain::Orders::Order`
       * Set the `Multiplicity` to `*`
 
+### Generate
+Right click on the root level node in the UML Model Explorer and select "Generate Code". The new `Northwind.Domain.Host` will have the rest of the necessary host files generated for you.
+
+![Set Up Code Generation](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/Set-Up-Code-Generation.png)
+
+### Writing your first bit of code
+Locate the stubb class `OrderService.cs` in the `Northwind.Domain\Northwind\Domain\Orders\Services` folder. Be specific not to open the `.generated.cs` file as this will be over-written the next time you regenerate all code. Replace the contents of the generated file with the follow:
+
+	using System.Collections.Generic;
+	using Cqrs.Repositories.Queries;
+	using Cqrs.Services;
+	using Northwind.Domain.Orders.Entities;
+	using Northwind.Domain.Orders.Repositories.Queries.Strategies;
+
+	public partial class OrderService 
+	{
+		partial void OnGetAllOrders(IServiceRequestWithData<Cqrs.Authentication.ISingleSignOnToken, OrderServiceGetAllOrdersParameters> serviceRequest, ref IServiceResponseWithResultData<IEnumerable<OrderEntity>> results)
+		{
+			// Define Query
+			ICollectionResultQuery<OrderQueryStrategy, OrderEntity> query = QueryFactory.CreateNewCollectionResultQuery<OrderQueryStrategy, OrderEntity>();
+
+			// Retrieve Data
+			query = OrderRepository.Retrieve(query);
+			IEnumerable<OrderEntity> currencies = query.Result;
+
+			results = new ServiceResponseWithResultData<IEnumerable<OrderEntity>>
+			{
+				State = ServiceResponseStateType.Succeeded,
+				ResultData = currencies
+			};
+		}
+	}
+
+Finally, in the `web.config` file in the `Northwind.Web.Dashboard` project, replace the `system.serviceModel` nodes contents with the following:
+
+	<system.serviceModel>
+		<client>
+			<endpoint name="HttpAnnouncementService" address="https://domain-local.results.com/Notifications_Announcement.svc" contract="Cxo.Domain.Notifications.Services.IAnnouncementService" binding="basicHttpBinding" />
+			<endpoint name="HttpCurrencyService" address="https://domain-local.results.com/Common_Currency.svc" contract="Cxo.Domain.Common.Services.ICurrencyService" binding="basicHttpBinding" />
+			<endpoint name="HttpMeetingInstanceService" address="https://domain-local.results.com/Meetings_MeetingInstance.svc" contract="Cxo.Domain.Meetings.Services.IMeetingInstanceService" binding="basicHttpBinding" />
+			<endpoint name="HttpMeetingService" address="https://domain-local.results.com/Meetings_Meeting.svc" contract="Cxo.Domain.Meetings.Services.IMeetingService" binding="basicHttpBinding" />
+			<endpoint name="HttpConnectedApplicationService" address="https://domain-local.results.com/Integrations_ConnectedApplicationService.svc" contract="Cxo.Domain.Integrations.Services.IConnectedApplicationService" binding="basicHttpBinding" />
+			<endpoint name="HttpApplicationService" address="https://domain-local.results.com/Integrations_ApplicationService.svc" contract="Cxo.Domain.Integrations.Services.IApplicationService" binding="basicHttpBinding" />
+		</client>
+		<bindings>
+			<customBinding>
+				<binding closeTimeout="00:10:00" openTimeout="00:01:00" receiveTimeout="00:10:00" sendTimeout="00:01:00">
+					<binaryMessageEncoding>
+						<readerQuotas maxArrayLength="114748364" maxBytesPerRead="114748364" maxDepth="128" maxNameTableCharCount="114748364" maxStringContentLength="114748364" />
+					</binaryMessageEncoding>
+					<httpsTransport transferMode="Streamed" maxBufferPoolSize="114748364" maxBufferSize="114748364" maxReceivedMessageSize="114748364" />
+				</binding>
+				<binding name="AspSmsX2Soap12">
+					<textMessageEncoding messageVersion="Soap12" />
+					<httpsTransport />
+				</binding>
+			</customBinding>
+			<basicHttpBinding>
+				<binding transferMode="Streamed" maxBufferPoolSize="114748364" maxReceivedMessageSize="114748364" maxBufferSize="114748364" closeTimeout="00:10:00" openTimeout="00:10:00" receiveTimeout="00:10:00" sendTimeout="00:10:00">
+					<readerQuotas maxDepth="32" maxStringContentLength="188192" maxArrayLength="600000000" maxBytesPerRead="4096" maxNameTableCharCount="16384" />
+				</binding>
+				<binding name="AspSmsX2Soap">
+				</binding>
+				<binding name="AspSmsX2Soap1" />
+			</basicHttpBinding>
+		</bindings>
+		<diagnostics>
+			<messageLogging logEntireMessage="true" logMessagesAtServiceLevel="true" logMessagesAtTransportLevel="true" logMalformedMessages="true" maxMessagesToLog="50000" maxSizeOfMessageToLog="4748364" />
+		</diagnostics>
+	</system.serviceModel>
+
 ### Tutorial 0 Step 4
 You have now completed the third step of this tutorial. Your code is now ready for step 4.
