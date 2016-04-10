@@ -390,5 +390,43 @@ As the CS-CQRS has some base requirements to ensure a safe migration for existin
 	GO
 	COMMIT
 
+### Hooking the WCF application into the demo
+
+Open the `OrdersController.cs` file in the `Northwind.Web.Dashboard\Controllers\OrdersController.cs` folder. Locate the `GetOrders` method and replace the body of the method with the following content:
+
+			var orderServiceFactory = new HttpOrderServiceChannelFactory();
+
+			IOrderService service = orderServiceFactory.CreateChannel();
+			var request2 = new ServiceRequestWithData<ISingleSignOnToken, OrderServiceGetAllOrdersParameters>
+			{
+				AuthenticationToken = new SingleSignOnToken(),
+				Data = new OrderServiceGetAllOrdersParameters()
+			};
+
+			// Act
+			IServiceResponseWithResultData<IEnumerable<OrderEntity>> response = service.GetAllOrders(request2);
+
+			IQueryable<OrderViewModel> orders = response.ResultData.Select(order => new OrderViewModel
+			{
+				CustomerID = order.CustomerId,
+				OrderID = order.OrderId,
+				EmployeeID = order.EmployeeId,
+				OrderDate = order.OrderDate,
+				ShipCountry = order.ShipCountry,
+				ShipVia = order.ShipViaId,
+				ShippedDate = order.ShippedDate,
+				ShipName = order.ShipName,
+				ShipAddress = order.ShipAddress,
+				ShipCity = order.ShipCity,
+				ShipPostalCode = order.ShipPostalCode
+
+			}).AsQueryable();
+
+			return orders;
+
+### Compile and Run
+
+Once compiled, you should now be able to start up the Northwind Dashboard Application. Once running, visit the url `/Home/ProductsAndOrders` of the Northwind Dashboard Application. Here you will see the orders and products are populating just as they did before... only now you are pulling data through the CS-CQRS platform... with minimal changes. At this point all other code still operates, and the new queries co-exist quite nicely
+
 ### Tutorial 0 Step 4
-You have now completed the third step of this tutorial. Your code is now ready for step 4.
+You have now completed the third step of this tutorial. Your code is now ready for [step 4](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-0:-Step-4:-Replacing-the-save-operations).
