@@ -326,16 +326,11 @@ Locate the stubb class `OrderService.cs` in the `Northwind.Domain\Northwind\Doma
 		}
 	}
 
-Finally, in the `web.config` file in the `Northwind.Web.Dashboard` project, replace the `system.serviceModel` nodes contents with the following:
+Finally, in the `web.config` file in the `Northwind.Web.Dashboard` project, replace the `system.serviceModel` nodes contents with the following (taking note to replace the `localhost:19759` value with the hostname and port of the WCF site):
 
 	<system.serviceModel>
 		<client>
-			<endpoint name="HttpAnnouncementService" address="https://domain-local.results.com/Notifications_Announcement.svc" contract="Cxo.Domain.Notifications.Services.IAnnouncementService" binding="basicHttpBinding" />
-			<endpoint name="HttpCurrencyService" address="https://domain-local.results.com/Common_Currency.svc" contract="Cxo.Domain.Common.Services.ICurrencyService" binding="basicHttpBinding" />
-			<endpoint name="HttpMeetingInstanceService" address="https://domain-local.results.com/Meetings_MeetingInstance.svc" contract="Cxo.Domain.Meetings.Services.IMeetingInstanceService" binding="basicHttpBinding" />
-			<endpoint name="HttpMeetingService" address="https://domain-local.results.com/Meetings_Meeting.svc" contract="Cxo.Domain.Meetings.Services.IMeetingService" binding="basicHttpBinding" />
-			<endpoint name="HttpConnectedApplicationService" address="https://domain-local.results.com/Integrations_ConnectedApplicationService.svc" contract="Cxo.Domain.Integrations.Services.IConnectedApplicationService" binding="basicHttpBinding" />
-			<endpoint name="HttpApplicationService" address="https://domain-local.results.com/Integrations_ApplicationService.svc" contract="Cxo.Domain.Integrations.Services.IApplicationService" binding="basicHttpBinding" />
+			<endpoint name="HttpOrderService" address="http://localhost:19759/Orders_OrderService.svc" contract="Northwind.Domain.Orders.Services.IOrderService" binding="basicHttpBinding" />
 		</client>
 		<bindings>
 			<customBinding>
