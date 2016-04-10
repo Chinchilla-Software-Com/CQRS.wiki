@@ -71,6 +71,7 @@ Create the following new project:
   * References:
     * Northwind
     * Northwind.Domain
+    * Northwind.Domain.Host
     * Northwind.Domain.Ninject
     * Northwind.ServiceHost.Ninject
     * System.Configuration
@@ -88,6 +89,47 @@ Right click on the `Northwind.Domain.Host.Web` web project and (just like in ste
 	COPY $(ProjectDir)..\Northwind.ServiceHost.Ninject\system.serviceModel.services.config $(ProjectDir)
 
 In the `\aspnet-mvc\Northwind.ServiceHost.Ninject\` folder locate and open the `app.config` file. Copy the contents of the `<system.serviceModel>` node into the `Web.config` file in the `\aspnet-mvc\Northwind.Domain.Host.Web` folder.
+
+Create a new folder `Configuration`, and add a new class `HostWebModule` and add the following content.
+
+	using cdmdotnet.Logging;
+	using cdmdotnet.Logging.Configuration;
+	using Cqrs.Configuration;
+	using Ninject.Modules;
+
+	/// <summary>
+	/// The <see cref="INinjectModule"/> for use with the domain package.
+	/// </summary>
+	public class HostWebModule : NinjectModule
+	{
+		public override void Load()
+		{
+			Bind<IConfigurationManager>()
+				.To<ConfigurationManager>()
+				.InSingletonScope();
+
+			Bind<ILoggerSettings>()
+				.To<LoggerSettingsConfigurationSection>()
+				.InSingletonScope();
+
+			RegisterLogger();
+		}
+
+		/// <summary>
+		/// Register the <see cref="ILogger"/>
+		/// </summary>
+		protected virtual void RegisterLogger()
+		{
+			Kernel.Unbind<ILogger>();
+
+			Bind<ILogger>()
+				.To<ConsoleLogger>()
+				.InSingletonScope();
+		}
+	}
+
+
+Your new WCF ASP.NET Web Application should be missing the Global Application Class (Global.asax) so add one. Open the `Global.asax.cs` and in the `Application_Start` method add the following code:
 
 ### Getting the Modelling extension updated and ready for the Host
 
