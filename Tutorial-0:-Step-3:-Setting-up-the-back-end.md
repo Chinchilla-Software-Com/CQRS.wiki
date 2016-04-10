@@ -288,7 +288,7 @@ From the UML Explorer:
   * Add the `Service` stereotype from the properties dialog to class.
   * Under the `Service` stereotype:
     * Add the value `Orders` to the `Aggregate Root` property.
-  * Add an operation named `GetAll`
+  * Add an operation named `GetAllOrders`
     * Add the `Service Method` stereotype from the properties dialog to class.
     * Set the `Return Type` to `Northwind::Domain::Orders::Order`
       * Set the `Multiplicity` to `*`
