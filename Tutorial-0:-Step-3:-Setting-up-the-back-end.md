@@ -280,5 +280,18 @@ Once compiled, you should now be able to start up the WCF Web Application. Once 
 
 If you get an error message similar to `Could not find a base address that matches scheme https for the endpoint with binding BasicHttpBinding. Registered base address schemes are [http].`, locate the following line in your web.config `<security mode="Transport" />` and remove it. This will disable HTTPS
 
+### Adding a query service
+
+From the UML Explorer:
+
+* Add a new class named `OrderService` in the `Northwind\Domain\Orders\Services` node/package.
+  * Add the `Service` stereotype from the properties dialog to class.
+  * Under the `Service` stereotype:
+    * Add the value `Orders` to the `Aggregate Root` property.
+  * Add an operation named `GetAll`
+    * Add the `Service Method` stereotype from the properties dialog to class.
+    * Set the `Return Type` to `Northwind::Domain::Orders::Order`
+      * Set the `Multiplicity` to `*`
+
 ### Tutorial 0 Step 4
 You have now completed the third step of this tutorial. Your code is now ready for step 4.
