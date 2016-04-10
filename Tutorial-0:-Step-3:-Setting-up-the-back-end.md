@@ -90,7 +90,7 @@ Right click on the `Northwind.Domain.Host.Web` web project and (just like in ste
 
 In the `\aspnet-mvc\Northwind.ServiceHost.Ninject\` folder locate and open the `app.config` file. Copy the contents of the `<system.serviceModel>` node into the `Web.config` file in the `\aspnet-mvc\Northwind.Domain.Host.Web` folder.
 
-Create a new folder `Configuration`, and add a new class `HostWebModule` and add the following content.
+Create a new folder `Configuration`, and add a new class `WebHostModule` and add the following content.
 
 	using cdmdotnet.Logging;
 	using cdmdotnet.Logging.Configuration;
@@ -100,7 +100,7 @@ Create a new folder `Configuration`, and add a new class `HostWebModule` and add
 	/// <summary>
 	/// The <see cref="INinjectModule"/> for use with the domain package.
 	/// </summary>
-	public class HostWebModule : NinjectModule
+	public class WebHostModule : NinjectModule
 	{
 		public override void Load()
 		{
@@ -128,8 +128,96 @@ Create a new folder `Configuration`, and add a new class `HostWebModule` and add
 		}
 	}
 
+Add a new class to the root folder of your new WCF ASP.NET Web Application named `WebHost` and add the following content:
+	using Northwind.Domain.Host.Web.Configuration;
 
-Your new WCF ASP.NET Web Application should be missing the Global Application Class (Global.asax) so add one. Open the `Global.asax.cs` and in the `Application_Start` method add the following code:
+	public class WebHost : DomainHost<WebHostModule>
+	{
+		protected override void Run()
+		{
+		}
+	}
+
+Your new WCF ASP.NET Web Application should be missing the Global Application Class (Global.asax) so add one. Open the `Global.asax.cs` and in the `Application_Start` method add the following content:
+
+	using System;
+	using System.Security;
+	using cdmdotnet.Logging;
+	using Cqrs.Ninject.Configuration;
+
+	public class Global : System.Web.HttpApplication
+	{
+		protected void Application_Start(object sender, EventArgs e)
+		{
+			var host = new WebHost();
+			host.Start();
+
+			try
+			{
+				ILogger logger = NinjectDependencyResolver.Current.Resolve<ILogger>();
+
+				if (logger != null)
+				{
+					NinjectDependencyResolver.Current.Resolve<ICorrelationIdHelper>().SetCorrelationId(Guid.Empty);
+					logger.LogInfo("Application started.");
+				}
+			}
+			catch { }
+		}
+
+		protected void Application_End(object sender, EventArgs e)
+		{
+			try
+			{
+				ILogger logger = NinjectDependencyResolver.Current.Resolve<ILogger>();
+
+				if (logger != null)
+				{
+					NinjectDependencyResolver.Current.Resolve<ICorrelationIdHelper>().SetCorrelationId(Guid.Empty);
+					logger.LogInfo("Application stopped.");
+				}
+			}
+			catch { }
+		}
+
+		protected void Application_Error(object sender, EventArgs e)
+		{
+			try
+			{
+				Exception ex = Server.GetLastError();
+
+				ILogger logger = NinjectDependencyResolver.Current.Resolve<ILogger>();
+				Action<string, string, Exception> loggerFunction = logger.LogError;
+				if (ex is SecurityException)
+					loggerFunction = logger.LogWarning;
+
+				loggerFunction("An error occurred.", null, ex);
+			}
+			catch { }
+		}
+
+		protected void Application_BeginRequest(object sender, EventArgs e)
+		{
+			try
+			{
+				ICorrelationIdHelper correlationIdHelper = NinjectDependencyResolver.Current.Resolve<ICorrelationIdHelper>();
+				correlationIdHelper.SetCorrelationId(Guid.NewGuid());
+			}
+			catch (NullReferenceException) { }
+		}
+
+		protected void Application_AuthenticateRequest(object sender, EventArgs e)
+		{
+		}
+
+		protected void Session_Start(object sender, EventArgs e)
+		{
+		}
+
+		protected void Session_End(object sender, EventArgs e)
+		{
+		}
+	}
 
 ### Getting the Modelling extension updated and ready for the Host
 
