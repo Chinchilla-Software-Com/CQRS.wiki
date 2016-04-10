@@ -68,5 +68,10 @@ As in the first step, navigate to the `Northwind.Models.uml` file located in the
 
 At the beginning of line 5, which should contain the xml node `appliedStereotypesInternal` from step 1, replace the originally added xml node with the updated content from the xml file [code generation node 2](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/code-generation-nodes-2.xml).
 
+### Generate
+Right click on the root level node in the UML Model Explorer and select "Generate Code". The new `Northwind.Domain.Host` will have the rest of the necessary host files generated for you.
+
+![Set Up Code Generation](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/Set-Up-Code-Generation.png)
+
 ### Tutorial 0 Step 4
 You have now completed the third step of this tutorial. Your code is now ready for step 4.
