@@ -36,7 +36,7 @@ From the UML Explorer:
 
 For each field in the `Orders` table, add a property to the new class as an `attribute`:
 * OrderId (Type: `Integer`)
-* CustomerId (Type: `Integer`)
+* CustomerId (Type: `String`)
 * EmployeeId (Type: `Integer`)
 * OrderDate (Type: `System::DateTime`)
 * RequiredDate (Type: `System::DateTime`)
