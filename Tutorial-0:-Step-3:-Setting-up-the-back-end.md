@@ -7,8 +7,8 @@ Check out the code and navigate to the `/NorthwindDemo/step-2` folder.
 ### The plan
 This tutorial will demonstrate how to have a separated back-end. This will be in the form of a separate website that is communicated with via WCF. This simulates how you can use a cloud provider like [Microsoft Azure](https://azure.microsoft.com/en-us/) and [Azure websites/app](https://azure.microsoft.com/en-us/services/app-service/web/) to scale up your back-end as required. The rest of this tutorial will not go into how you scale [Azure websites/app](https://azure.microsoft.com/en-us/services/app-service/web/), there is much better advise available using Google to research that topic.
 
-### Prepare new WCF projects
-To prepare your solution for WCF we need to create some new projects. These project will be collectively called the `host` system. To start, the following new project:
+### Prepare new `Host` projects
+To prepare your solution for WCF we need to create some new projects. These project will be collectively called the `host` system. To start, create the following new project:
 *  `Northwind.Domain.Host` (Type: `class library`)
   * References:
     * Northwind
@@ -61,6 +61,33 @@ Add another class named `DomainConfiguration.cs` adding the following content.
 			NinjectDependencyResolver.Start();
 		}
 	}
+
+This particular project is created now, as it is a requirement, not for this part of the tutorial, but later on IF you choose to use an out-of-process message/service bus
+
+### Prepare the WCF `Host` project
+
+Create the following new project:
+*  `Northwind.Domain.Host.Web` (Type: `ASP.NET Web Application`, using the `Empty` template)
+  * References:
+    * Northwind
+    * Northwind.Domain
+    * Northwind.Domain.Ninject
+    * Northwind.ServiceHost.Ninject
+    * System.Configuration
+    * System.Runtime.Serialization
+    * System.ServiceModel
+  * NuGet Packages:
+    * Cqrs
+    * Cqrs.Ninject
+    * Cqrs.Ninject.InProcess.CommandBus
+    * Cqrs.Ninject.InProcess.EventBus
+
+Right click on the `Northwind.Domain.Host.Web` web project and (just like in step 2) select `Properties`. Under `Build Events` add the following to the `Post-build event command line`
+
+	COPY $(ProjectDir)..\Northwind.ServiceHost.Ninject\system.serviceModel.serviceHostingEnvironment.config $(ProjectDir)
+	COPY $(ProjectDir)..\Northwind.ServiceHost.Ninject\system.serviceModel.services.config $(ProjectDir)
+
+In the `\aspnet-mvc\Northwind.ServiceHost.Ninject\` folder locate and open the `app.config` file. Copy the contents of the `<system.serviceModel>` node into the `Web.config` file in the `\aspnet-mvc\Northwind.Web.Dashboard` folder.
 
 ### Getting the Modelling extension updated and ready for the Host
 
