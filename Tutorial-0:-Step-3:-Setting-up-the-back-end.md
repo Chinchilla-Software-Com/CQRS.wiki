@@ -82,6 +82,7 @@ Create the following new project:
     * Cqrs.Ninject
     * Cqrs.Ninject.InProcess.CommandBus
     * Cqrs.Ninject.InProcess.EventBus
+    * Ninject.Extensions.Wcf
 
 Right click on the `Northwind.Domain.Host.Web` web project and (just like in step 2) select `Properties`. Under `Build Events` add the following to the `Post-build event command line`
 
