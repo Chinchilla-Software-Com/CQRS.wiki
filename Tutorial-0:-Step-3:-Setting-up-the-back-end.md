@@ -57,6 +57,8 @@ Add another class named `DomainConfiguration.cs` adding the following content.
 			NinjectDependencyResolver.ModulesToLoad.Add(new InProcessEventBusModule<ISingleSignOnToken>());
 			NinjectDependencyResolver.ModulesToLoad.Add(new InProcessCommandBusModule<ISingleSignOnToken>());
 			NinjectDependencyResolver.ModulesToLoad.Add(new DomainNinjectModule());
+
+			StartResolver();
 		}
 
 		protected virtual void StartResolver()
