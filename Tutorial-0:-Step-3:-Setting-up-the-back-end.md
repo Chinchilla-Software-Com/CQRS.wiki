@@ -87,7 +87,7 @@ Right click on the `Northwind.Domain.Host.Web` web project and (just like in ste
 	COPY $(ProjectDir)..\Northwind.ServiceHost.Ninject\system.serviceModel.serviceHostingEnvironment.config $(ProjectDir)
 	COPY $(ProjectDir)..\Northwind.ServiceHost.Ninject\system.serviceModel.services.config $(ProjectDir)
 
-In the `\aspnet-mvc\Northwind.ServiceHost.Ninject\` folder locate and open the `app.config` file. Copy the contents of the `<system.serviceModel>` node into the `Web.config` file in the `\aspnet-mvc\Northwind.Web.Dashboard` folder.
+In the `\aspnet-mvc\Northwind.ServiceHost.Ninject\` folder locate and open the `app.config` file. Copy the contents of the `<system.serviceModel>` node into the `Web.config` file in the `\aspnet-mvc\Northwind.Domain.Host.Web` folder.
 
 ### Getting the Modelling extension updated and ready for the Host
 
