@@ -18,7 +18,47 @@ To prepare your solution for WCF we need to create some new projects. These proj
   * NuGet Packages:
     * Cqrs
     * Cqrs.Ninject
+    * Cqrs.Ninject.InProcess.CommandBus
+    * Cqrs.Ninject.InProcess.EventBus
 
+Add a folder named `Configuration`, and then add a class in the new folder named `ServicePointManagerConfiguration.cs` adding the following content.
+
+	using System.Net;
+
+	public class ServicePointManagerConfiguration
+	{
+		public void Start()
+		{
+			// https://alexandrebrisebois.wordpress.com/2013/03/24/why-are-webrequests-throttled-i-want-more-throughput/
+			ServicePointManager.UseNagleAlgorithm = false;
+			ServicePointManager.DefaultConnectionLimit = 1000;
+		}
+	}
+
+Add another class named `DomainConfiguration.cs` adding the following content.
+
+	using Cqrs.Authentication;
+	using Cqrs.Ninject.Configuration;
+	using Cqrs.Ninject.InProcess.CommandBus.Configuration;
+	using Cqrs.Ninject.InProcess.EventBus.Configuration;
+	using Northwind.Domain.Configuration;
+	using Ninject.Modules;
+
+	public class DomainConfiguration<THostModule>
+			where THostModule : NinjectModule, new()
+	{
+		public void Start()
+		{
+			NinjectDependencyResolver.ModulesToLoad.Add(new THostModule());
+			NinjectDependencyResolver.ModulesToLoad.Add(new CqrsModule<ISingleSignOnToken, SingleSignOnTokenValueHelper>());
+			NinjectDependencyResolver.ModulesToLoad.Add(new SimplifiedSqlModule<ISingleSignOnToken>());
+			NinjectDependencyResolver.ModulesToLoad.Add(new InProcessEventBusModule<ISingleSignOnToken>());
+			NinjectDependencyResolver.ModulesToLoad.Add(new InProcessCommandBusModule<ISingleSignOnToken>());
+			NinjectDependencyResolver.ModulesToLoad.Add(new DomainNinjectModule());
+
+			NinjectDependencyResolver.Start();
+		}
+	}
 
 
 ### Tutorial 0 Step 4
