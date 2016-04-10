@@ -97,6 +97,7 @@ Right click on the `Northwind.Domain.Host.Web` web project and (just like in ste
 In the `\aspnet-mvc\Northwind.ServiceHost.Ninject\` folder locate and open the `app.config` file. Copy the contents of the `<system.serviceModel>` node into the `Web.config` file in the `\aspnet-mvc\Northwind.Domain.Host.Web` folder.
 
 Add your connection string to the web.config as an `appSetting` like follows:
+
 	<add key="SqlDataStoreDbFileOrServerOrConnection" value="Data Source=.\MSSQLSERVER2014;Initial Catalog=Northwind;Integrated Security=True;Connection Timeout=30;"/>
 
 
@@ -272,6 +273,12 @@ At the beginning of line 5, which should contain the xml node `appliedStereotype
 Right click on the root level node in the UML Model Explorer and select "Generate Code". The new `Northwind.Domain.Host` will have the rest of the necessary host files generated for you.
 
 ![Set Up Code Generation](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/Tutorial-0/Set-Up-Code-Generation.png)
+
+### Compile and Run
+
+Once compiled, you should now be able to start up the WCF Web Application. Once running, visit the url `/Orders_OrderService.svc` of the WCF Web Application.
+
+If you get an error message similar to `Could not find a base address that matches scheme https for the endpoint with binding BasicHttpBinding. Registered base address schemes are [http].`, locate the following line in your web.config `<security mode="Transport" />` and remove it. This will disable HTTPS
 
 ### Tutorial 0 Step 4
 You have now completed the third step of this tutorial. Your code is now ready for step 4.
