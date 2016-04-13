@@ -1,8 +1,10 @@
-Getting started with a tutorial
+Getting started with a tutorial... or two
 
-This tutorial is intended to give an introduction to using CS-CQRS by creating a simple banking ATM and teller terminal using C#.
+We have two tutorials, one is a rather basic/lite introduction taking an existing website (a Northwind Trading co example) and added the CS-CQRS framework to it. This is (intelligently) named [Tutorial 0](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-0:-Quick-Northwind-sample.).
 
-This is not going to be a "Hello World" example. Because enterprise grade applications and intelligence engines aren't as simple as displaying the words "Hello" and "World" on-screen, we'll start with some real-world scenarios, then continue to add on to them, eventually building up a whole ATM and teller terminal.
+The other tutorial is intended to give a deeper introduction to using CS-CQRS by creating a simple banking ATM and teller terminal using C#.
+
+This second tutorial is not a "Hello World" example. Because enterprise grade applications and intelligence engines aren't as simple as displaying the words "Hello" and "World" on-screen, we'll start with some real-world scenarios, then continue to add on to them, eventually building up a whole ATM and teller terminal.
 
 ## Tutorials
 
