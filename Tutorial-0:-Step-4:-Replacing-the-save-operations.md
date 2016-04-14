@@ -4,3 +4,8 @@ If you missed it, this is the fourth step, following on from [step 3](https://gi
 ### To start:
 Check out the code and navigate to the `/NorthwindDemo/step-3` folder.
 
+### Sql Updates
+
+Locate the `EventStoreTable-SqlServer.sql` sql script in the `tools` folder of `\aspnet-mvc\Northwind\tools`. Execute this script on the Northwind database to add the event store.
+
+Next, as the CS-CQRS framework has moved on from the 1990's and integer base identifiers to using Guids/Uuids...
