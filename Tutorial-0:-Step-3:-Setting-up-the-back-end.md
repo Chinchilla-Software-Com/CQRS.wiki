@@ -426,7 +426,7 @@ Open the `OrdersController.cs` file in the `Northwind.Web.Dashboard\Controllers\
 
 ### Compile and Run
 
-Once compiled, you should now be able to start up the Northwind Dashboard Application. Once running, visit the url `/Home/ProductsAndOrders` of the Northwind Dashboard Application. Here you will see the orders and products are populating just as they did before... only now you are pulling data through the CS-CQRS platform... with minimal changes. At this point all other code still operates, and the new queries co-exist quite nicely
+Once compiled, you should now be able to start up the Northwind Dashboard Application. Once running, visit the url `/Home/ProductsAndOrders` of the Northwind Dashboard Application. Here you will see the orders and products are populating just as they did before... only now you are pulling data through the CS-CQRS platform... with minimal changes. At this point all other code still operates, and the new queries co-exist quite nicely.
 
 ### Tutorial 0 Step 4
 You have now completed the third step of this tutorial. Your code is now ready for [step 4](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-0:-Step-4:-Replacing-the-save-operations).
