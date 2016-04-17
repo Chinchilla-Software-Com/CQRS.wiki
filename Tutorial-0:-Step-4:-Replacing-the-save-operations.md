@@ -48,6 +48,10 @@ Open the `OrdersController.cs` file in the `Northwind.Web.Dashboard\Controllers\
 
 Once compiled, you should now be able to start up the Northwind Dashboard Application. Once running, visit the url `/Home/ProductsAndOrders` of the Northwind Dashboard Application. At the top of the orders grid is a button `Create new order`, clicking on that will activate the `new order` widget, which, when the `Update` button is clicked, the above new code will be executed, adding a new order.
 
+### Advanced Event Enhancements
+
+For anyone interested in a more advanced way to process the WCF API, there is an [advanced enhancement](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-0:-Step-4.1:-An-advanced-enhancement) article
+
 ### Tutorial 0 Step 5
 
 You have now completed the fourth step of this tutorial. Your code is now ready for step 5.
