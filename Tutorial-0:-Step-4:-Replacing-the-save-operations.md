@@ -40,31 +40,7 @@ Open the `OrdersController.cs` file in the `Northwind.Web.Dashboard\Controllers\
 					}
 				};
 
-				// Act
-				IServiceResponseWithResultData<OrderEntity> response2 = service.CreateOrder(request2);
-				Guid correlationId = response2.CorrelationId;
-
-				var request3 = new ServiceRequestWithData<ISingleSignOnToken, Guid>
-				{
-					AuthenticationToken = new SingleSignOnToken(),
-					Data = correlationId
-				};
-
-				IEnumerable<EventData> result;
-				int loopCount = 0;
-
-				// We're using an in-process bus so this isn't actually necassary, but it demonstrates how to wait for the command and event bus to complete their processes
-				do
-				{
-					// Wait 0.5 of a second and ask again
-					if (loopCount > 0)
-						System.Threading.Thread.Sleep(500);
-
-					IServiceResponseWithResultData<IEnumerable<EventData>> response3 = service.GetEventData(request3);
-					result = response3.ResultData;
-					result = result.Where(x => x.EventType == typeof (OrderCreated).AssemblyQualifiedName);
-				} while (!result.Any() && loopCount++ < 10);
-
+				service.CreateOrder(request2);
 			}
 			return Json(new[] { order }.ToDataSourceResult(request, ModelState));
 
