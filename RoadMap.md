@@ -15,7 +15,16 @@ Expected release date: 7th June 2017
 * Added Telemetry tracking with Azure ApplicationInsights.
 * Added Azure service and event bus for event and command buses.
 * Added Azure table and blob storage for data stores and event stores.
+* A new Domain driven CQRS.NET project/solution template in the Visual Studio gallery... look for it by searching CQRS from the "New project" dialogue when starting your next project.
 * Heaps of bugfixes.
+
+### Documentation
+
+Expected release date: June/July 2017
+
+* Basic Hello World samples.
+* Adding Azure Servicebus and scaling out
+* Adding complex data models by moving from Sql to NoSQL with Azure Cosmos DB.
 
 ## Version 3.0
 
