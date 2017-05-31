@@ -4,6 +4,9 @@ To stay up-to-date make sure you check out our [blog](https://cqrs-net.blogspot.
 
 This wiki makes several assumptions about your level of knowledge of what [Command Query Responsibility Segregation (CQRS)](https://en.wikipedia.org/wiki/Command%E2%80%93query_separation) is. We won't go to far into the ideas or principals, and focus on how to use our platform to code and save money using our platform.
 
+### Roadmap
+Read more on [up-coming releases](RoadMap).
+
 ### Commercial Support
 Commercial support is now available from [Chinchilla Software](http://www.chinchillasoftware.co.nz/)
 
