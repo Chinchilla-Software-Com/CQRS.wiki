@@ -11,7 +11,7 @@ Read more on [up-coming releases](RoadMap).
 Commercial support is now available from [Chinchilla Software](http://www.chinchillasoftware.co.nz/)
 
 ### Basics
-* [What is CQRS.NET](what-is-cs-cqrs)
+* [What is Chinchilla Software (formerly CS-CQRS)](What-is-Chinchilla-Software)
 
 ### Concepts
 * [Message Distribution](Message-Distribution)
