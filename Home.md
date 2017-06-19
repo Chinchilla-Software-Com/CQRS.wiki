@@ -20,6 +20,7 @@ Commercial support is now available from [Chinchilla Software](http://www.chinch
 
 ### Getting into it
 * [Installation](installation)
+* [Hello World example](hello-world-example-1)
 * [Getting Started](getting-started)
   * [Tutorial 0: Converting a Northwind example to CQRS.](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-0:-Quick-Northwind-sample.)
   * [Tutorial 1: Starting a new project](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Starting-a-new-project.)
