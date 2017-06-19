@@ -10,7 +10,7 @@ Read more on [up-coming releases](RoadMap).
 ### Commercial Support
 Commercial support is now available from [Chinchilla Software](http://www.chinchillasoftware.co.nz/)
 
-### Basics
+### Enterprise Level Automation
 * [What is Chinchilla Software (formerly CS-CQRS)](What-is-Chinchilla-Software)
 
 ### Concepts
