@@ -1,8 +1,14 @@
-0.1 Create a new ASP.NET Web Application (make sure .net framework 4.5 is selected.) as per https://docs.microsoft.com/en-us/aspnet/mvc/overview/security/create-an-aspnet-mvc-5-app-with-facebook-and-google-oauth2-and-openid-sign-on and make sure WebAPI AND MVC are selected 
-0.2 In our tests we enabled Google External Authentication.
+## Pre-setup
+* Create a new ASP.NET Web Application (make sure .net framework 4.5 is selected.) as per https://docs.microsoft.com/en-us/aspnet/mvc/overview/security/create-an-aspnet-mvc-5-app-with-facebook-and-google-oauth2-and-openid-sign-on and make sure WebAPI AND MVC are selected 
+* In our tests we enabled Google External Authentication.
 
-1.1. Add the Cqrs.Ninject.WebApi nuget package
-1.2. Add a new class named EventToHubProxy, with the following content
+## 1 Add CQRS.NET
+
+1. Add the `Cqrs.Ninject.WebApi` nuget package
+2. Add a new class named `EventToHubProxy`, with the following content:
+
+`	// C#`
+
 	namespace HelloWorld.Code
 	{
 		using cdmdotnet.Logging;
@@ -19,17 +25,19 @@
 		}
 	}
 
-1.3. In global.asax.cs, replace the inherited class of HttpApplication with CqrsHttpApplication<string, EventToHubProxy> and set the following namespaces
-	using Cqrs.Ninject.Configuration;
-	using Cqrs.WebApi;
-	using HelloWorld.Code;
+3. In `global.asax.cs`, replace the inherited class of `HttpApplication` with `CqrsHttpApplication<string, EventToHubProxy>` and set the following namespaces:
+* `using Cqrs.Ninject.Configuration;`
+* `using Cqrs.WebApi;`
+* `using HelloWorld.Code;`
+4. Remove the existing `Application_Start` method and add the follow to `Global.asax.cs`.
 
-1.4. Remove the existing Application_Start method and add the follow to Global.asax.cs
+`	// C#`
+
 	protected override void ConfigureDefaultDependencyResolver()
 	{
 		DependencyResolver = NinjectDependencyResolver.Current;
 	}
-
+	
 	protected override void ConfigureMvc()
 	{
 		AreaRegistration.RegisterAllAreas();
@@ -38,39 +46,69 @@
 		RouteConfig.RegisterRoutes(RouteTable.Routes);
 		BundleConfig.RegisterBundles(BundleTable.Bundles);
 	}
-1.5. Remove the following line from \App_Start\WebApiConfig.cs
-	config.MapHttpAttributeRoutes();
-1.6. Add the following app setting
-		<add key="Cqrs.WebApi.AuthenticationTokenType" value="string" />
-1.7. Add the following to Views/Shared/_Layout.cshtml, right before </head> tag.
-	<script src="@Url.Content("~/Client/")" type="text/javascript"></script>
-1.8. In Views/Shared/_Layout.cshtml move the JQuery bundle from the bottom of the file to one line after the title.
-1.9. Compile and run the site
+5. Remove the following line from `\App_Start\WebApiConfig.cs`:
 
-2.1. Add the following to Views/Shared/_Layout.cshtml, before the script from step 1.7.
+`	config.MapHttpAttributeRoutes();`
+
+6. Add the following app setting:
+
+`		<add key="Cqrs.WebApi.AuthenticationTokenType" value="string" />`
+
+7. Add the following to `Views/Shared/_Layout.cshtml`, right before </head> tag:
+
+`	<script src="@Url.Content("~/Client/")" type="text/javascript"></script>`
+
+8. In `Views/Shared/_Layout.cshtml` move the JQuery bundle from the bottom of the file to one line after the title.
+9. Compile and run the site
+
+## 2 Add SignalR and the automated CQRS Java-Script client
+
+1. Add the following to `Views/Shared/_Layout.cshtml`, before the script from step 1.7.
+
+`	<!-- HTML -->`
+
 	@Scripts.Render("~/bundles/SignalR")
 	<script src="@Url.Content("~/signalr/hubs")" type="text/javascript"></script>
-2.2. Add the Microsoft.AspNet.SignalR.JS version 2.2.2 nuget package
-2.3. Add the following to the RegisterBundles method in \App_Start\BundleConfig.cs
-	bundles.Add(new ScriptBundle("~/bundles/SignalR").Include("~/Scripts/jquery.signalR-2.2.2.js"));
-2.4. Add the following to the end of the Startup method in \Startup.cs
-	new Cqrs.WebApi.SignalR.Hubs.SignalRStartUp().Configuration(app);
-2.5. Check Views/Shared/_Layout.cshtml and make sure the following is not near the end of the file.
-	@Scripts.Render("~/bundles/jquery")
-This should be just after the title.
-2.6. Compile and run the site. Open the developer tools for your browser and in the console entering the following command should return an object.
-	window.api
 
-3.1. Add js.cookie.js to your Scripts folder from https://github.com/js-cookie/js-cookie/blob/v2.1.3/src/js.cookie.js
-3.2. Add the following to the RegisterBundles method in \App_Start\BundleConfig.cs
-	bundles.Add(new ScriptBundle("~/bundles/Cookies").Include("~/Scripts/js.cookie.js"));
-3.3. Add the following to Views/Shared/_Layout.cshtml, after the script from step 2.3.
-	@Scripts.Render("~/bundles/Cookies")
-3.4. Add the foolowing namespaces to Global.asax.cs
-	using System;
-	using System.Web;
-	using Cqrs.Authentication;
-3.5. Add the following to Global.asax.cs
+2. Add the `Microsoft.AspNet.SignalR.JS version 2.2.2` nuget package.
+
+3. Add the following to the `RegisterBundles` method in `\App_Start\BundleConfig.cs`
+
+`	bundles.Add(new ScriptBundle("~/bundles/SignalR").Include("~/Scripts/jquery.signalR-2.2.2.js"));`
+
+4. Add the following to the end of the `Startup` method in `\Startup.cs`
+
+`	new Cqrs.WebApi.SignalR.Hubs.SignalRStartUp().Configuration(app);`
+
+5. Check `Views/Shared/_Layout.cshtml` and make sure the following is not near the end of the file.
+
+`	@Scripts.Render("~/bundles/jquery")`
+
+This should be just after the title.
+
+6. Compile and run the site. Open the developer tools for your browser and in the console entering the following command should return an object.
+
+`	window.api`
+
+## 3 Configure SignalR with CQRS.NET
+
+1. Add `js.cookie.js` to your Scripts folder from [GitHub](https://github.com/js-cookie/js-cookie/blob/v2.1.3/src/js.cookie.js)
+2. Add the following to the `RegisterBundles` method in `\App_Start\BundleConfig.cs`
+
+`	bundles.Add(new ScriptBundle("~/bundles/Cookies").Include("~/Scripts/js.cookie.js"));`
+
+3. Add the following to `Views/Shared/_Layout.cshtml`, after the script from step 2.3.
+
+`	@Scripts.Render("~/bundles/Cookies")`
+
+4. Add the following namespaces to `Global.asax.cs`
+* `using System;`
+* `using System.Web;`
+* `using Cqrs.Authentication;`
+
+5. Add the following to `Global.asax.cs`
+
+`	// C#`
 
 		protected override void Application_BeginRequest(object sender, EventArgs e)
 		{
@@ -84,7 +122,10 @@ This should be just after the title.
 				DependencyResolver.Resolve<IAuthenticationTokenHelper<string>>().SetAuthenticationToken(authCookie.Value);
 			}
 		}
-3.6. Add the following to Views/Shared/_Layout.cshtml, right before </head> tag.
+6. Add the following to `Views/Shared/_Layout.cshtml`, right before `</head>` tag.
+
+`	<!-- HTML -->`
+
 	<script type="text/javascript">
 		var cqrsNotificationHub;
 		$(function () {
@@ -109,19 +150,28 @@ This should be just after the title.
 			});
 		});
 	</script>
-3.7. Compile and run the site. Open the developer tools for your browser and check the console. You should see a message "Now registered to receive notifications.".
 
-4.1. Add the following to the top of the web.config file
+7. Compile and run the site. Open the developer tools for your browser and check the console. You should see a message `Now registered to receive notifications.`.
+
+## 4 Configure CQRS.NET, Add a sample controller and View
+### Logging, CQRS.NET networking (the command bus and event bus)
+
+1. Add the following to the top of the web.config file
+
 	<configSections>
 		<section name="LoggerSettings" type="cdmdotnet.Logging.Configuration.LoggerSettingsConfigurationSection, cdmdotnet.Logging" />
 	</configSections>
 	<LoggerSettings EnableInfo="false" EnableDebug="false" EnableProgress="false" EnableWarning="true" EnableError="true" EnableFatalError="true" EnableSensitive="false" EnableThreadedLogging="true" ModuleName="MyCompany" Instance="MyApplication" EnvironmentInstance="Server1" Environment="Production" EnableThreadedLoggingOutput="false" UsePerformanceCounters="false" UseApplicationInsightTelemetryHelper="false" SqlDatabaseLogsConnectionStringName="Logging" SqlDatabaseTableName="Logs" />
-4.2. Add the follow packages:
-	Cqrs.Ninject.InProcess.CommandBus
-	Cqrs.Ninject.InProcess.EventBus
-	Ninject.MVC3 version 3.2.1.0
-4.3. Remove the now auto added file \App_Start\NinjectWebCommon.cs
-4.4. Add a new class to the App_Start folder as follows:
+2. Add the follow packages:
+* `Cqrs.Ninject.InProcess.CommandBus`
+* `Cqrs.Ninject.InProcess.EventBus`
+* `Ninject.MVC3 version 3.2.1.0`
+
+3. Remove the now auto added file `\App_Start\NinjectWebCommon.cs`
+4. Add a new class to the `App_Start` folder as follows:
+
+`	// C#`
+
 	[assembly: WebActivatorEx.PreApplicationStartMethod(typeof(HelloWorld.HelloWorldConfiguration), "ConfigureNinject", Order = 40)]
 	[assembly: WebActivatorEx.PreApplicationStartMethod(typeof(HelloWorld.HelloWorldConfiguration), "ConfigureMvc", Order = 60)]
 
@@ -147,7 +197,13 @@ This should be just after the title.
 			}
 		}
 	}
-4.5. Add an Empty MVC 5 Controller named Sample as follows:
+
+### Sample MVC controller, Index HTTP-GET MVC controller method, Index Razor view
+
+5. Add an Empty MVC 5 Controller named Sample as follows:
+
+`	// C#`
+
 	[Authorize]
 	public class SampleController : Controller
 	{
@@ -157,7 +213,11 @@ This should be just after the title.
 			return View();
 		}
 	}
-4.6. Add an Index razor view for the new Sample MVC Controller as follows:
+
+6. Add an Index razor view for the new Sample MVC Controller as follows:
+
+`	<!-- HTML -->`
+
 	@{
 		ViewBag.Title = "Sample Command and Event via SignalR";
 	}
@@ -179,7 +239,11 @@ This should be just after the title.
 			};
 		});
 	</script>
-4.7. Replace the navigation menu code in \Views\Shared\_Layout.cshtml as follows
+
+7. Replace the navigation menu code in `\Views\Shared\_Layout.cshtml` as follows
+
+`	<!-- HTML -->`
+
 	<ul class="nav navbar-nav">
 		<li>@Html.ActionLink("Home", "Index", "Home")</li>
 		<!-- This is the new link to the same page -->
@@ -187,9 +251,15 @@ This should be just after the title.
 		<li>@Html.ActionLink("About", "About", "Home")</li>
 		<li>@Html.ActionLink("Contact", "Contact", "Home")</li>
 	</ul>
-4.8. Compile and run the site. Click on the new Sample link in the menu (you may have to log in). The "Say Hello" button will appear once SignalR is ready and registered.
 
-5.1. Create a new command as follows:
+8. Compile and run the site. Click on the new `Sample` link in the menu (you may have to log in). The `Say Hello` button will appear once SignalR is ready and registered.
+
+## 5 Add Commands, Events and Handlers
+### Sample WebAPI controller, SayHello HTTP-GET WebAPI controller method, a command, an event a command handler and an event handler.
+
+1. Create a new command as follows:
+`	// C#`
+
 	namespace HelloWorld.Code.Commands
 	{
 		using System;
@@ -239,9 +309,14 @@ This should be just after the title.
 		}
 	}
 
-5.2. Create a new event as follows:
-NOTE 1 This event has the NotifyCallerEvent attribute. This means the event will be sent to the browser via SignalR
+2. Create a new event as follows:
+
+NOTE 1 This event has the `NotifyCallerEvent` attribute. This means the event will be sent to the browser via SignalR
+
 NOTE 2 If you change the namespace of this class, you will need to update the string in step 5.7.
+
+`	// C#`
+
 	namespace HelloWorld.Code.Events
 	{
 		using System;
@@ -295,7 +370,10 @@ NOTE 2 If you change the namespace of this class, you will need to update the st
 		}
 	}
 
-5.3. Add an Empty Web API 2 Controller named SampleApi as follows:
+3. Add an Empty Web API 2 Controller named `SampleApi` as follows:
+
+`	// C#`
+
 	namespace HelloWorld.Controllers
 	{
 		using System.Web.Http;
@@ -328,7 +406,10 @@ NOTE 2 If you change the namespace of this class, you will need to update the st
 		}
 	}
 
-5.4. Add a command handler as follows:
+4. Add a command handler as follows:
+
+`	// C#`
+
 	namespace HelloWorld.Code.Commands.Handlers
 	{
 		using Cqrs.Commands;
@@ -355,7 +436,10 @@ NOTE 2 If you change the namespace of this class, you will need to update the st
 		}
 	}
 
-5.5. Add an event handler by modifying the EventToHubProxy class created in step 1.2:
+5. Add an event handler by modifying the `EventToHubProxy` class created in step 1.2:
+
+`	// C#`
+
 	namespace HelloWorld.Code
 	{
 		using cdmdotnet.Logging;
@@ -384,7 +468,10 @@ NOTE 2 If you change the namespace of this class, you will need to update the st
 		}
 	}
 
-5.6. Modify the Index razor view create in step 4.6 by adding the following as the last element inside the DIV tag:
+6. Modify the `Index` razor view create in step 4.6 by adding the following as the last element inside the `DIV` tag:
+
+`	<!-- HTML -->`
+
 	<div id="HelloWorldSaid">
 		<p style="color: crimson">Congratulations. You've just written and executed your first CQRS command and event!!!<p>
 		<p>You've learnt:</p>
@@ -400,7 +487,10 @@ NOTE 2 If you change the namespace of this class, you will need to update the st
 		</ul>
 	</div>
 
-5.7. Modify the Index razor view create in step 4.6 by replacing the original script block at the end of the file with the following:
+7. Modify the `Index` razor view create in step 4.6 by replacing the original script block at the end of the file with the following:
+
+`	<!-- HTML -->`
+
 	<script>
 		$(function () {
 			$("#SayHelloWorld").hide();
@@ -424,4 +514,5 @@ NOTE 2 If you change the namespace of this class, you will need to update the st
 			};
 		});
 	</script>
-5.8. Compile and run the site. Click on the new Sample link in the menu. Click on the "Say Hello" button. You will be met with a Congratulations message.
+
+8. Compile and run the site. Click on the `Sample` link in the menu. Click on the `Say Hello` button. You will be met with a `Congratulations` message.
