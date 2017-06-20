@@ -1,9 +1,9 @@
 If you are wanting an in-depth run over how best to utilise the framework head over to [Tutorial 1](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Starting-a-new-project.).
 
-This very basic sample project for this specific tutorial the popular Northwind database (https://www.microsoft.com/en-us/download/details.aspx?id=23654) example. This sample project starts off with an existing sample (taken from Telerik). Systematically we'll replace the entity framework back-end (this is not focusing at all on the front end) with a CQRS scalable back-end.
+This very basic sample project for this specific tutorial the popular Northwind database (https://www.microsoft.com/en-us/download/details.aspx?id=23654) example. This sample project starts off with an existing sample (taken from Telerik). Systematically we'll replace the entity framework back-end (this is not focusing at all on the front end) with a CQRS.NET scalable back-end.
 
 To start:
-### Check out the code and navigate to the `/NorthwindDemo/original-modified` folder.
+### Check out the code and navigate to the [/NorthwindDemo/original-modified](https://github.com/Chinchilla-Software-Com/CQRS/tree/master/NorthwindDemo/original-modified) folder.
 ### Install Visual Studio Requirements
 
 Refer to [Tutorial: Install Visual Studio requirements
