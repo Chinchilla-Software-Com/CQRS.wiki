@@ -54,20 +54,23 @@ This guide will walk you through:
 		RouteConfig.RegisterRoutes(RouteTable.Routes);
 		BundleConfig.RegisterBundles(BundleTable.Bundles);
 	}
-5. Remove the following line from `\App_Start\WebApiConfig.cs`:
+
+5. Remove the now auto added file `\App_Start\NinjectWebCommon.cs`
+
+6. Remove the following line from `\App_Start\WebApiConfig.cs`:
 
 `	config.MapHttpAttributeRoutes();`
 
-6. Add the following app setting:
+7. Add the following app setting:
 
 `		<add key="Cqrs.WebApi.AuthenticationTokenType" value="string" />`
 
-7. Add the following to `Views/Shared/_Layout.cshtml`, right before </head> tag:
+8. Add the following to `Views/Shared/_Layout.cshtml`, right before </head> tag:
 
 `	<script src="@Url.Content("~/Client/")" type="text/javascript"></script>`
 
-8. In `Views/Shared/_Layout.cshtml` move the JQuery bundle from the bottom of the file to one line after the title.
-9. Compile and run the site
+9. In `Views/Shared/_Layout.cshtml` move the JQuery bundle from the bottom of the file to one line after the title.
+10. Compile and run the site
 
 ## 2 Add SignalR and the automated CQRS Java-Script client
 
@@ -175,7 +178,7 @@ This should be just after the title.
 * `Cqrs.Ninject.InProcess.EventBus`
 * `Ninject.MVC3 version 3.2.1.0`
 
-3. Remove the now auto added file `\App_Start\NinjectWebCommon.cs`
+3. Remove the auto added file `\App_Start\NinjectWebCommon.cs` if it still exists or has been re-added.
 4. Add a new class to the `App_Start` folder as follows:
 
 `	// C#`
