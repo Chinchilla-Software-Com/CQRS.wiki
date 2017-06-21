@@ -1,6 +1,6 @@
 Getting started with a tutorial... or two
 
-We have two tutorials, one is a rather basic/lite introduction taking an existing website (a Northwind Trading co example) and added CQRS.NET to it. This is (intelligently) named [Tutorial 1 Northwind](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Quick-Northwind-sample.).
+We have two tutorials, one is a rather basic/lite introduction taking an existing website (a Northwind Trading co example) and added CQRS.NET to it. This is (intelligently) named [Tutorial 1 Northwind](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Step-1:-Quick-Northwind-sample.).
 
 The other tutorial is intended to give a deeper introduction to using Chinchilla Software (formerly CS-CQRS) by creating a simple banking ATM and teller terminal using C#.
 
@@ -8,7 +8,7 @@ If you are looking for the quickest introduction tutorial have a look at the ["H
 
 ## Tutorials
 
-* Tutorial 1 Northwind: [Add CQRS.NET to an existing Northwind website](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Quick-Northwind-sample.).
+* Tutorial 1 Northwind: [Add CQRS.NET to an existing Northwind website](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Step-1:-Quick-Northwind-sample.).
 
 * Tutorial 1: [Starting a new project](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Starting-a-new-project.).
 * Tutorial 2: [Defining Business Logic Workflows](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-2:-Defining-Business-Logic-Workflows)
