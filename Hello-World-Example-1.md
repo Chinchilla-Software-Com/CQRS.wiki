@@ -169,6 +169,8 @@ This should be just after the title.
 
 1. Add the following to the top of the web.config file
 
+`	<!-- XML -->`
+
 	<configSections>
 		<section name="LoggerSettings" type="cdmdotnet.Logging.Configuration.LoggerSettingsConfigurationSection, cdmdotnet.Logging" />
 	</configSections>
