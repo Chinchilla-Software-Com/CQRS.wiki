@@ -1,18 +1,61 @@
-## Download the Northwind Dashboard
+This tutorial utilises the the popular Northwind database (https://www.microsoft.com/en-us/download/details.aspx?id=23654). We start off with an existing sample (taken from Telerik), then systematically we'll replace the entity framework back-end (this is not focusing at all on the front end) with a CQRS.NET scalable back-end.
 
-Download the Telerik Northwind Dashboard from (https://github.com/telerik/kendoui-northwind-dashboard)
+To start:
 
-Upgrade to .net 4.5
-Upgrade Newtonsoft.Json
-close and re-open the solution to update MVC / WebAPI
-Step 2 - no
-Step 3 - with <string>
-Step 4 - different
-Step 5 ???
-Step 7 - no
-Step 8 - no
-new Step
-Add Startup Class with 
+## 1. Download the Northwind Dashboard
+
+1. Download the Telerik Northwind Dashboard from (https://github.com/telerik/kendoui-northwind-dashboard) then open the solution file at `\aspnet-mvc\kendoui-northwind-dashboard.sln`
+2. Compile and run the website. If no charts display or you get a `No data available` message, check the `web.config` connection string settings for entity framework and correct them as necessary. You may also need to enable the relevant MIME types for json files by adding the following to the `web.config` file:
+
+`	<!-- XML -->`
+
+	<system.webServer>
+		<staticContent>
+			<mimeMap fileExtension=".json" mimeType="application/json" />
+		</staticContent>
+	</system.webServer>
+
+3. Navigate to `PRODUCTS & ORDERS`. a grid of orders should be displayed. Again check your settings if the website fails to load any data.
+
+## 2. Add CQRS.NET
+
+1. Upgrade the project from .net 4.0 to .net 4.5
+2. Upgrade the `Newtonsoft.Json` nuget package
+3. Add the `Cqrs.Ninject.WebApi` nuget package
+4. Close and re-open the solution to update MVC / WebAPI
+
+5. In `global.asax.cs`, replace the inherited class of `HttpApplication` with `CqrsHttpApplication<string, EventToHubProxy<string>>` and set the following namespaces:
+* `using Cqrs.Ninject.Configuration;`
+* `using Cqrs.WebApi;`
+* `using Cqrs.WebApi.Events.Handlers;`
+
+6. Remove the existing `Application_Start` method and add the follow to `Global.asax.cs`.
+
+`	// C#`
+
+	protected override void ConfigureDefaultDependencyResolver()
+	{
+		DependencyResolver = NinjectDependencyResolver.Current;
+	}
+	
+	protected override void ConfigureMvc()
+	{
+		AreaRegistration.RegisterAllAreas();
+
+		RegisterGlobalFilters(GlobalFilters.Filters);
+		RegisterRoutes(RouteTable.Routes);
+	}
+
+7. Remove the now auto added file `\App_Start\NinjectWebCommon.cs`
+
+8. Add the following app setting:
+
+`		<add key="Cqrs.WebApi.AuthenticationTokenType" value="string" />`
+
+9. Add a new class to the `App_Start` folder as follows:
+
+`	// C#`
+
 	[assembly: Microsoft.Owin.OwinStartup(typeof(KendoUI.Northwind.Dashboard.Startup))]
 
 	namespace KendoUI.Northwind.Dashboard
@@ -26,6 +69,9 @@ Add Startup Class with
 			}
 		}
 	}
+10. Compile and run the site.
+
+## 3 Added
 
 Add System.Data.Linq assembly
 Add Order entity class
