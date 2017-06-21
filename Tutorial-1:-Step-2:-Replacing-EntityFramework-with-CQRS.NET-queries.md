@@ -100,6 +100,11 @@ If you missed it, this is the second step, following on from [step 1](https://gi
 
 		public partial class OrderViewModel
 		{
+			public OrderViewModel()
+			{
+				Rsn = Guid.Empty;
+			}
+
 			[ScaffoldColumn(false)]
 			public Guid Rsn { get; set; }
 
