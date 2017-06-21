@@ -1,7 +1,7 @@
 ## Tutorial 1 Step 1
 If you missed it, this is the second step, following on from [step 1](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Step-1:-Quick-Northwind-sample.).
 
-## 1 Added CQRS.NET queries
+## Add CQRS.NET queries
 
 1. Add the `System.Data.Linq` assembly to the project.
 2. Update the `OrderViewModel` class in the `Models` folder to be a partial class.
