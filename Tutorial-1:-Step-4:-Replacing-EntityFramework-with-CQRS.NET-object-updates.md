@@ -3,7 +3,7 @@ If you missed it, this is the second step, following on from [step 3](https://gi
 
 ## Add CQRS.NET commands, events and handlers
 
-2. Add a new class for `OrderUpdated` as follows:
+1. Add a new class for `OrderUpdated` as follows:
 
 `	// C#`
 
@@ -128,7 +128,7 @@ If you missed it, this is the second step, following on from [step 3](https://gi
 		}
 	}
 
-3. Add an `Update` method to the `Order` class you created in Step 3.3 as follows:
+2. Add an `Update` method to the `Order` class you created in Step 3.3 as follows:
 
 `	// C#`
 
@@ -140,7 +140,7 @@ If you missed it, this is the second step, following on from [step 3](https://gi
 			ApplyChange(new OrderUpdated(Rsn, orderId, customerId, employeeId, orderDate, requiredDate, shippedDate, shipViaId, freight, shipName, shipAddress, shipCity, shipRegion, shipPostalCode, shipCountry));
 		}
 
-4. Add a new class `UpdateOrderCommand` as follows:
+3. Add a new class `UpdateOrderCommand` as follows:
 
 `	// C#`
 
@@ -291,7 +291,7 @@ If you missed it, this is the second step, following on from [step 3](https://gi
 		}
 	}
 
-5. Add a new class `UpdateOrderCommandHandler` as follows:
+4. Add a new class `UpdateOrderCommandHandler` as follows:
 
 `	// C#`
 
@@ -330,7 +330,7 @@ If you missed it, this is the second step, following on from [step 3](https://gi
 		}
 	}
 
-6. Add a new class `OrderUpdatedEventHandler` as follows:
+5. Add a new class `OrderUpdatedEventHandler` as follows:
 
 `	// C#`
 
@@ -370,7 +370,7 @@ If you missed it, this is the second step, following on from [step 3](https://gi
 		}
 	}
 
-7. Modify the `Orders_Update` method in the `OrdersController ` class as follows:
+6. Modify the `Orders_Update` method in the `OrdersController ` class as follows:
 
 `	// C#`
 
@@ -385,9 +385,9 @@ If you missed it, this is the second step, following on from [step 3](https://gi
 			}
 			return Json(new[] { order }.ToDataSourceResult(request, ModelState));
 		}
-18. Compile and run the site.
-19. Navigate to `PRODUCTS & ORDERS`
-20. Click the `Edit` button that is now visible at the end of a row in the order grid.
+7. Compile and run the site.
+8. Navigate to `PRODUCTS & ORDERS`
+9. Click the `Edit` button that is now visible at the end of a row in the order grid.
 
 ## Tutorial 1 Step 5
 
