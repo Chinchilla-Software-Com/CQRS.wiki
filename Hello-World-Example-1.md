@@ -6,6 +6,9 @@ This guide will walk you through:
 * Creating a `HelloWorld` command handler that responds to the `HelloWorld` command and raises the `HelloWorld` event - very very simple.
 * Using a Single Page Application style view to call the REST API to create the command, respond with an event and send that event to the browser via SignalR (to simulate a separation of the REST request and the CQRS response).
 
+## Shortcut
+If you'd rather just get the code, jump straight into our [code base](https://github.com/Chinchilla-Software-Com/CQRS/tree/master/HelloWorldExample) for a complete working copy... just enter the connection strings that match your local setup.
+
 ## Pre-setup
 * Create a new ASP.NET Web Application (make sure .net framework 4.5 is selected.) as per https://docs.microsoft.com/en-us/aspnet/mvc/overview/security/create-an-aspnet-mvc-5-app-with-facebook-and-google-oauth2-and-openid-sign-on and make sure WebAPI AND MVC are selected 
 * In our tests we enabled Google External Authentication.
