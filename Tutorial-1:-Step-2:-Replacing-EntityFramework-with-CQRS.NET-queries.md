@@ -452,13 +452,15 @@ If you missed it, this is the second step, following on from [step 1](https://gi
 		}
 	}
 
-15. Add the following app setting:
+15. Add the following app settings:
 
 `		<add key="Cqrs.SqlDataStore.ConnectionStringName" value="CQRSNorthwindDataStore" />`
+`		<add key="Cqrs.SqlEventStore.ConnectionStringName" value="CQRSNorthwindEventStore" />`
 
-16. Add the following connection string (adjusting as necessary):
+16. Add the following connection strings (adjusting as necessary):
 
-`				<add name="CQRSNorthwindDataStore" connectionString="Data Source=(LocalDb)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\NORTHWND.MDF;Integrated Security=SSPI;MultipleActiveResultSets=True;Connect Timeout=30;Application Name=CQRS DataStore;User Instance=True" providerName="System.Data.SqlClient" />`
+`		<add name="CQRSNorthwindDataStore" connectionString="Data Source=(LocalDb)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\NORTHWND.MDF;Integrated Security=SSPI;MultipleActiveResultSets=True;Connect Timeout=30;Application Name=CQRS DataStore;User Instance=True" providerName="System.Data.SqlClient" />`
+`		<add name="CQRSNorthwindEventStore" connectionString="Data Source=(LocalDb)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\NORTHWND.MDF;Integrated Security=SSPI;MultipleActiveResultSets=True;Connect Timeout=30;Application Name=CQRS EventStore;User Instance=True" providerName="System.Data.SqlClient" />`
 
 17. CQRS.NET ensures a safe migration for existing system by adding, not modifying existing tables. run the following `SQL` on the Orders table:
 
