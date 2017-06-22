@@ -1,542 +1,505 @@
-## Tutorial 1 Step 1
-If you missed it, this is the second step, following on from [step 1](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Step-1:-Quick-Northwind-sample.).
+## Tutorial 1 Step 2
+If you missed it, this is the second step, following on from [step 2](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Step-2:-Replacing-EntityFramework-with-CQRS.NET-queries).
 
-## 1 Added CQRS.NET queries
+## Add CQRS.NET Aggregates, commands, events and handlers
 
-1. Add the `System.Data.Linq` assembly to the project.
-2. Update the `OrderViewModel` class in the `Models` folder to be a partial class.
-3. Add a new class for the `Order` entity as follows:
+1. Change the following app setting:
+`			<add key="EditingEnabled" value="true" />`
+
+2. Add a new class for `OrderCreated` as follows:
 
 `	// C#`
 
-	namespace KendoUI.Northwind.Dashboard.Code.Entities
+	namespace KendoUI.Northwind.Dashboard.Code.Events
 	{
 		using System;
-		using System.Data.Linq.Mapping;
+		using System.Collections.Generic;
 		using System.Runtime.Serialization;
-		using Cqrs.Entities;
+		using Cqrs.Events;
 
-		[Serializable]
-		[DataContract]
-		[Table(Name = "Orders")]
-		public class OrderEntity : Entity
+		public class OrderCreated : IEvent<string>
 		{
-			[DataMember]
-			[Column]
-			public override Guid Rsn { get; set; }
+			#region Implementation of IEvent
 
 			[DataMember]
-			[Column]
-			public override int SortingOrder { get; set; }
+			public Guid Id
+			{
+				get
+				{
+					return Rsn;
+				}
+				set
+				{
+					Rsn = value;
+				}
+			}
 
 			[DataMember]
-			[Column]
-			public override bool IsLogicallyDeleted { get; set; }
+			public int Version { get; set; }
 
 			[DataMember]
-			[Column(Name = "OrderID", IsPrimaryKey = true, IsDbGenerated = true)]
-			public virtual int OrderId { get; set; }
+			public DateTimeOffset TimeStamp { get; set; }
 
-			[DataMember]
-			[Column(Name = "CustomerID")]
-			public virtual string CustomerId { get; set; }
+			#endregion
 
-			[DataMember]
-			[Column(Name = "EmployeeID")]
-			public virtual int? EmployeeId { get; set; }
+			#region Implementation of IMessageWithAuthenticationToken<string>
 
-			[DataMember]
-			[Column]
-			public virtual DateTime? OrderDate { get; set; }
+			public string AuthenticationToken { get; set; }
 
-			[DataMember]
-			[Column]
-			public virtual DateTime? RequiredDate { get; set; }
+			#endregion
 
-			[DataMember]
-			[Column]
-			public virtual DateTime? ShippedDate { get; set; }
+			#region Implementation of IMessage
 
-			[DataMember]
-			[Column(Name = "ShipVia")]
-			public virtual int? ShipViaId { get; set; }
-
-			[DataMember]
-			[Column]
-			public virtual decimal? Freight { get; set; }
-
-			[DataMember]
-			[Column]
-			public virtual string ShipName { get; set; }
-
-			[DataMember]
-			[Column]
-			public virtual string ShipAddress { get; set; }
-
-			[DataMember]
-			[Column]
-			public virtual string ShipCity { get; set; }
-
-			[DataMember]
-			[Column]
-			public virtual string ShipRegion { get; set; }
-
-			[DataMember]
-			[Column]
-			public virtual string ShipPostalCode { get; set; }
-
-			[DataMember]
-			[Column]
-			public virtual string ShipCountry { get; set; }
-		}
-	}
-
-	namespace KendoUI.Northwind.Dashboard.Models
-	{
-		using System;
-		using System.ComponentModel.DataAnnotations;
-		using Code.Entities;
-		using Cqrs.Entities;
-
-		public partial class OrderViewModel
-		{
-			[ScaffoldColumn(false)]
-			public Guid Rsn { get; set; }
+			public Guid CorrelationId { get; set; }
 
 			/// <summary>
-			/// Explicit cast of <see cref="OrderEntity"/> to <see cref="OrderViewModel"/>
+			/// The originating framework this message was sent from.
 			/// </summary>
-			/// <param name="entity">A <see cref="OrderEntity"/> <see cref="Entity"/> to convert</param>
-			/// <returns>A <see cref="OrderViewModel"/> object</returns>
-			public static explicit operator OrderViewModel(OrderEntity entity)
-			{
-				OrderViewModel result = new OrderViewModel
-				{
-					Rsn = entity.Rsn,
-					CustomerID = entity.CustomerId,
-					OrderID = entity.OrderId,
-					EmployeeID = entity.EmployeeId,
-					OrderDate = entity.OrderDate,
-					ShipCountry = entity.ShipCountry,
-					ShipVia = entity.ShipViaId,
-					ShippedDate = entity.ShippedDate,
-					ShipName = entity.ShipName,
-					ShipAddress = entity.ShipAddress,
-					ShipCity = entity.ShipCity,
-					ShipPostalCode = entity.ShipPostalCode
-				};
+			public string OriginatingFramework { get; set; }
 
-				return result;
+			/// <summary>
+			/// The frameworks this <see cref="T:Cqrs.Messages.IMessage"/> has been delivered to/sent via already.
+			/// </summary>
+			public IEnumerable<string> Frameworks { get; set; }
+
+			#endregion
+
+			[DataMember]
+			public Guid Rsn { get; set; }
+
+			[DataMember]
+			public int OrderId { get; private set; }
+
+			[DataMember]
+			public string CustomerId { get; private set; }
+
+			[DataMember]
+			public int? EmployeeId { get; private set; }
+
+			[DataMember]
+			public DateTime? OrderDate { get; private set; }
+
+			[DataMember]
+			public DateTime? RequiredDate { get; private set; }
+
+			[DataMember]
+			public DateTime? ShippedDate { get; private set; }
+
+			[DataMember]
+			public int? ShipViaId { get; private set; }
+
+			[DataMember]
+			public decimal? Freight { get; private set; }
+
+			[DataMember]
+			public string ShipName { get; private set; }
+
+			[DataMember]
+			public string ShipAddress { get; private set; }
+
+			[DataMember]
+			public string ShipCity { get; private set; }
+
+			[DataMember]
+			public string ShipRegion { get; private set; }
+
+			[DataMember]
+			public string ShipPostalCode { get; private set; }
+
+			[DataMember]
+			public string ShipCountry { get; private set; }
+
+
+			public OrderCreated(Guid rsn, int orderId, string customerId, int? employeeId, DateTime? orderDate, DateTime? requiredDate, DateTime? shippedDate, int? shipViaId, decimal? freight, string shipName, string shipAddress, string shipCity, string shipRegion, string shipPostalCode, string shipCountry)
+			{
+				Rsn = rsn;
+				OrderId = orderId;
+				CustomerId = customerId;
+				EmployeeId = employeeId;
+				OrderDate = orderDate;
+				RequiredDate = requiredDate;
+				ShippedDate = shippedDate;
+				ShipViaId = shipViaId;
+				Freight = freight;
+				ShipName = shipName;
+				ShipAddress = shipAddress;
+				ShipCity = shipCity;
+				ShipRegion = shipRegion;
+				ShipPostalCode = shipPostalCode;
+				ShipCountry = shipCountry;
 			}
 		}
 	}
 
-4. Add a new interface for `IDomainDataStoreFactory` as follows:
+3. Add a new class for the `Order` aggregate root as follows:
 
 `	// C#`
 
-	namespace KendoUI.Northwind.Dashboard.Code.Factories
+	namespace KendoUI.Northwind.Dashboard.Code
 	{
-		using Cqrs.DataStores;
-		using Entities;
-
-		/// <summary>
-		/// A factory for obtaining <see cref="IDataStore{TData}"/> instances
-		/// </summary>
-		public interface IDomainDataStoreFactory
-		{
-			IDataStore<OrderEntity> GetOrderDataStore();
-		}
-	}
-
-5. Add a new class for `DomainDataStoreFactory` as follows:
-
-`	// C#`
-
-	namespace KendoUI.Northwind.Dashboard.Code.Factories
-	{
+		using System;
 		using cdmdotnet.Logging;
 		using Cqrs.Configuration;
-		using Cqrs.DataStores;
-		using Entities;
+		using Cqrs.Domain;
+		using Events;
 
-		/// <summary>
-		/// A factory for obtaining <see cref="IDataStore{TData}"/> instances using the built-in simplified Sql
-		/// </summary>
-		public class DomainSimplifiedSqlDataStoreFactory : IDomainDataStoreFactory
+		public class Order : AggregateRoot<string>
 		{
-			public DomainSimplifiedSqlDataStoreFactory(ILogger logger, IConfigurationManager configurationManager)
+			protected Guid Rsn
 			{
-				Logger = logger;
-				ConfigurationManager = configurationManager;
+				get { return Id; }
+				private set { Id = value; }
 			}
+
+			protected IDependencyResolver DependencyResolver { get; private set; }
 
 			protected ILogger Logger { get; private set; }
 
-			protected IConfigurationManager ConfigurationManager { get; private set; }
-
-			#region Implementation of IDomainDataStoreFactory
-
-			public virtual IDataStore<OrderEntity> GetOrderDataStore()
+			/// <summary>
+			/// A constructor for the <see cref="Cqrs.Domain.Factories.IAggregateFactory"/>.
+			/// </summary>
+			private Order()
 			{
-				IDataStore<OrderEntity> result = new SqlDataStore<OrderEntity>(ConfigurationManager, Logger);
+			}
+
+			/// <summary>
+			/// A constructor for the <see cref="Cqrs.Domain.Factories.IAggregateFactory"/> to operate with new instances.
+			/// </summary>
+			private Order(IDependencyResolver dependencyResolver, ILogger logger)
+				: this()
+			{
+				DependencyResolver = dependencyResolver;
+				Logger = logger;
+			}
+
+			/// <summary>
+			/// A constructor for the <see cref="Cqrs.Domain.Factories.IAggregateFactory"/> to operate with existing instances.
+			/// </summary>
+			public Order(IDependencyResolver dependencyResolver, ILogger logger, Guid rsn)
+				: this (dependencyResolver, logger)
+			{
+				Rsn = rsn;
+			}
+	}
+
+4. Add a `Create` method to the newly created `Order` class as follows:
+
+`	// C#`
+
+			/// <summary>
+			/// Create a new Order
+			/// </summary>
+			public virtual void CreateOrder(int orderId, string customerId, int? employeeId, DateTime? orderDate, DateTime? requiredDate, DateTime? shippedDate, int? shipViaId, decimal? freight, string shipName, string shipAddress, string shipCity, string shipRegion, string shipPostalCode, string shipCountry)
+			{
+				ApplyChange(new OrderCreated(Rsn, orderId, customerId, employeeId, orderDate, requiredDate, shippedDate, shipViaId, freight, shipName, shipAddress, shipCity, shipRegion, shipPostalCode, shipCountry));
+			}
+		}
+
+5. Add a new class `CreateOrderCommand` as follows:
+
+`	// C#`
+
+	namespace KendoUI.Northwind.Dashboard.Code.Commands
+	{
+		using System;
+		using System.Collections.Generic;
+		using System.Runtime.Serialization;
+		using Cqrs.Commands;
+		using Cqrs.Entities;
+		using Models;
+
+		/// <summary>
+		/// A <see cref="ICommand{TAuthenticationToken}"/> that requests a new order gets created.
+		/// </summary>
+		public class CreateOrderCommand : ICommand<string>
+		{
+			#region Implementation of ICommand
+
+			[DataMember]
+			public Guid Id
+			{
+				get { return Rsn; }
+				set { Rsn = value; }
+			}
+
+			[DataMember]
+			public int ExpectedVersion { get; set; }
+
+			#endregion
+
+			#region Implementation of IMessageWithAuthenticationToken<string>
+
+			[DataMember]
+			public string AuthenticationToken { get; set; }
+
+			#endregion
+
+			#region Implementation of IMessage
+
+			[DataMember]
+			public Guid CorrelationId { get; set; }
+
+			/// <summary>
+			/// The originating framework this message was sent from.
+			/// </summary>
+			public string OriginatingFramework { get; set; }
+
+			/// <summary>
+			/// The frameworks this <see cref="T:Cqrs.Messages.IMessage"/> has been delivered to/sent via already.
+			/// </summary>
+			public IEnumerable<string> Frameworks { get; set; }
+
+			#endregion
+
+			[DataMember]
+			public Guid Rsn { get; set; }
+
+			[DataMember]
+			public int OrderId { get; private set; }
+
+			[DataMember]
+			public string CustomerId { get; private set; }
+
+			[DataMember]
+			public int? EmployeeId { get; private set; }
+
+			[DataMember]
+			public DateTime? OrderDate { get; private set; }
+
+			[DataMember]
+			public DateTime? RequiredDate { get; private set; }
+
+			[DataMember]
+			public DateTime? ShippedDate { get; private set; }
+
+			[DataMember]
+			public int? ShipViaId { get; private set; }
+
+			[DataMember]
+			public decimal? Freight { get; private set; }
+
+			[DataMember]
+			public string ShipName { get; private set; }
+
+			[DataMember]
+			public string ShipAddress { get; private set; }
+
+			[DataMember]
+			public string ShipCity { get; private set; }
+
+			[DataMember]
+			public string ShipRegion { get; private set; }
+
+			[DataMember]
+			public string ShipPostalCode { get; private set; }
+
+			[DataMember]
+			public string ShipCountry { get; private set; }
+
+			public CreateOrderCommand(Guid rsn, int orderId, string customerId, int? employeeId, DateTime? orderDate, DateTime? requiredDate, DateTime? shippedDate, int? shipViaId, decimal? freight, string shipName, string shipAddress, string shipCity, string shipRegion, string shipPostalCode, string shipCountry)
+			{
+				Rsn = rsn;
+				OrderId = orderId;
+				CustomerId = customerId;
+				EmployeeId = employeeId;
+				OrderDate = orderDate;
+				RequiredDate = requiredDate;
+				ShippedDate = shippedDate;
+				ShipViaId = shipViaId;
+				Freight = freight;
+				ShipName = shipName;
+				ShipAddress = shipAddress;
+				ShipCity = shipCity;
+				ShipRegion = shipRegion;
+				ShipPostalCode = shipPostalCode;
+				ShipCountry = shipCountry;
+			}
+
+			/// <summary>
+			/// Explicit cast of <see cref="OrderViewModel"/> to <see cref="CreateOrderCommand"/>
+			/// </summary>
+			/// <param name="order">A <see cref="OrderViewModel"/> <see cref="Entity"/> to convert</param>
+			/// <returns>A <see cref="CreateOrderCommand"/> object</returns>
+			public static explicit operator CreateOrderCommand(OrderViewModel order)
+			{
+				var result = new CreateOrderCommand
+				(
+					Guid.NewGuid(),
+					order.OrderID,
+					order.CustomerID,
+					order.EmployeeID,
+					order.OrderDate,
+					null,
+					order.ShippedDate,
+					order.ShipVia,
+					order.Freight,
+					order.ShipName,
+					order.ShipAddress,
+					order.ShipCity,
+					null,
+					order.ShipPostalCode,
+					order.ShipCountry
+				);
+
 				return result;
 			}
-
-			#endregion
 		}
 	}
 
-6. Add a new class for `OrderQueryStrategy` as follows:
+
+6. Add a new class `CreateOrderCommandHandler` as follows:
 
 `	// C#`
 
-	namespace KendoUI.Northwind.Dashboard.Code.Repositories.Queries.Strategies
+	namespace KendoUI.Northwind.Dashboard.Code.Commands.Handlers
 	{
+		using Cqrs.Domain;
 		using System;
-		using System.Collections.Generic;
-		using Cqrs.Repositories.Queries;
-
-		public class OrderQueryStrategy : QueryStrategy
-		{
-			internal IList<Func<int, OrderQueryStrategy>> SortingList { get; set; }
-
-			public OrderQueryStrategy()
-			{
-				SortingList = new List<Func<int, OrderQueryStrategy>>();
-			}
-
-			public virtual OrderQueryStrategy WithRsn(Guid rsn)
-			{
-				QueryPredicate = And(IsNotLogicallyDeleted());
-				QueryPredicate = And(BuildQueryPredicate(WithRsn, rsn));
-
-				return this;
-			}
-
-			public virtual OrderQueryStrategy WithOrderId(int orderId)
-			{
-				QueryPredicate = And(IsNotLogicallyDeleted());
-				QueryPredicate = And(BuildQueryPredicate(WithOrderId, orderId));
-
-				return this;
-			}
-
-			public virtual OrderQueryStrategy WithNoDeletedOrders()
-			{
-				QueryPredicate = And(IsNotLogicallyDeleted());
-
-				return this;
-			}
-		}
-	}
-
-7. Add a new interface for `IOrderRepository` as follows:
-
-`	// C#`
-
-	namespace KendoUI.Northwind.Dashboard.Code.Repositories
-	{
-		using Cqrs.Repositories;
-		using Queries.Strategies;
-
-		public interface IOrderRepository : IRepository<OrderQueryStrategy, Entities.OrderEntity>
-		{
-		}
-	}
-
-8. Add a new class for `OrderQueryStrategyBuilder` as follows:
-
-`	// C#`
-
-	namespace KendoUI.Northwind.Dashboard.Code.Repositories.Queries.Strategies
-	{
-		using System;
-		using System.Collections.Generic;
-		using System.Linq;
+		using Cqrs.Commands;
 		using Cqrs.Configuration;
-		using Cqrs.Repositories.Queries;
+		using cdmdotnet.Logging;
+
+		/// <summary>
+		/// Responds to any <see cref="CreateOrderCommand"/>, creates new <see cref="Order"/> instance and passes the contents of the <see cref="CreateOrderCommand"/> to it.
+		/// </summary>
+		public class CreateOrderCommandHandler : ICommandHandler<string, CreateOrderCommand>
+		{
+			protected IUnitOfWork<string> UnitOfWork { get; private set; }
+
+			protected IDependencyResolver DependencyResolver { get; private set; }
+
+			protected ILogger Logger { get; private set; }
+
+			public CreateOrderCommandHandler(IUnitOfWork<string> unitOfWork, IDependencyResolver dependencyResolver, ILogger logger)
+			{
+				UnitOfWork = unitOfWork;
+				DependencyResolver = dependencyResolver;
+				Logger = logger;
+			}
+
+			#region Implementation of ICommandHandler<in CreateOrder>
+
+			public void Handle(CreateOrderCommand command)
+			{
+				// As this is a request to create an order, create a new order and add it to the UnitOfWork
+				Order item = new Order(DependencyResolver, Logger, command.Rsn == Guid.Empty ? Guid.NewGuid() : command.Rsn);
+				UnitOfWork.Add(item);
+				// Request the Order be created
+				item.CreateOrder(command.OrderId, command.CustomerId, command.EmployeeId, command.OrderDate, command.RequiredDate, command.ShippedDate, command.ShipViaId, command.Freight, command.ShipName, command.ShipAddress, command.ShipCity, command.ShipRegion, command.ShipPostalCode, command.ShipCountry);
+				// Commit your changes and publish any events
+				UnitOfWork.Commit();
+			}
+
+			#endregion
+		}
+	}
+
+7. Add a new class `OrderCreatedEventHandler` as follows:
+
+`	// C#`
+
+	namespace KendoUI.Northwind.Dashboard.Code.Events.Handlers
+	{
+		using cdmdotnet.AutoMapper;
+		using Cqrs.Events;
 		using Entities;
-		using Factories;
+		using Repositories;
 
-		public class OrderQueryStrategyBuilder : QueryBuilder<OrderQueryStrategy, OrderEntity>
+		public class OrderCreatedEventHandler : IEventHandler<string, OrderCreated>
 		{
-			public OrderQueryStrategyBuilder(IDomainDataStoreFactory dataStoreFactory, IDependencyResolver dependencyResolver)
-				: base(dataStoreFactory.GetOrderDataStore(), dependencyResolver)
+			protected IAutomapHelper AutomapHelper { get; private set; }
+
+			protected IOrderRepository OrderRepository { get; private set; }
+
+			public OrderCreatedEventHandler(IAutomapHelper automapHelper, IOrderRepository repository)
 			{
+				AutomapHelper = automapHelper;
+				OrderRepository = repository;
 			}
 
-			#region Overrides of QueryBuilder<OrderQueryStrategy, OrderEntity>
+			#region Implementation of IEventHandler<in OrderCreated>
 
-			protected override IQueryable<OrderEntity> GeneratePredicate(QueryPredicate queryPredicate, IQueryable<OrderEntity> leftHandQueryable = null)
+			public void Handle(OrderCreated @event)
 			{
-				OrderQueryStrategy queryStrategy = GetNullQueryStrategy();
-				SortedSet<QueryParameter> parameters = queryPredicate.Parameters;
+				// As the entities match very closely, use the auto-mapper to save writing code.
+				OrderEntity entity = AutomapHelper.Automap<OrderCreated, OrderEntity>(@event);
 
-				IQueryable<OrderEntity> resultingQueryable;
-				if (queryPredicate.Name == GetFunctionName<Guid>(queryStrategy.WithRsn))
-				{
-					resultingQueryable = GeneratePredicateWithRsn(parameters, leftHandQueryable);
-					return resultingQueryable;
-				}
-				if (queryPredicate.Name == GetFunctionName<int>(queryStrategy.WithOrderId))
-				{
-					resultingQueryable = GeneratePredicateWithOrderId(parameters, leftHandQueryable);
-					return resultingQueryable;
-				}
-
-				resultingQueryable = GetEmptyQueryPredicate();
-				return resultingQueryable;
+				// As this is the creation of a new order, pass the entity to the Repository for creation and persisted
+				OrderRepository.Create(entity);
 			}
 
 			#endregion
-
-			protected virtual IQueryable<OrderEntity> GeneratePredicateWithRsn(SortedSet<QueryParameter> parameters, IQueryable<OrderEntity> leftHandQueryable)
-			{
-				var rsn = parameters.GetValue<Guid>(0);
-
-				IQueryable<OrderEntity> query = (leftHandQueryable ?? GetEmptyQueryPredicate());
-
-				IQueryable<OrderEntity> resultingQueryable = query.Where
-				(
-					order => order.Rsn == rsn
-				);
-
-				return resultingQueryable;
-			}
-
-
-			protected virtual IQueryable<OrderEntity> GeneratePredicateWithOrderId(SortedSet<QueryParameter> parameters, IQueryable<OrderEntity> leftHandQueryable)
-			{
-				var orderId = parameters.GetValue<int>(0);
-
-				IQueryable<OrderEntity> query = (leftHandQueryable ?? GetEmptyQueryPredicate());
-
-				IQueryable<OrderEntity> resultingQueryable = query.Where
-				(
-					order => order.OrderId == orderId
-				);
-
-				return resultingQueryable;
-			}
-
-			protected override IQueryable<OrderEntity> GetEmptyQueryPredicate()
-			{
-				return DataStore;
-			}
 		}
 	}
 
-9. Add a new class for `OrderRepository` as follows:
+8. Add the follow packages:
+* `Cqrs.Ninject.InProcess.CommandBus`
+* `Cqrs.Ninject.InProcess.EventBus`
+
+9. Modify the `ConfigureNinject` method in the `NorthwindConfiguration` class you create in step 2.14 as follows:
 
 `	// C#`
 
-	namespace KendoUI.Northwind.Dashboard.Code.Repositories
-	{
-		using Cqrs.Repositories;
-		using Factories;
-		using Queries.Strategies;
-
-		public class OrderRepository : Repository<OrderQueryStrategy, OrderQueryStrategyBuilder, Entities.OrderEntity>, IOrderRepository
+		public static void ConfigureNinject()
 		{
-			public OrderRepository(IDomainDataStoreFactory dataStoreFactory, OrderQueryStrategyBuilder orderQueryBuilder)
-				: base(dataStoreFactory.GetOrderDataStore, orderQueryBuilder)
-			{
-			}
+			NinjectDependencyResolver.ModulesToLoad.Add(new NorthwindModule());
+			NinjectDependencyResolver.ModulesToLoad.Add(new InProcessCommandBusModule<string>());
+			NinjectDependencyResolver.ModulesToLoad.Add(new InProcessEventBusModule<string>());
+			NinjectDependencyResolver.ModulesToLoad.Add(new SimplifiedSqlModule<string>());
 		}
-	}
 
-10. Add the following namespaces to `Global.asax.cs`
-* `using System;`
-* `using cdmdotnet.Logging;`
+10. Add the following app setting:
 
-11. Add the following to `Global.asax.cs`
+`		<add key="Cqrs.SqlEventStore.ConnectionStringName" value="CQRSNorthwindEventStore" />`
+
+11. Add the following connection string (adjusting as necessary):
+
+`		<add name="CQRSNorthwindEventStore" connectionString="Data Source=(LocalDb)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\NORTHWND.MDF;Integrated Security=SSPI;MultipleActiveResultSets=True;Connect Timeout=30;Application Name=CQRS EventStore;User Instance=True" providerName="System.Data.SqlClient" />`
+
+12. Add the following namespaces to `OrdersController` class
+* `using Cqrs.Commands;`
+* `using KendoUI.Northwind.Dashboard.Code.Commands;`
+* `using KendoUI.Northwind.Dashboard.Code.Events;`
+
+13. Modify the `constructor` method in the `OrdersController ` class as follows:
 
 `	// C#`
 
-		protected override void Application_BeginRequest(object sender, EventArgs e)
-		{
-			try
-			{
-				ICorrelationIdHelper correlationIdHelper = NinjectDependencyResolver.Current.Resolve<ICorrelationIdHelper>();
-				correlationIdHelper.SetCorrelationId(Guid.NewGuid());
-			}
-			catch (NullReferenceException) { }
-		}
+		protected IPublishAndWaitCommandPublisher<string> CommandPublisher { get; private set; }
 
-12. Add the following to the top of the web.config file
-
-`	<!-- XML -->`
-
-	<configSections>
-		<section name="LoggerSettings" type="cdmdotnet.Logging.Configuration.LoggerSettingsConfigurationSection, cdmdotnet.Logging" />
-	</configSections>
-	<LoggerSettings EnableInfo="false" EnableDebug="false" EnableProgress="false" EnableWarning="true" EnableError="true" EnableFatalError="true" EnableSensitive="false" EnableThreadedLogging="true" ModuleName="MyCompany" Instance="MyApplication" EnvironmentInstance="Server1" Environment="Production" EnableThreadedLoggingOutput="false" UsePerformanceCounters="false" UseApplicationInsightTelemetryHelper="false" SqlDatabaseLogsConnectionStringName="Logging" SqlDatabaseTableName="Logs" />
-
-13. Add a new class to the `App_Start` folder as follows:
-
-`	// C#`
-
-	namespace KendoUI.Northwind.Dashboard
-	{
-		using Code.Factories;
-		using Code.Repositories;
-		using Ninject.Modules;
-
-		public class NorthwindModule : NinjectModule
-		{
-			#region Overrides of NinjectModule
-
-			/// <summary>
-			/// Loads the module into the kernel.
-			/// </summary>
-			public override void Load()
-			{
-				LoadFactories();
-				LoadRepositories();
-			}
-
-			#endregion
-
-			/// <summary>
-			/// Load all required Repositories
-			/// </summary>
-			protected virtual void LoadRepositories()
-			{
-				Bind<IOrderRepository>()
-					.To<OrderRepository>()
-					.InSingletonScope();
-			}
-
-			/// <summary>
-			/// Load all required factories.
-			/// </summary>
-			protected virtual void LoadFactories()
-			{
-				Bind<IDomainDataStoreFactory>()
-					.To<DomainSimplifiedSqlDataStoreFactory>()
-					.InSingletonScope();
-			}
-		}
-	}
-
-14. Add a new class to the `App_Start` folder as follows:
-
-`	// C#`
-
-	[assembly: WebActivatorEx.PreApplicationStartMethod(typeof(KendoUI.Northwind.Dashboard.NorthwindConfiguration), "ConfigureNinject", Order = 40)]
-	[assembly: WebActivatorEx.PreApplicationStartMethod(typeof(KendoUI.Northwind.Dashboard.NorthwindConfiguration), "ConfigureMvc", Order = 60)]
-
-	namespace KendoUI.Northwind.Dashboard
-	{
-		using System.Web.Mvc;
-		using Cqrs.Ninject.Configuration;
-
-		public static class NorthwindConfiguration
-		{
-			public static void ConfigureNinject()
-			{
-				NinjectDependencyResolver.ModulesToLoad.Add(new NorthwindModule());
-			}
-
-			public static void ConfigureMvc()
-			{
-				// Tell ASP.NET MVC 3 to use our Ninject DI Container 
-				DependencyResolver.SetResolver(new Ninject.Web.Mvc.NinjectDependencyResolver(((NinjectDependencyResolver)NinjectDependencyResolver.Current).Kernel));
-			}
-		}
-	}
-
-15. Add the following app setting:
-
-`		<add key="Cqrs.SqlDataStore.ConnectionStringName" value="CQRSNorthwindDataStore" />`
-
-16. Add the following connection string (adjusting as necessary):
-
-`				<add name="CQRSNorthwindDataStore" connectionString="Data Source=(LocalDb)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\NORTHWND.MDF;Integrated Security=SSPI;MultipleActiveResultSets=True;Connect Timeout=30;Application Name=CQRS DataStore;User Instance=True" providerName="System.Data.SqlClient" />`
-
-17. CQRS.NET ensures a safe migration for existing system by adding, not modifying existing tables. run the following `SQL` on the Orders table:
-
-`	-- SQL`
-
-	BEGIN TRANSACTION
-	GO
-		ALTER TABLE dbo.Orders ADD
-			Rsn uniqueidentifier NOT NULL CONSTRAINT DF_Orders_Rsn DEFAULT newId(),
-			SortingOrder int NOT NULL CONSTRAINT DF_Orders_SortingOrder DEFAULT 0,
-			IsLogicallyDeleted bit NOT NULL CONSTRAINT DF_Orders_IsLogicallyDeleted DEFAULT 0
-	GO
-		ALTER TABLE dbo.Orders SET (LOCK_ESCALATION = TABLE)
-	GO
-	COMMIT
-
-18. Update the `OrderController` class by replacing adding the following namespaces:
-* `using Cqrs.Repositories.Queries;`
-* `using KendoUI.Northwind.Dashboard.Code.Entities;`
-* `using KendoUI.Northwind.Dashboard.Code.Repositories;`
-* `using KendoUI.Northwind.Dashboard.Code.Repositories.Queries.Strategies;`
-
-19. Update the `OrderController` class by replacing the existing `GetOrders` method will the following:
-
-`	// C#`
-
-		private IQueryable<OrderViewModel> GetOrders(Guid? orderRsn = null, int? orderId = null)
-		{
-			// Define Query
-			ICollectionResultQuery<OrderQueryStrategy, OrderEntity> query = QueryFactory.CreateNewCollectionResultQuery<OrderQueryStrategy, OrderEntity>();
-
-			// We don't want entities we've marked as deleted.
-			query.QueryStrategy.WithNoDeletedOrders();
-
-			// If an orderRsn is provided, query on that
-			if (orderRsn != null)
-				query.QueryStrategy.WithRsn(orderRsn.Value);
-			// If an orderId is provided, query on that
-			if (orderId != null)
-				query.QueryStrategy.WithOrderId(orderId.Value);
-
-			// Retrieve Data
-			query = OrderRepository.Retrieve(query);
-			IEnumerable<OrderEntity> queryResults = query.Result;
-
-			IQueryable<OrderViewModel> orders = queryResults
-				.Select(x => (OrderViewModel)x)
-				.AsQueryable();
-
-			return orders;
-		}
-
-		protected IOrderRepository OrderRepository { get; private set; }
-
-		protected IQueryFactory QueryFactory { get; private set; }
-
-		public OrdersController(IOrderRepository orderRepository, IQueryFactory queryFactory)
+		public OrdersController(IOrderRepository orderRepository, IQueryFactory queryFactory, IPublishAndWaitCommandPublisher<string> commandPublisher)
 		{
 			OrderRepository = orderRepository;
 			QueryFactory = queryFactory;
+			CommandPublisher = commandPublisher;
 		}
 
-20. Compile and run the site.
+14. Modify the `Orders_Create` method in the `OrdersController ` class as follows:
 
-## Tutorial 1 Step 3
+`	// C#`
 
-You have now replaced EntityFramework queries with CQRS.NET queries on an existing website without changing your existing DB in a way that would break any existing code. Your code is now ready for [step 3](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Step-3:-Replacing-EntityFramework-with-CQRS.NET-object-creation), where we will replace object creation (database row insert) operations that use EntityFramework with CQRS.NET.
+		public ActionResult Orders_Create([DataSourceRequest]DataSourceRequest request, OrderViewModel order)
+		{
+			if (ModelState.IsValid)
+			{
+				// Cast the view model into a create command, and publish the command, waiting for an OrderCreated event
+				// The Telerik Northwind dashboard website is synchronous not asynchronous.
+				var command = (CreateOrderCommand) order;
+				OrderCreated orderCreatedEvent = CommandPublisher.PublishAndWait<CreateOrderCommand, OrderCreated>(command);
+				// Refresh orderId from data store.
+				order.OrderID = GetOrders(orderCreatedEvent.Rsn).Single().OrderID;
+			}
+			return Json(new[] { order }.ToDataSourceResult(request, ModelState));
+		}
 
+15. Add the following namespaces to `Global.asax.cs`
+* `using Cqrs.Configuration;`
+* `using KendoUI.Northwind.Dashboard.Code;`
 
-NOW CREATE
+16. Add the following to `Global.asax.cs`
 
-change app setting
-			<add key="EditingEnabled" value="true" />
-Add created order event
-Add order aggregate
-	- Add create method
-Add create order command
-Add create order command handler
-Add created order event handlers
-Step 4.1, 4.2 and 4.3
-Modify existing 4.4
-Update OrdersController > Orders_Create
-Update global.asax.cs
+`	// C#`
+
 		protected override BusRegistrar RegisterCommandAndEventHandlers()
 		{
 			BusRegistrar registrar = base.RegisterCommandAndEventHandlers();
@@ -544,20 +507,66 @@ Update global.asax.cs
 			return registrar;
 		}
 
-NOW UPDATE
+17. CQRS.NET add an automated audit log (otherwise known as event store) ensuring all operations are audited and recorded. Execute the SQL script `\tools\EventStoreTable-SqlServer.sql`.
+* If using SqlExpress or LocalDB you might need to remove the following `SET` operations at the beginning of the file
 
-Add updated order event
-Update order aggregate
-	- Add update method
-Add update order command
-Add update order command handler
-Add updated order event handlers
+`	-- SQL`
 
-NOW DELETE
+	SET ANSI_NULLS ON
+	GO
 
-Add deleted order event
-Update order aggregate
-	- Add delete method
-Add delete order command
-Add delete order command handler
-Add deleted order event handlers
+	SET QUOTED_IDENTIFIER ON
+	GO
+* If using SqlExpress or LocalDB you might need to remove the following `CREATE PARTITION` operations
+
+`	-- SQL`
+
+	CREATE PARTITION FUNCTION PF_EventStore_AggregateRsn (uniqueidentifier)
+	AS RANGE RIGHT
+	FOR VALUES
+	(
+	   N'00000000-0000-0000-0000-0D0000000000', 
+	   N'00000000-0000-0000-0000-1A0000000000', 
+	   N'00000000-0000-0000-0000-270000000000', 
+	   N'00000000-0000-0000-0000-340000000000', 
+	   N'00000000-0000-0000-0000-410000000000', 
+	   N'00000000-0000-0000-0000-4E0000000000', 
+	   N'00000000-0000-0000-0000-5B0000000000', 
+	   N'00000000-0000-0000-0000-680000000000', 
+	   N'00000000-0000-0000-0000-750000000000', 
+	   N'00000000-0000-0000-0000-820000000000', 
+	   N'00000000-0000-0000-0000-8F0000000000', 
+	   N'00000000-0000-0000-0000-9C0000000000', 
+	   N'00000000-0000-0000-0000-A90000000000', 
+	   N'00000000-0000-0000-0000-B60000000000', 
+	   N'00000000-0000-0000-0000-C30000000000', 
+	   N'00000000-0000-0000-0000-D00000000000', 
+	   N'00000000-0000-0000-0000-DD0000000000', 
+	   N'00000000-0000-0000-0000-EA0000000000', 
+	   N'00000000-0000-0000-0000-F70000000000' 
+	) ;
+	GO
+
+	CREATE PARTITION SCHEME PS_EventStore_AggregateRsn
+	AS PARTITION PF_EventStore_AggregateRsn ALL TO ([PRIMARY]) 
+	GO
+
+* If using SqlExpress or LocalDB and you needed to remove the `CREATE PARTITION` operations, you'll also need to update the `CREATE CLUSTERED INDEX [IX_AggregateRsn]` operations as follow:
+
+`	-- SQL`
+
+	CREATE CLUSTERED INDEX [IX_AggregateRsn] ON [dbo].[EventStore]
+	(
+		[AggregateRsn] ASC
+	)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON)
+	-- ON PS_EventStore_AggregateRsn(AggregateRsn)
+	GO
+
+18. Compile and run the site.
+19. Navigate to `PRODUCTS & ORDERS`
+20. Click the `Create new Order` button that is now visible at the top of the grid.
+21. Add a new `Order`. Congratulations you now have a new `Order` added to the database.
+
+## Tutorial 1 Step 3
+
+You have now replaced the EntityFramework create (database row insert) operations with CQRS.NET on an existing website without changing your existing DB in a way that would break any existing code. Your code is now ready for [step 4](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Step-4:-Replacing-EntityFramework-with-CQRS.NET-object-updates), where we will replace object update (database row update) operations that use EntityFramework with CQRS.NET.
