@@ -458,6 +458,7 @@ If you missed it, this is the second step, following on from [step 2](https://gi
 
 12. Add the following namespaces to `OrdersController` class
 * `using Cqrs.Commands;`
+* `using Cqrs.WebApi;`
 * `using KendoUI.Northwind.Dashboard.Code.Commands;`
 * `using KendoUI.Northwind.Dashboard.Code.Events;`
 
