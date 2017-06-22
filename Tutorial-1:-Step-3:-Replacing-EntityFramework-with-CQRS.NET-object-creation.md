@@ -435,6 +435,7 @@ If you missed it, this is the second step, following on from [step 2](https://gi
 8. Add the follow packages:
 * `Cqrs.Ninject.InProcess.CommandBus`
 * `Cqrs.Ninject.InProcess.EventBus`
+* `Cqrs.Web.Mvc`
 
 9. Modify the `ConfigureNinject` method in the `NorthwindConfiguration` class you create in step 2.14 as follows:
 
@@ -458,7 +459,7 @@ If you missed it, this is the second step, following on from [step 2](https://gi
 
 12. Add the following namespaces to `OrdersController` class
 * `using Cqrs.Commands;`
-* `using Cqrs.WebApi;`
+* `using Cqrs.Web.Mvc;`
 * `using KendoUI.Northwind.Dashboard.Code.Commands;`
 * `using KendoUI.Northwind.Dashboard.Code.Events;`
 
