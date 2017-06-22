@@ -478,7 +478,7 @@ If you missed it, this is the second step, following on from [step 2](https://gi
 
 `	// C#`
 
-		public ActionResult Orders_Create([DataSourceRequest]DataSourceRequest request, OrderViewModel order)
+		public ActionResult Orders_Create([DataSourceRequest]DataSourceRequest request, [ModelBinder(typeof(NullableGuidBinder))]OrderViewModel order)
 		{
 			if (ModelState.IsValid)
 			{
@@ -567,6 +567,6 @@ If you missed it, this is the second step, following on from [step 2](https://gi
 20. Click the `Create new Order` button that is now visible at the top of the grid.
 21. Add a new `Order`. Congratulations you now have a new `Order` added to the database.
 
-## Tutorial 1 Step 3
+## Tutorial 1 Step 4
 
 You have now replaced the EntityFramework create (database row insert) operations with CQRS.NET on an existing website without changing your existing DB in a way that would break any existing code. Your code is now ready for [step 4](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Step-4:-Replacing-EntityFramework-with-CQRS.NET-object-updates), where we will replace object update (database row update) operations that use EntityFramework with CQRS.NET.
