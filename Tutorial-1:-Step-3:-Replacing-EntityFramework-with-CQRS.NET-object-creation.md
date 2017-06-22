@@ -488,8 +488,10 @@ If you missed it, this is the second step, following on from [step 2](https://gi
 				// The Telerik Northwind dashboard website is synchronous not asynchronous.
 				var command = (CreateOrderCommand) order;
 				OrderCreated orderCreatedEvent = CommandPublisher.PublishAndWait<CreateOrderCommand, OrderCreated>(command);
-				// Refresh orderId from data store.
-				order.OrderID = GetOrders(orderCreatedEvent.Rsn).Single().OrderID;
+				// Refresh server defined values from data store.
+				OrderViewModel newOrder = GetOrders(orderCreatedEvent.Rsn).Single();
+				order.OrderID = newOrder.OrderID;
+				order.Rsn = newOrder.Rsn;
 			}
 			return Json(new[] { order }.ToDataSourceResult(request, ModelState));
 		}
