@@ -1,6 +1,7 @@
 This tutorial utilises the the popular Northwind database (https://www.microsoft.com/en-us/download/details.aspx?id=23654). We start off with an existing sample (taken from Telerik), then systematically we'll replace the entity framework back-end (this is not focusing at all on the front end) with a CQRS.NET scalable back-end.
 
-To start:
+## Shortcut
+If you'd rather just get the code, jump straight into our [code base](https://github.com/Chinchilla-Software-Com/CQRS/tree/master/Northwind) for a complete working copy... just enter the connection strings that match your local setup.
 
 ## 1. Download the Northwind Dashboard
 
