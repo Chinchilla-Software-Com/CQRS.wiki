@@ -8,7 +8,7 @@ If you are looking for the quickest introduction tutorial have a look at the ["H
 
 ## Tutorials
 
-  * Tutorial 1 Northwind: [Add CQRS.NET to an existing Northwind website](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Step-1:-Quick-Northwind-sample.).
+  * Tutorial 1 [Northwind: Add CQRS.NET to an existing Northwind website](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Step-1:-Quick-Northwind-sample.).
     * Step 1: [Add CQRS.NET](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Step-1:-Quick-Northwind-sample.)
     * Step 2: [Replacing EntityFramework with CQRS.NET queries](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Step-2:-Replacing-EntityFramework-with-CQRS.NET-queries)
     * Step 3: [Replacing EntityFramework with CQRS.NET object creation](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Step-3:-Replacing-EntityFramework-with-CQRS.NET-object-creation)
