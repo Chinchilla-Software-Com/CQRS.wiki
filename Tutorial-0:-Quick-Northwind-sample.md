@@ -1,1 +1,0 @@
-This article has moved [here](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-0:-Quick-Northwind-sample.)
