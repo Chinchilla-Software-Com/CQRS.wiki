@@ -5,5 +5,5 @@ Remember that command validation is different to data validation. Command valida
 ### Data integrity rules
 Data integrity rules are rules such as:
 * Does this property have a value, because it's required?
-* Does this property value match a regular expression such as ensure it is an email address or url.
+* Does this property value match a regular expression such as ensure it is an email address or url., not does this email address exists or not.
 
