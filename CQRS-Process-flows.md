@@ -1,6 +1,6 @@
 # Process Flows
 
-The first step in working with the CQRS nuget packages is understanding the ideal work/process flow, that is, how a request should flow a CQRS system; what steps, modules and class a request should travel through from start to end.
+The first step in working with the CQRS.NET is understanding the ideal work/process flow, that is, how a request should flow a CQRS system; what steps, modules and class a request should travel through from start to end.
 
 ## E.D.A. via S.O.A.
 
