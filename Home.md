@@ -4,7 +4,7 @@ To stay up-to-date make sure you check out our [blog](https://www.chinchillasoft
 
 This wiki makes several assumptions about your level of knowledge of what [Command Query Responsibility Segregation (CQRS)](https://en.wikipedia.org/wiki/Command%E2%80%93query_separation) is. We won't go to far into the ideas or principals, and focus on how to use our platform to code and save money using our platform.
 
-![CQRS.NET](https://pbs.twimg.com/media/DC_zFcTUAAAvaYP.png:large)
+![CQRS.NET](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/CQRS-Process-Flow-Level-2.png)
 
 ### Roadmap
 Read more on [up-coming releases](RoadMap).
