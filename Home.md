@@ -6,6 +6,9 @@ This wiki makes several assumptions about your level of knowledge of what [Comma
 
 ![CQRS.NET](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/CQRS-Process-Flow-Level-2.png)
 
+### API Reference Documentation
+[CQRS.NET API reference documentation](http://chinchilla-software-com.github.io/CQRS/wiki/docs) is available to browse. We are adding more and more documentation as we edit each file. By version 3.0 we aim to have all public methods and classes documented.
+
 ### Roadmap
 Read more on [up-coming releases](RoadMap).
 
