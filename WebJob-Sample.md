@@ -4,6 +4,27 @@ Congratulations! You've created a project. You can launch and publish your app o
 
 ### CONFIGURE YOUR APP FOR LOCAL DEVELOPMENT
 
+_Use the same connection string for all files below._
+
+1. RestAPI - web.config
+    1. Set the Azure Service Bus connection string for application settings "Cqrs.Azure.CommandBus.ConnectionString".
+    1. Set the Azure Service Bus connection string for application settings "Cqrs.Azure.EventBus.ConnectionString".
+    1. Set the SQL Server connection string for connection string named "Logs".
+    1. Set the SQL Server connection string for connection string named "DataStore"
+    1. Set the SQL Server connection string for connection string named "EventStore"
+1. MicroKernel - app.config
+    1. Set the Azure Service Bus connection string for application settings "Cqrs.Azure.CommandBus.ConnectionString".
+    1. Set the Azure Service Bus connection string for application settings "Cqrs.Azure.EventBus.ConnectionString".
+    1. Set the SQL Server connection string for connection string named "Logs".
+    1. Set the SQL Server connection string for connection string named "DataStore"
+    1. Set the SQL Server connection string for connection string named "EventStore"
+1. WcfAPI - web.config
+    1. Set the Azure Service Bus connection string for application settings "Cqrs.Azure.CommandBus.ConnectionString".
+    1. Set the Azure Service Bus connection string for application settings "Cqrs.Azure.EventBus.ConnectionString".
+    1. Set the SQL Server connection string for connection string named "Logs".
+    1. Set the SQL Server connection string for connection string named "DataStore"
+    1. Set the SQL Server connection string for connection string named "EventStore"
+
 ### CONFIGURE YOUR APP FOR DEPLOYMENT TO AZURE
 
 1. Create a new Azure SQL Database:
