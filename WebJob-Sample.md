@@ -17,23 +17,27 @@ Congratulations! You've created a project. You can launch and publish your app o
 1. Create a Azure Storage Account
 1. Create Website/App Service 
     1. Set WebSockets to On
+![Site Settings](https://chinchilla-software-com.github.io/CQRS/wiki/Chat/SiteSettings.png)
     1. Set Always On to On
     1. Set ARR Affinity to Off
     1. Add Azure Service Bus connection strings in App settings: 
+![Application Settings](https://chinchilla-software-com.github.io/CQRS/wiki/Chat/ApplicationSettings.png)
         1. Cqrs.Azure.CommandBus.ConnectionString
         1. Cqrs.Azure.EventBus.ConnectionString
     1. Add Azure Storage Account connection strings for the Azure WebJob: 
+![Connection String Settings](https://chinchilla-software-com.github.io/CQRS/wiki/Chat/ConnectionStringSettings.png)
         1. AzureWebJobsDashboard
         1. AzureWebJobsStorage
     1. Add database connection strings: 
         1. DataStore
+![Connection String Settings](https://chinchilla-software-com.github.io/CQRS/wiki/Chat/ConnectionStringSettings.png)
         1. EventStore
         1. Logs
     1. Add virtual folders:
 If you get the following error while publishing to Azure
-"Web deployment task failed. (Creating a new application is not supported by this server environment.)"
+_"Web deployment task failed. (Creating a new application is not supported by this server environment.)"_
 Confirm the below virtual applications are correctly setup first.
-
+![Virtual Directory Settings](https://chinchilla-software-com.github.io/CQRS/wiki/Chat/VirtualDirectorySettings.png)
         1. /Chat
             1. Directory: "site\wwwroot"
             1. Application turned Off
