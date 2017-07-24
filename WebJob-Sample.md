@@ -24,6 +24,10 @@ _Use the same connection string for all files below._
     1. Set the SQL Server connection string for connection string named "Logs".
     1. Set the SQL Server connection string for connection string named "DataStore"
     1. Set the SQL Server connection string for connection string named "EventStore"
+1. Compile all projects.
+1. Run the MicroKernel console app first and leave it running.
+    1. By default the application setting "CreateTestData" in MicroKernel - app.config is set to true, which means each time the app is started all data will be flushed and re-populated.
+1. Start/visit the UI website.
 
 ### CONFIGURE YOUR APP FOR DEPLOYMENT TO AZURE
 
@@ -87,5 +91,5 @@ Confirm the below virtual applications are correctly setup first.
 - Publish the following project to Azure using the provided WebDeploy publishing profiles:
     - Chat.RestAPI
     - Chat.WcfAPI
-    - MyWebApp.UI
+    - Chat.UI
     - Chat.MicroKernel
