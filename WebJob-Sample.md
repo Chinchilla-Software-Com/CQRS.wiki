@@ -2,7 +2,9 @@
 
 Congratulations! You've created a project. You can launch and publish your app once you've configured it using the instructions below.
 
-### CONFIGURE YOUR APP
+### CONFIGURE YOUR APP FOR LOCAL DEVELOPMENT
+
+### CONFIGURE YOUR APP FOR DEPLOYMENT TO AZURE
 
 1. Create a new Azure SQL Database:
     1. Run SQL scripts:
