@@ -18,12 +18,23 @@ _Use the same connection string for all files below._
     1. Set the SQL Server connection string for connection string named "Logs".
     1. Set the SQL Server connection string for connection string named "DataStore"
     1. Set the SQL Server connection string for connection string named "EventStore"
+    1. Set the Storage Account connection string for connection string named "AzureWebJobsDashboard"
+    1. Set the Storage Account connection string for connection string named "AzureWebJobsStorage"
 1. WcfAPI - web.config
     1. Set the Azure Service Bus connection string for application settings "Cqrs.Azure.CommandBus.ConnectionString".
     1. Set the Azure Service Bus connection string for application settings "Cqrs.Azure.EventBus.ConnectionString".
     1. Set the SQL Server connection string for connection string named "Logs".
     1. Set the SQL Server connection string for connection string named "DataStore"
     1. Set the SQL Server connection string for connection string named "EventStore"
+1. Execute the following SQL scripts:
+    1. Run SQL scripts:
+        1. \MicroServices\tools\ConversationSummary.sql
+        1. \MicroServices\tools\Credentials.sql
+        1. \MicroServices\tools\Messages.sql
+        1. \MicroServices\tools\Users.sql
+    1. Run CQRS SQL scripts:
+        1. \MicroServices\tools\Create-Log-Table.sql
+        1. \MicroServices\tools\EventStoreTable-SqlServer.sql
 1. Compile all projects.
 1. Run the MicroKernel console app first and leave it running.
     1. By default the application setting "CreateTestData" in MicroKernel - app.config is set to true, which means each time the app is started all data will be flushed and re-populated.
