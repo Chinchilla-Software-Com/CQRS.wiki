@@ -1,1 +1,64 @@
-.
+# Your Azure micro-service application
+
+Congratulations! You've created a project. You can launch and publish your app once you've configured it using the instructions below.
+
+### CONFIGURE YOUR APP
+
+1. Create a new Azure SQL Database:
+    1. Run SQL scripts:
+        1. \MicroServices\tools\ConversationSummary.sql
+        1. \MicroServices\tools\Credentials.sql
+        1. \MicroServices\tools\Messages.sql
+        1. \MicroServices\tools\Users.sql
+    1. Run CQRS SQL scripts:
+        1. \MicroServices\tools\Create-Log-Table.sql
+        1. \MicroServices\tools\EventStoreTable-SqlServer.sql
+1. Create an new instance of Azure Service Bus
+1. Create a Azure Storage Account
+1. Create Website/App Service 
+    1. Set WebSockets to On
+    1. Set Always On to On
+    1. Set ARR Affinity to Off
+    1. Add Azure Service Bus connection strings in App settings: 
+        1. Cqrs.Azure.CommandBus.ConnectionString
+        1. Cqrs.Azure.EventBus.ConnectionString
+    1. Add Azure Storage Account connection strings for the Azure WebJob: 
+        1. AzureWebJobsDashboard
+        1. AzureWebJobsStorage
+    1. Add database connection strings: 
+        1. DataStore
+        1. EventStore
+        1. Logs
+    1. Add virtual folders:
+If you get the following error while publishing to Azure
+"Web deployment task failed. (Creating a new application is not supported by this server environment.)"
+Confirm the below virtual applications are correctly setup first.
+
+/Chat
+Directory: "site\wwwroot"
+Application turned Off
+/Chat/UI
+Directory: "site\UI"
+Application turned On
+/Chat/RestAPI
+Directory: "site\RestAPI"
+Application turned On
+/Chat/WcfAPI
+Directory: "site\WcfAPI"
+Application turned On
+1. Update the follow files with the above app settings and connection strings so you can run you application locally:
+    1. RestAPI\web.config
+    1. WcfAPI\web.config
+    1. WcfAPI.Tests\app.config
+    1. MicroKernel\app.config
+1. Make sure you start the micro-kernel (it's a console application) first.
+    1. The app setting CreateTestData control if the database gets cleared/flushed of all data and populated with fresh data each time it starts. Change this to false if you want to.
+
+### DEPLOY
+
+- Open the WebDeploy.pubxml WebDeploy publishing profiles in each project and replace any reference to cqrs-chat with the name of your Azure App Service created in step 4 of Configure you app.
+- Publish the following project to Azure using the provided WebDeploy publishing profiles:
+    - Chat.RestAPI
+    - Chat.WcfAPI
+    - MyWebApp.UI
+    - Chat.MicroKernel
