@@ -34,18 +34,18 @@ If you get the following error while publishing to Azure
 "Web deployment task failed. (Creating a new application is not supported by this server environment.)"
 Confirm the below virtual applications are correctly setup first.
 
-/Chat
-Directory: "site\wwwroot"
-Application turned Off
-/Chat/UI
-Directory: "site\UI"
-Application turned On
-/Chat/RestAPI
-Directory: "site\RestAPI"
-Application turned On
-/Chat/WcfAPI
-Directory: "site\WcfAPI"
-Application turned On
+        1. /Chat
+            1. Directory: "site\wwwroot"
+            1. Application turned Off
+        1. /Chat/UI
+            1. Directory: "site\UI"
+            1. Application turned On
+        1. /Chat/RestAPI
+            1. Directory: "site\RestAPI"
+            1. Application turned On
+        1. /Chat/WcfAPI
+            1. Directory: "site\WcfAPI"
+            1. Application turned On
 1. Update the follow files with the above app settings and connection strings so you can run you application locally:
     1. RestAPI\web.config
     1. WcfAPI\web.config
