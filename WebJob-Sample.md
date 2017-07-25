@@ -36,7 +36,7 @@ _Use the same connection string for all files below._
         1. \MicroServices\tools\Create-Log-Table.sql
         1. \MicroServices\tools\EventStoreTable-SqlServer.sql
 1. Compile all projects.
-1. Run the MicroKernel console app first and leave it running.
+1. Run the MicroKernel console app first and leave it running. In Azure this runs as a WebJob.
     1. By default the application setting "CreateTestData" in MicroKernel - app.config is set to true, which means each time the app is started all data will be flushed and re-populated.
 1. Start/visit the UI website.
 
