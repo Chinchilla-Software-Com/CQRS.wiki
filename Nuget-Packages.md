@@ -1,3 +1,5 @@
+Nightly build packages and symbols available at https://cqrs-nightly-nuget-builds.azurewebsites.net/
+
 Here is a list of the nuget packages and a brief description of each package.
 
 ### Core
