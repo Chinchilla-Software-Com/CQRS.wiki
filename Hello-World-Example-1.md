@@ -41,6 +41,25 @@ If you'd rather just get the code, jump straight into our [code base](https://gi
 * `using Cqrs.WebApi;`
 * `using HelloWorld.Code;`
 4. Remove the existing `Application_Start` method and add the follow to `Global.asax.cs`.
+4.1 Prior to version 2.2:
+
+`	// C#`
+
+	protected override void ConfigureDefaultDependencyResolver()
+	{
+		DependencyResolver = NinjectDependencyResolver.Current;
+	}
+	
+	protected override void ConfigureMvc()
+	{
+		AreaRegistration.RegisterAllAreas();
+		GlobalConfiguration.Configure(WebApiConfig.Register);
+		FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
+		RouteConfig.RegisterRoutes(RouteTable.Routes);
+		BundleConfig.RegisterBundles(BundleTable.Bundles);
+	}
+
+4.2 Version 2.2 or newer:
 
 `	// C#`
 
