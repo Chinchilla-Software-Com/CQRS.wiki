@@ -87,7 +87,7 @@ If you'd rather just get the code, jump straight into our [code base](https://gi
 
 `		<add key="Cqrs.WebApi.AuthenticationTokenType" value="string" />`
 
-8. Add the following to `Views/Shared/_Layout.cshtml`, right before </head> tag:
+8. Add the following to `Views/Shared/_Layout.cshtml`, right before the `</head>` tag:
 
 `	<script src="@Url.Content("~/Client/")" type="text/javascript"></script>`
 
