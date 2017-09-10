@@ -16,7 +16,7 @@ If you'd rather just get the code, jump straight into our [code base](https://gi
 ## 1 Add CQRS.NET
 
 1. Add the `Cqrs.Ninject.WebApi` nuget package
-2. Add a new class named `EventToHubProxy`, with the following content:
+2. Prior to version 2.2, add a new class named `EventToHubProxy`, with the following content:
 
 `	// C#`
 
@@ -36,7 +36,7 @@ If you'd rather just get the code, jump straight into our [code base](https://gi
 		}
 	}
 
-3. In `global.asax.cs`, replace the inherited class of `HttpApplication` with `CqrsHttpApplicationWithSignalR <string, EventToHubProxy>` (This was `CqrsHttpApplication<string, EventToHubProxy>` prior to version 2.2) and set the following namespaces:
+3. In `global.asax.cs`, replace the inherited class of `HttpApplication` with `CqrsHttpApplicationWithSignalR <string>` (This was `CqrsHttpApplication<string, EventToHubProxy>` prior to version 2.2) and set the following namespaces:
 * `using Cqrs.Ninject.Configuration;`
 * `using Cqrs.WebApi;`
 * `using HelloWorld.Code;`
