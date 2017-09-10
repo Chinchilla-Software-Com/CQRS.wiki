@@ -41,7 +41,7 @@ If you'd rather just get the code, jump straight into our [code base](https://gi
 3.1
 * `using Cqrs.WebApi;`
 
-3.2 prior to version 2.2, also add:
+3.2 Prior to version 2.2, also add:
 * `using Cqrs.Ninject.Configuration;`
 * `using HelloWorld.Code;`
 4. Remove the existing `Application_Start` method and add the follow to `Global.asax.cs`.
@@ -83,7 +83,7 @@ If you'd rather just get the code, jump straight into our [code base](https://gi
 
 `	config.MapHttpAttributeRoutes();`
 
-7. Add the following app setting:
+7. Prior to version 2.2, add the following app setting, version 2.2 or newer, update the existing app set to:
 
 `		<add key="Cqrs.WebApi.AuthenticationTokenType" value="string" />`
 
