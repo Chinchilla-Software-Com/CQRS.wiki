@@ -41,6 +41,7 @@ If you'd rather just get the code, jump straight into our [code base](https://gi
 * `using Cqrs.WebApi;`
 * `using HelloWorld.Code;`
 4. Remove the existing `Application_Start` method and add the follow to `Global.asax.cs`.
+
 4.1 Prior to version 2.2:
 
 `	// C#`
