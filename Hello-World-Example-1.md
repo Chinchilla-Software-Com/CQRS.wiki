@@ -77,6 +77,16 @@ If you'd rather just get the code, jump straight into our [code base](https://gi
 		BundleConfig.RegisterBundles(BundleTable.Bundles);
 	}
 
+	protected override void RegisterSignalR(Cqrs.Configuration.BusRegistrar registrar)
+	{
+		// Not yet needed.
+	}
+
+	protected override void StartBuses()
+	{
+		// Not yet needed.
+	}
+
 5. Remove the now auto added file `\App_Start\NinjectWebCommon.cs`
 
 6. Remove the following line from `\App_Start\WebApiConfig.cs`:
