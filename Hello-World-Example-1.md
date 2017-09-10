@@ -36,9 +36,13 @@ If you'd rather just get the code, jump straight into our [code base](https://gi
 		}
 	}
 
-3. In `global.asax.cs`, replace the inherited class of `HttpApplication` with `CqrsHttpApplicationWithSignalR <string>` (This was `CqrsHttpApplication<string, EventToHubProxy>` prior to version 2.2) and set the following namespaces:
-* `using Cqrs.Ninject.Configuration;`
+3. In `global.asax.cs`, replace the inherited class of `HttpApplication` with `CqrsHttpApplicationWithSignalR <string>` (This was `CqrsHttpApplication<string, EventToHubProxy>` prior to version 2.2) and set the following namespace:
+
+3.1
 * `using Cqrs.WebApi;`
+
+3.2 prior to version 2.2, also add:
+* `using Cqrs.Ninject.Configuration;`
 * `using HelloWorld.Code;`
 4. Remove the existing `Application_Start` method and add the follow to `Global.asax.cs`.
 
@@ -64,12 +68,7 @@ If you'd rather just get the code, jump straight into our [code base](https://gi
 
 `	// C#`
 
-	protected override void ConfigureDefaultDependencyResolver()
-	{
-		DependencyResolver = NinjectDependencyResolver.Current;
-	}
-	
-	protected override void ConfigureMvc()
+	protected override void ConfigureMvcOrWebApi()
 	{
 		AreaRegistration.RegisterAllAreas();
 		GlobalConfiguration.Configure(WebApiConfig.Register);
