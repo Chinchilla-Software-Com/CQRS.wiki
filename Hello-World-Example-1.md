@@ -106,7 +106,7 @@ If you'd rather just get the code, jump straight into our [code base](https://gi
 
 ## 2 Add SignalR and the automated CQRS Java-Script client
 
-1. Add the following to `Views/Shared/_Layout.cshtml`, before the script from step 1.7.
+1. Add the following to `Views/Shared/_Layout.cshtml`, before the script from step 1.8.
 
 `	<!-- HTML -->`
 
