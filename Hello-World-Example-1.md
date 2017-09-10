@@ -36,7 +36,7 @@ If you'd rather just get the code, jump straight into our [code base](https://gi
 		}
 	}
 
-3. In `global.asax.cs`, replace the inherited class of `HttpApplication` with `CqrsHttpApplication<string, EventToHubProxy>` and set the following namespaces:
+3. In `global.asax.cs`, replace the inherited class of `HttpApplication` with `CqrsHttpApplicationWithSignalR <string, EventToHubProxy>` (This was `CqrsHttpApplication<string, EventToHubProxy>` prior to version 2.2) and set the following namespaces:
 * `using Cqrs.Ninject.Configuration;`
 * `using Cqrs.WebApi;`
 * `using HelloWorld.Code;`
