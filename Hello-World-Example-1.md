@@ -262,11 +262,23 @@ This should be just after the title.
 		}
 	}
 
-4.2. Prior to version 2.2, add rthe following using namespaces as well:
+4.2. Prior to version 2.2, add the following using namespaces as well:
 * `using Cqrs.Ninject.InProcess.CommandBus.Configuration;`
 * `using Cqrs.Ninject.InProcess.EventBus.Configuration;`
 
-4.1. Version 2.2 or newer, remove the `RegisterSignalR` and `StartBuses` over-rise methods from `Global.asax.cs` added in step 1.4.2.
+4.1. Version 2.2 or newer, replace the `RegisterSignalR` and `StartBuses` over-ride methods from `Global.asax.cs` added in step 1.4.2 with.
+
+`	// C#`
+
+		protected override BusRegistrar RegisterCommandAndEventHandlers()
+		{
+			HandlerTypes = new[] { typeof(Code.Commands.SayHelloCommand) };
+			return base.RegisterCommandAndEventHandlers();
+		}
+
+4.2 Version 2.2 or newer, add the app setting
+
+		<add key="HelloWorld.Code.Events.HelloSaidEvent.IsRequired" value="false" />
 
 ### Sample MVC controller, Index HTTP-GET MVC controller method, Index Razor view
 
