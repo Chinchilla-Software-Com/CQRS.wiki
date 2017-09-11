@@ -322,7 +322,7 @@ This should be just after the title.
 		<li>@Html.ActionLink("Contact", "Contact", "Home")</li>
 	</ul>
 
-8. Compile and run the site. Click on the new `Sample` link in the menu (you may have to log in). The `Say Hello` button will appear once SignalR is ready and registered.
+8. Compile and run the site. Click on the new `Sample` link in the menu (you may have to log in). The `Say Hello` button will appear once SignalR is ready and registered. If you receive a `HTTP Error 401.0 - Unauthorized You do not have permission to view this directory or page.` error you'll need to note that you are using a version of ASP.NET MVC that lacks authentication, this tutorial is not a guide to using Microsoft ASP.NET MVC.
 
 ## 5 Add Commands, Events and Handlers
 ### Sample WebAPI controller, SayHello HTTP-GET WebAPI controller method, a command, an event a command handler and an event handler.
