@@ -507,7 +507,7 @@ NOTE 2 If you change the namespace of this class, you will need to update the st
 		}
 	}
 
-5. Add an event handler by modifying the `EventToHubProxy` class created in step 1.2:
+5. Prior to version 2.2, add an event handler by modifying the `EventToHubProxy` class created in step 1.2:
 
 `	// C#`
 
