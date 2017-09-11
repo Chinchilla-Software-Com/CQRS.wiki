@@ -266,7 +266,7 @@ This should be just after the title.
 
 ### Sample MVC controller, Index HTTP-GET MVC controller method, Index Razor view
 
-5. Add an Empty MVC 5 Controller named Sample as follows:
+5. Add an Empty MVC 5 Controller named `Sample` as follows:
 
 `	// C#`
 
@@ -280,7 +280,7 @@ This should be just after the title.
 		}
 	}
 
-6. Add an Index razor view for the new Sample MVC Controller as follows:
+6. Add an `Index` razor view for the new Sample MVC Controller as follows:
 
 `	<!-- HTML -->`
 
