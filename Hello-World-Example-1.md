@@ -226,10 +226,12 @@ This should be just after the title.
 		<section name="LoggerSettings" type="cdmdotnet.Logging.Configuration.LoggerSettingsConfigurationSection, cdmdotnet.Logging" />
 	</configSections>
 	<LoggerSettings EnableInfo="false" EnableDebug="false" EnableProgress="false" EnableWarning="true" EnableError="true" EnableFatalError="true" EnableSensitive="false" EnableThreadedLogging="true" ModuleName="MyCompany" Instance="MyApplication" EnvironmentInstance="Server1" Environment="Production" EnableThreadedLoggingOutput="false" UsePerformanceCounters="false" UseApplicationInsightTelemetryHelper="false" SqlDatabaseLogsConnectionStringName="Logging" SqlDatabaseTableName="Logs" />
-2. Add the follow packages:
+2. Add the follow package:
+* `Ninject.MVC3 version 3.2.1.0`
+
+2.1. Prior to version 2.2, also add the follow packages:
 * `Cqrs.Ninject.InProcess.CommandBus`
 * `Cqrs.Ninject.InProcess.EventBus`
-* `Ninject.MVC3 version 3.2.1.0`
 
 3. Remove the auto added file `\App_Start\NinjectWebCommon.cs` if it still exists or has been re-added.
 4. Add a new class to the `App_Start` folder as follows:
@@ -243,8 +245,6 @@ This should be just after the title.
 	{
 		using System.Web.Mvc;
 		using Cqrs.Ninject.Configuration;
-		using Cqrs.Ninject.InProcess.CommandBus.Configuration;
-		using Cqrs.Ninject.InProcess.EventBus.Configuration;
 
 		public static class HelloWorldConfiguration
 		{
@@ -261,6 +261,10 @@ This should be just after the title.
 			}
 		}
 	}
+
+4.2. Prior to version 2.2, add rthe following using namespaces as well:
+* `using Cqrs.Ninject.InProcess.CommandBus.Configuration;`
+* `using Cqrs.Ninject.InProcess.EventBus.Configuration;`
 
 4.1. Version 2.2 or newer, remove the `RegisterSignalR` and `StartBuses` over-rise methods from `Global.asax.cs` added in step 1.4.2.
 
