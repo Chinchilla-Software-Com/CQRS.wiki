@@ -262,7 +262,7 @@ This should be just after the title.
 		}
 	}
 
-5. Version 2.2 or newer, remove the `RegisterSignalR` and `StartBuses` over-rise methods from `Global.asax.cs` added in step 1.4.2.
+4.1. Version 2.2 or newer, remove the `RegisterSignalR` and `StartBuses` over-rise methods from `Global.asax.cs` added in step 1.4.2.
 
 ### Sample MVC controller, Index HTTP-GET MVC controller method, Index Razor view
 
