@@ -140,7 +140,7 @@ This should be just after the title.
 
 `	bundles.Add(new ScriptBundle("~/bundles/Cookies").Include("~/Scripts/js.cookie.js"));`
 
-3. Add the following to `Views/Shared/_Layout.cshtml`, after the script from step 2.5.
+3. Add the following to `Views/Shared/_Layout.cshtml`, after the script from step 2.1.
 
 `	@Scripts.Render("~/bundles/Cookies")`
 
@@ -150,6 +150,8 @@ This should be just after the title.
 * `using Cqrs.Authentication;`
 
 5. Add the following to `Global.asax.cs`
+
+5.1 Prior to version 2.2:
 
 `	// C#`
 
@@ -163,6 +165,23 @@ This should be just after the title.
 				Response.SetCookie(new HttpCookie("X-Token", authCookie.Value));
 				// Pass the auth token to the helper to allow automated authentication handling
 				DependencyResolver.Resolve<IAuthenticationTokenHelper<string>>().SetAuthenticationToken(authCookie.Value);
+			}
+		}
+
+5.2 Version 2.2 or newer:
+
+`	// C#`
+
+		protected override void Application_BeginRequest(object sender, EventArgs e)
+		{
+			base.Application_BeginRequest(sender, e);
+			HttpCookie authCookie = Request.Cookies[".AspNet.ApplicationCookie"];
+			if (authCookie != null)
+			{
+				// Copy encrypted auth token to X-Token for SignalR
+				Response.SetCookie(new HttpCookie("X-Token", authCookie.Value));
+				// Pass the auth token to the helper to allow automated authentication handling
+				Cqrs.Configuration.DependencyResolver.Current.Resolve<IAuthenticationTokenHelper<string>>().SetAuthenticationToken(authCookie.Value);
 			}
 		}
 6. Add the following to `Views/Shared/_Layout.cshtml`, right before `</head>` tag.
