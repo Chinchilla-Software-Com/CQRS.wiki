@@ -140,7 +140,7 @@ This should be just after the title.
 
 `	bundles.Add(new ScriptBundle("~/bundles/Cookies").Include("~/Scripts/js.cookie.js"));`
 
-3. Add the following to `Views/Shared/_Layout.cshtml`, after the script from step 2.3.
+3. Add the following to `Views/Shared/_Layout.cshtml`, after the script from step 2.5.
 
 `	@Scripts.Render("~/bundles/Cookies")`
 
