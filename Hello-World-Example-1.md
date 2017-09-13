@@ -276,10 +276,6 @@ This should be just after the title.
 			return base.RegisterCommandAndEventHandlers();
 		}
 
-4.2 Version 2.2 or newer, add the app setting
-
-		<add key="HelloWorld.Code.Events.HelloSaidEvent.IsRequired" value="false" />
-
 ### Sample MVC controller, Index HTTP-GET MVC controller method, Index Razor view
 
 5. Add an Empty MVC 5 Controller named `Sample` as follows:
