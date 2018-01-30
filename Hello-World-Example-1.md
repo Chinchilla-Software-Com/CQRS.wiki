@@ -12,6 +12,10 @@ If you'd rather just get the code, jump straight into our [code base](https://gi
 ## Pre-setup
 * Create a new ASP.NET Web Application (make sure .net framework 4.5 is selected.) as per https://docs.microsoft.com/en-us/aspnet/mvc/overview/security/create-an-aspnet-mvc-5-app-with-facebook-and-google-oauth2-and-openid-sign-on and make sure WebAPI AND MVC are selected 
 * In our tests we enabled Google External Authentication.
+* Ensure TypeScript tools are installed for Visual Studio
+** VS2013 - https://www.microsoft.com/en-us/download/details.aspx?id=48739
+** VS2015 - https://www.microsoft.com/en-us/download/details.aspx?id=48593
+* If you update the nuget packages you may experience the following issue with Microsoft ASP.NET - https://stackoverflow.com/questions/43516779/typescript-on-vs13-stopped-working-after-install-vs15
 
 ## 1 Add CQRS.NET
 
