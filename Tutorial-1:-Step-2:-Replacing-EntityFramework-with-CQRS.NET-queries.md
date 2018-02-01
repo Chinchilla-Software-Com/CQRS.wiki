@@ -1,4 +1,4 @@
-## Tutorial 1 Step 1
+## Tutorial 1 Step 2
 If you missed it, this is the second step, following on from [step 1](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Tutorial-1:-Step-1:-Quick-Northwind-sample.).
 
 ## Add CQRS.NET queries
