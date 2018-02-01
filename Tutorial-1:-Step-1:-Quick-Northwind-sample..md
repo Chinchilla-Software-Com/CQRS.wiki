@@ -25,12 +25,18 @@ If you'd rather just get the code, jump straight into our [code base](https://gi
 3. Add the `Cqrs.Ninject.WebApi` nuget package
 4. Close and re-open the solution to update MVC / WebAPI
 
-5. In `global.asax.cs`, replace the inherited class of `HttpApplication` with `CqrsHttpApplication<string, EventToHubProxy<string>>` and set the following namespaces:
-* `using Cqrs.Ninject.Configuration;`
+5. In `global.asax.cs`, replace the inherited class of `HttpApplication` with `CqrsHttpApplicationWithSignalR <string>` (This was `CqrsHttpApplication<string, EventToHubProxy>` prior to version 2.2) and set the following namespace:
+
+5.1
 * `using Cqrs.WebApi;`
-* `using Cqrs.WebApi.Events.Handlers;`
+
+5.2 Prior to version 2.2, also add:
+* `using Cqrs.Ninject.Configuration;`
+* `using HelloWorld.Code;`
 
 6. Remove the existing `Application_Start` method and add the follow to `Global.asax.cs`.
+
+6.1 Prior to version 2.2:
 
 `	// C#`
 
@@ -42,9 +48,33 @@ If you'd rather just get the code, jump straight into our [code base](https://gi
 	protected override void ConfigureMvc()
 	{
 		AreaRegistration.RegisterAllAreas();
+		GlobalConfiguration.Configure(WebApiConfig.Register);
+		FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
+		RouteConfig.RegisterRoutes(RouteTable.Routes);
+		BundleConfig.RegisterBundles(BundleTable.Bundles);
+	}
 
-		RegisterGlobalFilters(GlobalFilters.Filters);
-		RegisterRoutes(RouteTable.Routes);
+6.2 Version 2.2 or newer:
+
+`	// C#`
+
+	protected override void ConfigureMvcOrWebApi()
+	{
+		AreaRegistration.RegisterAllAreas();
+		GlobalConfiguration.Configure(WebApiConfig.Register);
+		FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
+		RouteConfig.RegisterRoutes(RouteTable.Routes);
+		BundleConfig.RegisterBundles(BundleTable.Bundles);
+	}
+
+	protected override void RegisterSignalR(Cqrs.Configuration.BusRegistrar registrar)
+	{
+		// Not yet needed.
+	}
+
+	protected override void StartBuses()
+	{
+		// Not yet needed.
 	}
 
 7. Remove the now auto added file `\App_Start\NinjectWebCommon.cs`
@@ -70,7 +100,17 @@ If you'd rather just get the code, jump straight into our [code base](https://gi
 			}
 		}
 	}
-10. Compile and run the site.
+
+10. Add the following to the top of the web.config file
+
+`	<!-- XML -->`
+
+	<configSections>
+		<section name="LoggerSettings" type="cdmdotnet.Logging.Configuration.LoggerSettingsConfigurationSection, cdmdotnet.Logging" />
+	</configSections>
+	<LoggerSettings EnableInfo="false" EnableDebug="false" EnableProgress="false" EnableWarning="true" EnableError="true" EnableFatalError="true" EnableSensitive="false" EnableThreadedLogging="true" ModuleName="MyCompany" Instance="MyApplication" EnvironmentInstance="Server1" Environment="Production" EnableThreadedLoggingOutput="false" UsePerformanceCounters="false" UseApplicationInsightTelemetryHelper="false" SqlDatabaseLogsConnectionStringName="Logging" SqlDatabaseTableName="Logs" />
+
+11. Compile and run the site.
 
 ## Tutorial 1 Step 2
 
