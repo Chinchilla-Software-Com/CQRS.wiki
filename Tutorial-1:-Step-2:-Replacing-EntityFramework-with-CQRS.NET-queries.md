@@ -471,8 +471,6 @@ If you missed it, this is the second step, following on from [step 1](https://gi
 			SortingOrder int NOT NULL CONSTRAINT DF_Orders_SortingOrder DEFAULT 0,
 			IsLogicallyDeleted bit NOT NULL CONSTRAINT DF_Orders_IsLogicallyDeleted DEFAULT 0
 	GO
-		ALTER TABLE dbo.Orders SET (LOCK_ESCALATION = TABLE)
-	GO
 	COMMIT
 
 18. Update the `OrdersController` class by replacing adding the following namespaces:
