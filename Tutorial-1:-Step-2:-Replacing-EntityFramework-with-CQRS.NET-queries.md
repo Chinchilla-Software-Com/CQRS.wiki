@@ -475,13 +475,13 @@ If you missed it, this is the second step, following on from [step 1](https://gi
 	GO
 	COMMIT
 
-18. Update the `OrderController` class by replacing adding the following namespaces:
+18. Update the `OrdersController` class by replacing adding the following namespaces:
 * `using Cqrs.Repositories.Queries;`
 * `using KendoUI.Northwind.Dashboard.Code.Entities;`
 * `using KendoUI.Northwind.Dashboard.Code.Repositories;`
 * `using KendoUI.Northwind.Dashboard.Code.Repositories.Queries.Strategies;`
 
-19. Update the `OrderController` class by replacing the existing `GetOrders` method will the following:
+19. Update the `OrdersController` class by replacing the existing `GetOrders` method will the following:
 
 `	// C#`
 
