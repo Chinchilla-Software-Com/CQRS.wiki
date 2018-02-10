@@ -88,10 +88,16 @@ Source: [Matthew Jones](https://www.exceptionnotfound.net)
 
 From this model, we can create Entities that look like this:
 
+	using System;
+	using System.Collections.Generic;
+	using System.Data.Linq.Mapping;
+	using System.Runtime.Serialization;
+	using Cqrs.Entities;
+
 	[Serializable]
 	[DataContract]
 	[Table(Name = "Movies")]
-	public class Movie : Entity
+	public class MovieEntity : Entity
 	{
 		[DataMember]
 		[Column(IsPrimaryKey = true)]
@@ -119,18 +125,18 @@ From this model, we can create Entities that look like this:
 
 		[DataMember]
 		[Column]
-		public List<MovieReview> Reviews { get; set; }
+		public List<MovieReviewEntity> Reviews { get; set; }
 
-		public Movie()
+		public MovieEntity()
 		{
-			Reviews = new List<MovieReview>()
+			Reviews = new List<MovieReviewEntity>();
 		}
 	}
 
 	[Serializable]
 	[DataContract]
 	[Table(Name = "MovieReviews")]
-	public class MovieReview : Entity
+	public class MovieReviewEntity : Entity
 	{
 		[DataMember]
 		[Column(IsPrimaryKey = true)]
