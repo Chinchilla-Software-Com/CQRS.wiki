@@ -19,6 +19,12 @@ Remember that "Get a Movie" or a "Get a Review" are not commands, they are queri
 
 The command object to start off with is a skeleton of the class looks like this:
 
+	using System;
+	using System.Collections.Generic;
+	using System.Runtime.Serialization;
+	using Cqrs.Commands;
+	using Cqrs.Domain;
+
 	[Serializable]
 	[DataContract]
 	public class CreateMovieCommand : ICommandWithIdentity<string>
