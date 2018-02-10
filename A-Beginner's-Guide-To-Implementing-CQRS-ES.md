@@ -11,6 +11,7 @@ Source: [A CQRS Journey](https://msdn.microsoft.com/en-us/library/jj591573) from
 
 In order to implement that architecture, we need to build several related pieces. Here's what we need:
 
+* **Aggregate Roots**: Classes that represent an object or process work-flow in the real world, like a real shopping trolley or a bank account. Something that has state.
 * **Entities**: Classes that represent how our data is modeled on the read side, or seen on-screen.
 * **Commands**: Classes that represent requests to action something made by the end user, that will be processed by the application.
 * **Command Handlers**: Classes that will interpret commands and raise corresponding Events.
