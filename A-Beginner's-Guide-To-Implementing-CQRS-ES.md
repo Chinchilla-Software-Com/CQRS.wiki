@@ -80,9 +80,7 @@ Since we currently have no business rules to enforce (invariants) or business pr
 # Entities
 To start off with, we have a very simple application. This results in a normalised database that looks like this:
 
-![Read Model](https://exceptionnotfound.net/content/images/2016/01/read-model-db.png)
-
-Source: [Matthew Jones](https://www.exceptionnotfound.net)
+![Read Model](https://raw.githubusercontent.com/Chinchilla-Software-Com/CQRS/master/wiki/IntroModel.png)
 
 (Remember that this database represents the Query side of our application, not the Command side.)
 
