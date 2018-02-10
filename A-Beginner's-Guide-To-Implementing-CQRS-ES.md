@@ -12,7 +12,7 @@ Source: [A CQRS Journey](https://msdn.microsoft.com/en-us/library/jj591573) from
 In order to implement that architecture, we need to build several related pieces. Here's what we need:
 
 * **Aggregate Roots**: Classes that represent an object or process work-flow in the real world, like a real shopping trolley or a bank account. Something that has state.
-* **Entities**: Classes that represent how our data is modeled on the read side, or seen on-screen.
+* **Entities**: Classes that represent how our data is modeled on the read side, or seen on-screen. This may be very similar at first to your aggregate roots, but will likely differ over time as your application increases in complexity.
 * **Commands**: Classes that represent requests to action something made by the end user, that will be processed by the application.
 * **Command Handlers**: Classes that will interpret commands and raise corresponding Events.
 * **Events**: Classes that represent changes made to the data , and are raised as a result of actioning Commands. These classes are serialised into the Event Store. One Command may kick off several Events, but usually at least one (so you know an action has taken place).
@@ -25,13 +25,48 @@ That's a lot of classes we need to build! Thankfully, there is a NuGet package o
 
 CQRS.NET implements a Command Bus, Event Bus, and interfaces which can be used to define our Commands, Events, Command Handlers, Event Handlers, Entities, and Event Store. Its GitHub repository is [here](https://github.com/Chinchilla-Software-Com/CQRS/), with complete [API Reference documentation](http://chinchilla-software-com.github.io/CQRS/wiki/docs) on it.
 
-# Entities
-We're going to use a simple architecture for this application, with the following domain objects:
-
+#Aggregate Roots
+We're going to use a simple architecture for this application, with the following aggregate roots:
 * **Movie**: Represents a Movie, with properties for the title, running time, and release date.
 * **Movie Review**: Represents a Review of said Movie, with properties for the review content, publication, and writer of the review. One Movie may have many Reviews, but each Review only corresponds to one Movie.
 
-This results in a normalised database that looks like this:
+The purpose of an aggregate root is more than just holding the current values of it's properties AKA it's state. One key component of aggregates roots is to enforce business rules of the application through invariants. An invariant is a rule that must remain consistent. For example, if there was a business rule that users must validate the email address they provided is really theirs, we would be able to maintain this rule through the constraint of the Aggregate. An invariant is like validation on steroids.
+
+Aggregates roots represent the Command side of our application, not the query side, so in some cases they don't have all their properties... they may only have the properties that the business rules use.
+
+	public class Movie : AggregateRoot<string>
+	{
+		/// <summary>
+		/// The identifier of this movie.
+		/// </summary>
+		public Guid Rsn
+		{
+			get { return Id; }
+			private set { Id = value; }
+		}
+	}
+
+	public class MovieReview : AggregateRoot<string>
+	{
+		/// <summary>
+		/// The identifier of this review.
+		/// </summary>
+		public Guid Rsn
+		{
+			get { return Id; }
+			private set { Id = value; }
+		}
+	}
+
+
+Note that Movie and MovieReview inherits a class called [AggregateRoot](https://chinchilla-software-com.github.io/CQRS/wiki/docs/api/html/wiki/docs/api/2.2/html/Cqrs.Domain.AggregateRoot-1.html). The AggregateRoot class is part of CQRS.NET that enforces a [GUID key](http://www.exceptionnotfound.net/integers-vs-guids-the-great-primary-key-debate/). (The term "AggregateRoot" comes from [Domain-Driven Design](https://en.wikipedia.org/wiki/Domain-driven_design)).
+
+NOTE: CQRS.NET by default enforces using a GUID as their key; although support for integer based keys is supported, it's not covered in this article.
+
+Since we currently have no business rules to enforce (invariants) or business processes to execute. The classes are pretty empty.
+
+# Entities
+To start off with, we have a very simple application. This results in a normalised database that looks like this:
 
 ![Read Model](https://exceptionnotfound.net/content/images/2016/01/read-model-db.png)
 
@@ -110,9 +145,4 @@ From this model, we can create Entities that look like this:
 		public string Publication { get; set; }
 	}
 
-
-Note that Movie inherits a class called [Entity](https://chinchilla-software-com.github.io/CQRS/wiki/docs/api/html/wiki/docs/api/2.2/html/Cqrs.Entities.Entity.html). An entity is a class implemented by CQRS.NET that enforces a [GUID key](http://www.exceptionnotfound.net/integers-vs-guids-the-great-primary-key-debate/) and represents a model or view of an object. (The term "[Entity](http://culttt.com/2014/04/30/difference-entities-value-objects/)" is borrowed from [Domain-Driven Design](https://en.wikipedia.org/wiki/Domain-driven_design)). In essence, an Entity is any object that can be uniquely identified from all other Entities.
-
-NOTE: CQRS.NET by default enforces using a GUID as their key; although support for integer based keys is supported, it's not covered in this article.
-
-Now that we've got our Entities defined, we can start to define what kinds of Commands we can accept and how we handle them, and we will do so in [Part 2 of this series](https://github.com/Chinchilla-Software-Com/CQRS/wiki/A-Beginner's-Guide-To-Implementing-CQRS-ES-Part-2:-Handling-Commands-and-Events), which covers creating and handling Commands and Events.
+Now that we've got our Aggregate Roots (that react to Commands) and Entities (that are used by queries to display data on-screen) defined, we can start to define what kinds of Commands we can accept and how we handle them, and we will do so in [Part 2 of this series](https://github.com/Chinchilla-Software-Com/CQRS/wiki/A-Beginner's-Guide-To-Implementing-CQRS-ES-Part-2:-Handling-Commands-and-Events), which covers creating and handling Commands and Events.
