@@ -476,7 +476,7 @@ A single Event Handler can implement many IEventHandlers. For now, let's create 
 		{
 			using (var transaction = new TransactionScope())
 			{
-				using (DataContext dbDataContext = new DataContext(ConfigurationManager.ConnectionStrings["MoviesReadModel"].ConnectionString))
+				using (DataContext dbDataContext = new DataContext(ConfigurationManager.ConnectionStrings["MoviesDataStore"].ConnectionString))
 				{
 					Table<MovieEntity> table = dbDataContext.GetTable<MovieEntity>();
 					var entity = new MovieEntity
