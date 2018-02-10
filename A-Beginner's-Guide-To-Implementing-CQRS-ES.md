@@ -7,7 +7,7 @@ Remember that Command-Query Responsibility Segregation states that we have separ
 
 ![CQRS Diagram](https://msdn.microsoft.com/en-us/library/jj591573.da82141c6f9950d64c1263fa4da825ec(l=en-us).png)
 
-Source: ![A CQRS Journey](https://msdn.microsoft.com/en-us/library/jj591573) from the MSDN
+Source: [A CQRS Journey](https://msdn.microsoft.com/en-us/library/jj591573) from the MSDN
 
 In order to implement that architecture, we need to build several related pieces. Here's what we need:
 
