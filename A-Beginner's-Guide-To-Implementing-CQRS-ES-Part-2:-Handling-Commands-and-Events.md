@@ -181,12 +181,14 @@ Notice that the command has no property for a collection of MovieReview objects.
 # Creating a Command Handler
 Now that we have the command we will be using, let's create a corresponding Command Handler class that will process the command. The skeleton for our command handler will look like this:
 
-	public  partial class CreateMovieCommandHandler : ICommandHandler<string, CreateMovieCommand>
+	using Cqrs.Commands;
+	using Cqrs.Domain;
+
+	public class CreateMovieCommandHandler : ICommandHandler<string, CreateMovieCommand>
 	{
 		protected IUnitOfWork<string> UnitOfWork { get; private set; }
 
 		public CreateMovieCommandHandler(IUnitOfWork<string> unitOfWork)
-			: this (dependencyResolver, logger)
 		{
 			UnitOfWork = unitOfWork;
 		}
@@ -198,16 +200,30 @@ The [IUnitOfWork<string>](https://chinchilla-software-com.github.io/CQRS/wiki/do
 
 The next step in setting up this command handler is to implement a Handle method for the command being handled. We do this like so:
 
+	using System;
+	using Cqrs.Commands;
+	using Cqrs.Domain;
+
+	public class CreateMovieCommandHandler : ICommandHandler<string, CreateMovieCommand>
+	{
+		protected IUnitOfWork<string> UnitOfWork { get; private set; }
+
+		public CreateMovieCommandHandler(IUnitOfWork<string> unitOfWork)
+		{
+			UnitOfWork = unitOfWork;
+		}
+
 		#region Implementation of ICommandHandler<in CreateMovieCommand>
 
 		public void Handle(CreateMovieCommand command)
 		{
-			Metric item = new Metric(command.Rsn == Guid.Empty ? Guid.NewGuid() : command.Rsn);
+			Movie item = new Movie(command.Rsn == Guid.Empty ? Guid.NewGuid() : command.Rsn);
 			UnitOfWork.Add(item);
 			UnitOfWork.Commit();
 		}
 
 		#endregion
+	}
 
 The real work comes in the UnitOfWork.Commit() method call, which takes all the pending events in the aggregate root and commits them to the event store before publishing them on the event bus.
 
@@ -219,6 +235,13 @@ Events are changes made to the state of the system that result from the end-user
 # Creating an Event
 We've already created a command for the creation of a Movie, so let's create an event for that command:
 
+	using System;
+	using System.Collections.Generic;
+	using System.Runtime.Serialization;
+	using Cqrs.Domain;
+	using Cqrs.Events;
+	using Cqrs.Messages;
+
 	public class MovieCreatedEvent : IEventWithIdentity<string>
 	{
 		#region Implementation of IEvent
@@ -230,7 +253,7 @@ We've already created a command for the creation of a Movie, so let's create an 
 		public Guid Id { get; set; }
 
 		/// <summary>
-		/// The version number the <see cref="AggregateRoot">aggregate root</see> shifted to as a result of the request.
+		/// The version number the <see cref="AggregateRoot{TAuthenticationToken}">aggregate root</see> shifted to as a result of the request.
 		/// </summary>
 		[DataMember]
 		public int Version { get; set; }
@@ -249,7 +272,7 @@ We've already created a command for the creation of a Movie, so let's create an 
 		/// The authentication token used to identify the requester.
 		/// </summary>
 		[DataMember]
-		public Guid AuthenticationToken { get; set; }
+		public string AuthenticationToken { get; set; }
 
 		#endregion
 
@@ -278,7 +301,7 @@ We've already created a command for the creation of a Movie, so let's create an 
 		#region Implementation of IEventWithIdentity
 
 		/// <summary>
-		/// The Rsn of the <see cref="AggregateRoot">aggregate root</see> create.
+		/// The Rsn of the <see cref="AggregateRoot{TAuthenticationToken}">aggregate root</see> create.
 		/// </summary>
 		[DataMember]
 		public Guid Rsn { get; set; }
@@ -290,6 +313,13 @@ Notice the inheritance from [IEventWithIdentity](https://chinchilla-software-com
 
 The rest of the event is defined like so:
 
+	using System;
+	using System.Collections.Generic;
+	using System.Runtime.Serialization;
+	using Cqrs.Domain;
+	using Cqrs.Events;
+	using Cqrs.Messages;
+
 	public class MovieCreatedEvent : IEventWithIdentity<string>
 	{
 		#region Implementation of IEvent
@@ -301,7 +331,7 @@ The rest of the event is defined like so:
 		public Guid Id { get; set; }
 
 		/// <summary>
-		/// The version number the <see cref="AggregateRoot">aggregate root</see> shifted to as a result of the request.
+		/// The version number the <see cref="AggregateRoot{TAuthenticationToken}">aggregate root</see> shifted to as a result of the request.
 		/// </summary>
 		[DataMember]
 		public int Version { get; set; }
@@ -320,7 +350,7 @@ The rest of the event is defined like so:
 		/// The authentication token used to identify the requester.
 		/// </summary>
 		[DataMember]
-		public Guid AuthenticationToken { get; set; }
+		public string AuthenticationToken { get; set; }
 
 		#endregion
 
@@ -349,7 +379,7 @@ The rest of the event is defined like so:
 		#region Implementation of IEventWithIdentity
 
 		/// <summary>
-		/// The Rsn of the <see cref="AggregateRoot">aggregate root</see> create.
+		/// The Rsn of the <see cref="AggregateRoot{TAuthenticationToken}">aggregate root</see> create.
 		/// </summary>
 		[DataMember]
 		public Guid Rsn { get; set; }
@@ -409,9 +439,9 @@ Now we update the command handler to call this method
 
 		public void Handle(CreateMovieCommand command)
 		{
-			Metric item = new Metric(command.Rsn == Guid.Empty ? Guid.NewGuid() : command.Rsn);
+			Movie item = new Movie(command.Rsn == Guid.Empty ? Guid.NewGuid() : command.Rsn);
 			UnitOfWork.Add(item);
-			item.Create(command.Title, command.ReleaseDate, command.RunningTimeMinutes)
+			item.Create(command.Title, command.ReleaseDate, command.RunningTimeMinutes);
 			UnitOfWork.Commit();
 		}
 
@@ -422,6 +452,9 @@ There's one more step we need: implementing an Event Handler that deserialises t
 # Creating an Event Handler
 For the Event Handler, we need a class that implements [IEvent​Handler<TAuthentication​Token, TEvent>](https://chinchilla-software-com.github.io/CQRS/wiki/docs/api/html/wiki/docs/api/2.2/html/Cqrs.Events.IEventHandler-2.html):
 
+	using System;
+	using Cqrs.Events;
+
 	public class UpdateMovieEntityEventHandler : IEventHandler<string, MovieCreatedEvent>
 	{
 		public void Handle(MovieCreatedEvent createdEvent)
@@ -431,6 +464,8 @@ For the Event Handler, we need a class that implements [IEvent​Handler<TAuthen
 	}
 
 A single Event Handler can implement many IEventHandlers. For now, let's create a simple implementation to save the newly create Movie into the datastore.
+
+	using Cqrs.Events;
 
 	public class UpdateMovieEntityEventHandler : IEventHandler<string, MovieCreatedEvent>
 	{
