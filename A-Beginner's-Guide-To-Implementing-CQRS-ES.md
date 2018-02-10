@@ -72,7 +72,7 @@ Note that Movie and MovieReview inherits a class called [AggregateRoot](https://
 
 NOTE: CQRS.NET by default enforces using a GUID as their key; although support for integer based keys is supported, it's not covered in this article.
 
-Since we currently have no business rules to enforce (invariants) or business processes to execute. The classes are pretty empty.
+Since we currently have no business rules to enforce (invariants) or business processes to execute, the classes are pretty empty. This reduces the time reloading time and memory usage on the application.
 
 # Entities
 To start off with, we have a very simple application. This results in a normalised database that looks like this:
