@@ -465,31 +465,37 @@ For the Event Handler, we need a class that implements [IEvent​Handler<TAuthen
 
 A single Event Handler can implement many IEventHandlers. For now, let's create a simple implementation to save the newly create Movie into the datastore.
 
+	using System.Configuration;
+	using System.Data.Linq;
+	using System.Transactions;
 	using Cqrs.Events;
 
 	public class UpdateMovieEntityEventHandler : IEventHandler<string, MovieCreatedEvent>
 	{
 		public void Handle(MovieCreatedEvent createdEvent)
 		{
-			using (MoviesReadModel entities = new MoviesReadModel())
+			using (var transaction = new TransactionScope())
 			{
-				entities.Movies.Add
-				(
-					new MovieEntity
+				using (DataContext dbDataContext = new DataContext(ConfigurationManager.ConnectionStrings["MoviesReadModel"].ConnectionString))
+				{
+					Table<MovieEntity> table = dbDataContext.GetTable<MovieEntity>();
+					var entity = new MovieEntity
 					{
 						Rsn = createdEvent.Rsn,
 						Title = createdEvent.Title,
 						ReleaseDate = createdEvent.ReleaseDate,
 						RunningTimeMinutes = createdEvent.RunningTimeMinutes
-					}
-				);
+					};
 
-				entities.SaveChanges();
+					table.InsertOnSubmit(entity);
+					dbDataContext.SubmitChanges();
+				}
+				transaction.Complete();
 			}
 		}
 	}
 
-For the sake of this sample we're using regular Entity Framework code. The issue with this is that it makes future changes rather complicated, and CQRS.NET has some advanced features for handling working with databases, but for this simple sample this won't cause us any issues.
+For the sake of this sample we're using regular Entity Framework code (Remember to add the nuget package). The issue with this is that it makes future changes rather complicated, and CQRS.NET has some advanced features for handling working with databases, but for this simple sample this won't cause us any issues.
 
 # Summary
 When creating commands and command handlers:
