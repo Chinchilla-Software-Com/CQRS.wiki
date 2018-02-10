@@ -38,7 +38,7 @@ The command object to start off with is a skeleton of the class looks like this:
 		public Guid Id { get; set; }
 
 		/// <summary>
-		/// The version number you expect this command to shift the <see cref="IAggregateRoot{TAuthenticationToken}">aggregate</see> to. I.E. +1 from what you know it's current version to be.
+		/// The version number you expect this command to shift the <see cref="AggregateRoot{TAuthenticationToken}">aggregate root</see> to. I.E. +1 from what you know it's current version to be.
 		/// </summary>
 		[DataMember]
 		public int ExpectedVersion { get; set; }
@@ -51,7 +51,7 @@ The command object to start off with is a skeleton of the class looks like this:
 		/// The authentication token used to identify the requester.
 		/// </summary>
 		[DataMember]
-		public Guid AuthenticationToken { get; set; }
+		public string AuthenticationToken { get; set; }
 
 		#endregion
 
@@ -78,7 +78,7 @@ The command object to start off with is a skeleton of the class looks like this:
 		#region Implementation of ICommandWithIdentity
 
 		/// <summary>
-		/// The Rsn of the <see cref="AggregateRoot">aggregate root</see> being created.
+		/// The Rsn of the <see cref="AggregateRoot{TAuthenticationToken}">aggregate root</see> being created.
 		/// </summary>
 		[DataMember]
 		public Guid Rsn { get; set; }
@@ -89,6 +89,12 @@ The command object to start off with is a skeleton of the class looks like this:
 Notice that the command needs to implement [ICommand](https://chinchilla-software-com.github.io/CQRS/wiki/docs/api/html/wiki/docs/api/2.2/html/Cqrs.Commands.ICommand-1.html) which is defined by CQRS.NET. There are some require properties that CQRS.NET will use when working with remote networks such as Azure or AWS for you such as authentication information.
 
 The remaining properties of this command will be the data submitted to the application by the end user. In the case of a "create" command, the properties are all those required to display the information back to the user. Our command now looks like this:
+
+	using System;
+	using System.Collections.Generic;
+	using System.Runtime.Serialization;
+	using Cqrs.Commands;
+	using Cqrs.Domain;
 
 	[Serializable]
 	[DataContract]
@@ -103,7 +109,7 @@ The remaining properties of this command will be the data submitted to the appli
 		public Guid Id { get; set; }
 
 		/// <summary>
-		/// The version number you expect this command to shift the <see cref="AggregateRoot">aggregate root</see> to. I.E. +1 from what you know it's current version to be.
+		/// The version number you expect this command to shift the <see cref="AggregateRoot{TAuthenticationToken}">aggregate root</see> to. I.E. +1 from what you know it's current version to be.
 		/// </summary>
 		[DataMember]
 		public int ExpectedVersion { get; set; }
@@ -116,7 +122,7 @@ The remaining properties of this command will be the data submitted to the appli
 		/// The authentication token used to identify the requester.
 		/// </summary>
 		[DataMember]
-		public Guid AuthenticationToken { get; set; }
+		public string AuthenticationToken { get; set; }
 
 		#endregion
 
@@ -143,7 +149,7 @@ The remaining properties of this command will be the data submitted to the appli
 		#region Implementation of ICommandWithIdentity
 
 		/// <summary>
-		/// The Rsn of the <see cref="AggregateRoot">aggregate root</see> being created.
+		/// The Rsn of the <see cref="AggregateRoot{TAuthenticationToken}">aggregate root</see> being created.
 		/// </summary>
 		[DataMember]
 		public Guid Rsn { get; set; }
@@ -163,7 +169,7 @@ The remaining properties of this command will be the data submitted to the appli
 		{
 			Id = Guid.NewGuid();
 			// This allows the user to specify the key, required when working with existing systems or external data sources.
-			Rsn = rsn == null ? Guid.NewGuid() : rsn.value;
+			Rsn = rsn == null ? Guid.NewGuid() : rsn.Value;
 			Title = title;
 			ReleaseDate = releaseDate;
 			RunningTimeMinutes = runningTime;
