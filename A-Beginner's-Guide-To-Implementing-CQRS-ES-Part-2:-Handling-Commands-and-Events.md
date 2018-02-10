@@ -475,9 +475,9 @@ A single Event Handler can implement many IEventHandlers. For now, let's create 
 			{
 				entities.Movies.Add
 				(
-					new Movie()
+					new MovieEntity
 					{
-						Id = createdEvent.AggregateRootId,
+						Rsn = createdEvent.Rsn,
 						Title = createdEvent.Title,
 						ReleaseDate = createdEvent.ReleaseDate,
 						RunningTimeMinutes = createdEvent.RunningTimeMinutes
