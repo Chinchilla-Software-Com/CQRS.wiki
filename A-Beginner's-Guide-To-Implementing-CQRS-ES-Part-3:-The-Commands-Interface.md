@@ -43,8 +43,6 @@ With this runtime in place, we are ready to add a little logic:
 					new CreateMovieCommand(title, DateTime.Now, duration)
 				);
 
-				runtime.PrintStatsticsToConsole();
-
 				Console.WriteLine("Press the any key to exit.");
 				Console.ReadKey();
 			}
