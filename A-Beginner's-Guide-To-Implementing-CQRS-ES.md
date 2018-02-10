@@ -1,0 +1,117 @@
+This is Part 1 of a four-part series describing how to build an application in .NET using the [Command-Query Responsibility Segregation](http://martinfowler.com/bliki/CQRS.html) and [Event Sourcing](http://martinfowler.com/eaaDev/EventSourcing.html) patterns, as well as the [CQRS.NET](https://www.nuget.org/packages/Cqrs/) NuGet package.
+
+If you haven't already, we suggest you read [why would you want to implement CQRS and ES](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Why-would-you-want-to-implement-CQRS-and-ES). In this series, we will build a fully-functional CQRS/ES and console application using a NuGet package called [CQRS.NET](https://www.nuget.org/packages/Cqrs/); discuss the individual components of a CQRS/ES application, and discuss some benefits and drawbacks to using this particular solution.
+
+# Components of a CQRS/ES Application
+Remember that Command-Query Responsibility Segregation states that we have separate Read and Write models as well as Event Sourcing states that we have in an append-only store that contains the changes made to our data, stored as serialised events. The full architecture looks like this:
+
+![CQRS Diagram](https://msdn.microsoft.com/en-us/library/jj591573.da82141c6f9950d64c1263fa4da825ec(l=en-us).png)
+
+Source: ![A CQRS Journey](https://msdn.microsoft.com/en-us/library/jj591573) from the MSDN
+
+In order to implement that architecture, we need to build several related pieces. Here's what we need:
+
+* **Entities**: Classes that represent how our data is modeled on the read side, or seen on-screen.
+* **Commands**: Classes that represent requests to action something made by the end user, that will be processed by the application.
+* **Command Handlers**: Classes that will interpret commands and raise corresponding Events.
+* **Events**: Classes that represent changes made to the data , and are raised as a result of actioning Commands. These classes are serialised into the Event Store. One Command may kick off several Events, but usually at least one (so you know an action has taken place).
+* **Event Handlers**: Classes that interpret the Events raised and update any affected/impacted Entities, or trigger another command (an event stating a user was created may result in a command to send a welcome email).
+* **Command Bus**: A class that represents the queue for the Commands. Commands placed on the bus are usually only processed by one Command Handler.
+* **Event Bus**: A class that represents the queue for the Events. Events placed on this bus are processed by one or more appropriate Event Handlers.
+* **Event Store**: The place where the Events are stored. For our application, this will be a SQL database.
+
+That's a lot of classes we need to build! Thankfully, there is a NuGet package out there which makes this entire process much simpler: [CQRS.NET](https://www.nuget.org/packages/Cqrs/).
+
+CQRS.NET implements a Command Bus, Event Bus, and interfaces which can be used to define our Commands, Events, Command Handlers, Event Handlers, Entities, and Event Store. Its GitHub repository is [here](https://github.com/Chinchilla-Software-Com/CQRS/), with complete [API Reference documentation](http://chinchilla-software-com.github.io/CQRS/wiki/docs) on it.
+
+# Entities
+We're going to use a simple architecture for this application, with the following domain objects:
+
+* **Movie**: Represents a Movie, with properties for the title, running time, and release date.
+* **Movie Review**: Represents a Review of said Movie, with properties for the review content, publication, and writer of the review. One Movie may have many Reviews, but each Review only corresponds to one Movie.
+
+This results in a normalised database that looks like this:
+
+![https://exceptionnotfound.net/content/images/2016/01/read-model-db.png]
+
+Source: [Matthew Jones](https://www.exceptionnotfound.net)
+
+(Remember that this database represents the Query side of our application, not the Command side.)
+
+From this model, we can create Entities that look like this:
+
+	[Serializable]
+	[DataContract]
+	[Table(Name = "Movies")]
+	public class Movie : Entity
+	{
+		[DataMember]
+		[Column(IsPrimaryKey = true)]
+		public override Guid Rsn { get; set; }
+
+		[DataMember]
+		[Column]
+		public override int SortingOrder { get; set; }
+
+		[DataMember]
+		[Column]
+		public override bool IsLogicallyDeleted { get; set; }
+
+		[DataMember]
+		[Column]
+		public string Title { get; set; }
+
+		[DataMember]
+		[Column]
+		public DateTime ReleaseDate { get; set; }
+
+		[DataMember]
+		[Column]
+		public int RunningTimeMinutes { get; set; }
+
+		[DataMember]
+		[Column]
+		public List<MovieReview> Reviews { get; set; }
+
+		public Movie()
+		{
+			Reviews = new List<MovieReview>()
+		}
+	}
+
+	[Serializable]
+	[DataContract]
+	[Table(Name = "MovieReviews")]
+	public class MovieReview : Entity
+	{
+		[DataMember]
+		[Column(IsPrimaryKey = true)]
+		public override Guid Rsn { get; set; }
+
+		[DataMember]
+		[Column]
+		public override int SortingOrder { get; set; }
+
+		[DataMember]
+		[Column]
+		public override bool IsLogicallyDeleted { get; set; }
+
+		[DataMember]
+		[Column]
+		public string Content { get; set; }
+
+		[DataMember]
+		[Column]
+		public string Reviewer { get; set; }
+
+		[DataMember]
+		[Column]
+		public string Publication { get; set; }
+	}
+
+
+Note that Movie inherits a class called [Entity](https://chinchilla-software-com.github.io/CQRS/wiki/docs/api/html/wiki/docs/api/2.2/html/Cqrs.Entities.Entity.html). Entity is a class implemented by CQRS.NET that implements a [GUID key](http://www.exceptionnotfound.net/integers-vs-guids-the-great-primary-key-debate/) and represents a model or view of an object. (The term "[Entity](http://culttt.com/2014/04/30/difference-entities-value-objects/)" is borrowed from [Domain-Driven Design](https://en.wikipedia.org/wiki/Domain-driven_design)). In essence, an Entity is any object that can be uniquely identified from all other Entities.
+
+NOTE: CQRS.NET by default enforces using a GUID as their key; although support for integer based keys is supported, it's not covered in this article.
+
+Now that we've got our Entities defined, we can start to define what kinds of Commands we can accept and how we handle them, and we will do so in Part 2 of this series, which covers creating and handling Commands and Events.
