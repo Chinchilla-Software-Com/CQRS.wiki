@@ -48,7 +48,7 @@ While these two patterns (CQRS and ES) are orthogonal, they fit together quite n
 
 ![CQRS Diagram](https://www.exceptionnotfound.net/content/images/2016/01/cqrs-es-model.png)
 
-Source: ![Introducing Event Sourcing](https://msdn.microsoft.com/en-us/library/jj591559.aspx) from the MSDN
+Source: [Introducing Event Sourcing](https://msdn.microsoft.com/en-us/library/jj591559.aspx) from the MSDN
 
 CQRS/ES can be a lot of work to set up without a template, and the benefits of doing so are not always clear. In fact, one of the proponents of this architecture, Martin Fowler, actually recommends [not using CQRS unless you have a clear reason to do so](http://martinfowler.com/bliki/CQRS.html). The pattern is most useful in applications in the cloud and those that need to scale both horizontally and vertically and don't mind having to deal with a lot of architectural overhead.
 
