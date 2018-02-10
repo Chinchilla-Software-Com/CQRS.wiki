@@ -32,7 +32,7 @@ We're going to use a simple architecture for this application, with the followin
 
 This results in a normalised database that looks like this:
 
-![https://exceptionnotfound.net/content/images/2016/01/read-model-db.png]
+![Read Model](https://exceptionnotfound.net/content/images/2016/01/read-model-db.png)
 
 Source: [Matthew Jones](https://www.exceptionnotfound.net)
 
@@ -110,7 +110,7 @@ From this model, we can create Entities that look like this:
 	}
 
 
-Note that Movie inherits a class called [Entity](https://chinchilla-software-com.github.io/CQRS/wiki/docs/api/html/wiki/docs/api/2.2/html/Cqrs.Entities.Entity.html). Entity is a class implemented by CQRS.NET that implements a [GUID key](http://www.exceptionnotfound.net/integers-vs-guids-the-great-primary-key-debate/) and represents a model or view of an object. (The term "[Entity](http://culttt.com/2014/04/30/difference-entities-value-objects/)" is borrowed from [Domain-Driven Design](https://en.wikipedia.org/wiki/Domain-driven_design)). In essence, an Entity is any object that can be uniquely identified from all other Entities.
+Note that Movie inherits a class called [Entity](https://chinchilla-software-com.github.io/CQRS/wiki/docs/api/html/wiki/docs/api/2.2/html/Cqrs.Entities.Entity.html). An entity is a class implemented by CQRS.NET that implements a [GUID key](http://www.exceptionnotfound.net/integers-vs-guids-the-great-primary-key-debate/) and represents a model or view of an object. (The term "[Entity](http://culttt.com/2014/04/30/difference-entities-value-objects/)" is borrowed from [Domain-Driven Design](https://en.wikipedia.org/wiki/Domain-driven_design)). In essence, an Entity is any object that can be uniquely identified from all other Entities.
 
 NOTE: CQRS.NET by default enforces using a GUID as their key; although support for integer based keys is supported, it's not covered in this article.
 
