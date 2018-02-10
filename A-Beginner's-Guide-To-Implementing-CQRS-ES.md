@@ -44,6 +44,11 @@ Aggregates roots represent the Command side of our application, not the query si
 			get { return Id; }
 			private set { Id = value; }
 		}
+
+		public Movie(Guid rsn)
+		{
+			Rsn = rsn;
+		}
 	}
 
 	public class MovieReview : AggregateRoot<string>
@@ -56,7 +61,11 @@ Aggregates roots represent the Command side of our application, not the query si
 			get { return Id; }
 			private set { Id = value; }
 		}
-	}
+
+		public MovieReview(Guid rsn)
+		{
+			Rsn = rsn;
+		}	}
 
 
 Note that Movie and MovieReview inherits a class called [AggregateRoot](https://chinchilla-software-com.github.io/CQRS/wiki/docs/api/html/wiki/docs/api/2.2/html/Cqrs.Domain.AggregateRoot-1.html). The AggregateRoot class is part of CQRS.NET that enforces a [GUID key](http://www.exceptionnotfound.net/integers-vs-guids-the-great-primary-key-debate/). (The term "AggregateRoot" comes from [Domain-Driven Design](https://en.wikipedia.org/wiki/Domain-driven_design)).
