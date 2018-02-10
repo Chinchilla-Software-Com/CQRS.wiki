@@ -1,4 +1,4 @@
-This is Part 1 of a four-part series describing how to build an application in .NET using the [Command-Query Responsibility Segregation](http://martinfowler.com/bliki/CQRS.html) and [Event Sourcing](http://martinfowler.com/eaaDev/EventSourcing.html) patterns, as well as the [CQRS.NET](https://www.nuget.org/packages/Cqrs/) NuGet package.
+_This is Part 1 of a four-part series describing how to build an application in .NET using the [Command-Query Responsibility Segregation](http://martinfowler.com/bliki/CQRS.html) and [Event Sourcing](http://martinfowler.com/eaaDev/EventSourcing.html) patterns, as well as the [CQRS.NET](https://www.nuget.org/packages/Cqrs/) NuGet package._
 
 If you haven't already, we suggest you read [why would you want to implement CQRS and ES](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Why-would-you-want-to-implement-CQRS-and-ES). In this series, we will build a fully-functional CQRS/ES and console application using a NuGet package called [CQRS.NET](https://www.nuget.org/packages/Cqrs/); discuss the individual components of a CQRS/ES application, and discuss some benefits and drawbacks to using this particular solution.
 
@@ -114,4 +114,4 @@ Note that Movie inherits a class called [Entity](https://chinchilla-software-com
 
 NOTE: CQRS.NET by default enforces using a GUID as their key; although support for integer based keys is supported, it's not covered in this article.
 
-Now that we've got our Entities defined, we can start to define what kinds of Commands we can accept and how we handle them, and we will do so in Part 2 of this series, which covers creating and handling Commands and Events.
+Now that we've got our Entities defined, we can start to define what kinds of Commands we can accept and how we handle them, and we will do so in [Part 2 of this series](https://github.com/Chinchilla-Software-Com/CQRS/wiki/A-Beginner's-Guide-To-Implementing-CQRS-ES-Part-2:-Handling-Commands-and-Events), which covers creating and handling Commands and Events.
