@@ -10,7 +10,7 @@ The vast majority of modern application functionality can be summed up in the ac
 
 We create objects, read them, modify them, so-forth. Virtually all functionality in any given app (that isn't trivial) can fall into one of these general categories. CRUD leads to an application model that is relatively simple to understand; such a model may look like this:
 
-![CRUD](https://www.exceptionnotfound.net/content/images/2016/01/single-model.png)
+![CRUD](https://martinfowler.com/bliki/images/cqrs/single-model.png)
 
 Source: [Martin Fowler](http://martinfowler.com/bliki/CQRS.html)
 
@@ -20,7 +20,7 @@ While this model works for a great deal of applications, as our needs become mor
 
 The essence of CQRS is that **you use a different model to read the data than you do to modify it**. An updated application model would look like this:
 
-![CQRS](https://www.exceptionnotfound.net/content/images/2016/01/cqrs-model.png)
+![CQRS](https://martinfowler.com/bliki/images/cqrs/cqrs.png)
 
 Source: [Martin Fowler](http://martinfowler.com/bliki/CQRS.html)
 
@@ -46,7 +46,7 @@ One point to make here is that **Event Sourcing doesn't store the current state 
 # Using CQRS and ES Together
 While these two patterns (CQRS and ES) are orthogonal, they fit together quite nicely. The Event Store from ES becomes CQRS's Write Model, and the design of the Read Model is irrelevant to how ES behaves. A sample model of how the two patterns fit together can be seen in this diagram:
 
-![CQRS Diagram](https://www.exceptionnotfound.net/content/images/2016/01/cqrs-es-model.png)
+![CQRS Diagram](https://i-msdn.sec.s-msft.com/dynimg/IC610303.png)
 
 Source: [Introducing Event Sourcing](https://msdn.microsoft.com/en-us/library/jj591559.aspx) from the MSDN
 
