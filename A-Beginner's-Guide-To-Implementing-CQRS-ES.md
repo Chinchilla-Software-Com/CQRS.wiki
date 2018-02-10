@@ -34,6 +34,8 @@ The purpose of an aggregate root is more than just holding the current values of
 
 Aggregates roots represent the Command side of our application, not the query side, so in some cases they don't have all their properties... they may only have the properties that the business rules use.
 
+	using Cqrs.Domain;
+
 	public class Movie : AggregateRoot<string>
 	{
 		/// <summary>
