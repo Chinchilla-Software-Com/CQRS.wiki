@@ -115,6 +115,7 @@ At a high level, the order of execution when you publish a command is:
 The one part we've not covered yet is querying the datastore. One of the main benefits of CQRS is that you can store your eventstore (used for your command handlers) and datastores (used for your queries) on different servers. Introducing a heavy workload on one will not affect the other. Any outage of your eventstore may mean you can't make changes to your data, but you can still read from you data store. Logging in and displaying dashboards etc. will all still be possible if you were to suffer such an outage. Infact, you can use read-only clones of your datastores (a feature built into SQLServer and Azure) so that even if you suffered a major outage, if at-least just one of your clone datastores is available... your application is still available and online. A very basic implementation might look like this:
 
 	using System;
+	using System.Collections.Generic;
 	using System.Data.Linq;
 	using System.Linq;
 	using Cqrs.Commands;
@@ -122,6 +123,8 @@ The one part we've not covered yet is querying the datastore. One of the main be
 
 	static class Program
 	{
+		private static IDictionary<int, MovieEntity> Movies { get; set; }
+
 		public static void Main()
 		{
 			using (new SqlSampleRuntime<string, CreateMovieCommandHandler>())
@@ -173,16 +176,18 @@ The one part we've not covered yet is querying the datastore. One of the main be
 				case "listallmovies":
 					using (DataContext dbDataContext = new DataContext(System.Configuration.ConfigurationManager.ConnectionStrings["MoviesDataStore"].ConnectionString))
 					{
-						Table<MovieEntity> table = dbDataContext.GetTable<MovieEntity>();
+						int index = 1;
+						Movies = dbDataContext
+							.GetTable<MovieEntity>()
+							.ToDictionary(movie => index++);
 
-						foreach (MovieEntity movie in table)
+						foreach (var movie in Movies)
 						{
-							Console.WriteLine("Title: {0}", movie.Title);
-							Console.WriteLine("       {0:N0} minute{1} long.", movie.RunningTimeMinutes, movie.RunningTimeMinutes == 1 ? null : "s");
+							Console.WriteLine("{0:N0}) {1}", movie.Key, movie.Value.Title);
+							Console.WriteLine("\t{0:N0} minute{1} long.", movie.Value.RunningTimeMinutes, movie.Value.RunningTimeMinutes == 1 ? null : "s");
 						}
 
-						int movieTotal = table.Count();
-						Console.WriteLine("A total of {0} movie{1}", movieTotal, movieTotal == 1 ? null : "s");
+						Console.WriteLine("A total of {0} movie{1}", Movies.Count, Movies.Count == 1 ? null : "s");
 					}
 					break;
 				case "quit":
