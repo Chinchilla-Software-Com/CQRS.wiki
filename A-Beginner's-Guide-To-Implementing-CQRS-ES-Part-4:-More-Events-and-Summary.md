@@ -230,7 +230,116 @@ Because our sample application has a user friendly interface, we'll inform the u
 		}
 	}
 
-#An Important Note
+Finally we update our console application with a little bit of new logic to allow a user to rename their movie like so:
+
+	using System;
+	using System.Collections.Generic;
+	using System.Data.Linq;
+	using System.Linq;
+	using Cqrs.Commands;
+	using Cqrs.Configuration;
+
+	static class Program
+	{
+		private static IDictionary<int, MovieEntity> Movies { get; set; }
+
+		private static ICommandPublisher<string> CommandPublisher { get; set; }
+
+		public static void Main()
+		{
+			using (new SqlSampleRuntime<string, CreateMovieCommandHandler>())
+			{
+				CommandPublisher = DependencyResolver.Current.Resolve<ICommandPublisher<string>>();
+				string command = "Help";
+				while (HandleUserEntry(command))
+				{
+					command = Console.ReadLine();
+				}
+			}
+		}
+
+		private static bool HandleUserEntry(string text)
+		{
+			switch (text.ToLowerInvariant())
+			{
+				case "help":
+					Console.WriteLine("Add Movie");
+					Console.WriteLine("\tWill allow you to add a new movie.");
+					Console.WriteLine("Update Movie Title");
+					Console.WriteLine("\tWill allow you to update the title of an existing movie.");
+					Console.WriteLine("Get All Movies");
+					Console.WriteLine("\tWill get a list of all movies.");
+					Console.WriteLine("Quit");
+					Console.WriteLine("\tWill exit the running program.");
+					Console.WriteLine("Help");
+					Console.WriteLine("\tWill display this help menu.");
+					break;
+				case "add movie":
+				case "addmovie":
+					Console.WriteLine("Enter the title for a new movie.");
+					string title = Console.ReadLine();
+
+					int duration;
+					do
+					{
+						Console.WriteLine("Enter the duration (how long) in minutes, the new movie runs for.");
+						string durationValue = Console.ReadLine();
+						if (int.TryParse(durationValue, out duration))
+							break;
+						Console.WriteLine("The entered value of {0} was not a whole number.", durationValue);
+					} while (true);
+
+					CommandPublisher.Publish(new CreateMovieCommand(title, DateTime.Now, duration));
+					break;
+				case "update movie title":
+				case "updatemovietitle":
+					HandleUserEntry("Get All Movies");
+					int movieIndex;
+					do
+					{
+						Console.WriteLine("Enter the number of the movie would you like to update.");
+						string value = Console.ReadLine();
+						if (int.TryParse(value, out movieIndex))
+							break;
+						Console.WriteLine("The entered value of {0} was not a whole number.", value);
+					} while (true);
+
+					var movieToUpdate = Movies[movieIndex];
+
+					Console.WriteLine("Enter the new title for movie {0}.", movieToUpdate.Title);
+					string newTitle = Console.ReadLine();
+
+					CommandPublisher.Publish(new UpdateMovieTitleCommand(movieToUpdate.Rsn, newTitle));
+					break;
+				case "get all movies":
+				case "list all movies":
+				case "getallmovies":
+				case "listallmovies":
+					using (DataContext dbDataContext = new DataContext(System.Configuration.ConfigurationManager.ConnectionStrings["MoviesDataStore"].ConnectionString))
+					{
+						int index = 1;
+						Movies = dbDataContext
+							.GetTable<MovieEntity>()
+							.ToDictionary(movie => index++);
+
+						foreach (var movie in Movies)
+						{
+							Console.WriteLine("{0:N0}) {1}", movie.Key, movie.Value.Title);
+							Console.WriteLine("\t{0:N0} minute{1} long.", movie.Value.RunningTimeMinutes, movie.Value.RunningTimeMinutes == 1 ? null : "s");
+						}
+
+						Console.WriteLine("A total of {0} movie{1}", Movies.Count, Movies.Count == 1 ? null : "s");
+					}
+					break;
+				case "quit":
+				case "exit":
+					return false;
+			}
+			return true;
+		}
+	}
+
+# An Important Note
 At this point it may seem that implementing CQRS/ES is a lot of work when you first get starting developing any application with it, but any subsequent work (e.g. implementing new actions and commands) will always be of the same difficulty, rather than getting more difficult.
 
 In a CRUD application, one where the data store models the data, any time you make changes to the model you must update code _and_ data, and risk breaking both of them. However, with CQRS and ES, any time you need to add a new command or new event, you just write the correct classes. There's no risk to the data structure, no risk to existing code, because creating new events and commands doesn't touch existing code. You're much more insulated from change by using these patterns in tandem.
