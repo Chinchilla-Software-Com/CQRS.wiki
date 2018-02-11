@@ -11,45 +11,74 @@ The first thing we need to do is create an instance of the sample runtime in whi
 	{
 		public static void Main()
 		{
-			using (var runtime = new SqlSampleRuntime<string, CreateMovieCommandHandler>())
+			using (new SqlSampleRuntime<string, CreateMovieCommandHandler>())
 			{
 			}
 		}
 	}
 
+The runtime will automatically wire-up all your event handlers and command handlers. This is achieved by passing in a type reference to just one handler, in this case the `CreateMovieCommandHandler`. The runtime will automatically look for all handlers in the assembly and wire them up for you.
+
 With this runtime in place, we are ready to add a little logic:
+
+	using System;
+	using Cqrs.Commands;
+	using Cqrs.Configuration;
 
 	static class Program
 	{
 		public static void Main()
 		{
-			using (var runtime = new SqlSampleRuntime<string, CreateMovieCommandHandler>())
+			using (new SqlSampleRuntime<string, CreateMovieCommandHandler>())
 			{
-				Console.WriteLine("Enter the title for a new movie.");
-				string title = Console.ReadLine();
-				int duration;
-				do
+				string command = "Help";
+				while (HandleUserEntry(command))
 				{
-					Console.WriteLine("Enter the duration (how long) in minutes, the new movie runs for.");
-					string durationValue = Console.ReadLine();
-					if (int.TryParse(durationValue, out duration))
-						break;
-					Console.WriteLine("The entered value of {0} was not a whole number.", durationValue);
-				} while (true);
-
-				var commandPublisher = DependencyResolver.Current.Resolve<ICommandPublisher<string>>();
-				commandPublisher.Publish
-				(
-					new CreateMovieCommand(title, DateTime.Now, duration)
-				);
-
-				Console.WriteLine("Press the any key to exit.");
-				Console.ReadKey();
+					command = Console.ReadLine();
+				}
 			}
+		}
+
+		private static bool HandleUserEntry(string text)
+		{
+			switch (text.ToLowerInvariant())
+			{
+				case "help":
+					Console.WriteLine("Add Movie");
+					Console.WriteLine("\tWill allow you to add a new movie.");
+					Console.WriteLine("Quit");
+					Console.WriteLine("\tWill exit the running program.");
+					Console.WriteLine("Help");
+					Console.WriteLine("\tWill display this help menu.");
+					break;
+				case "add movie":
+				case "addmovie":
+					Console.WriteLine("Enter the title for a new movie.");
+					string title = Console.ReadLine();
+
+					int duration;
+					do
+					{
+						Console.WriteLine("Enter the duration (how long) in minutes, the new movie runs for.");
+						string durationValue = Console.ReadLine();
+						if (int.TryParse(durationValue, out duration))
+							break;
+						Console.WriteLine("The entered value of {0} was not a whole number.", durationValue);
+					} while (true);
+
+					var commandPublisher = DependencyResolver.Current.Resolve<ICommandPublisher<string>>();
+					commandPublisher.Publish(new CreateMovieCommand(title, DateTime.Now, duration));
+
+					break;
+				case "quit":
+				case "exit":
+					return false;
+			}
+			return true;
 		}
 	}
 
-This simple console application asks for the `name` and `duration` of a movie to add to the database. With the information collected from the 'user', we obtain a reference to the [command publisher](https://chinchilla-software-com.github.io/CQRS/wiki/docs/api/html/wiki/docs/api/2.2/html/Cqrs.Commands.ICommandPublisher-1.html) in-order to issue the command, this is done with the `Publish()` method. With the single call to that `Publish()` method, we're done! We have a fully-functional CQRS system!
+This simple console application presents a help menu, allows you to add a new movie asking for the `name` and `duration` of a movie to add to the database and to exit the program. Looking at the `Add Movie` operation, the beginning collects information from the 'user' about the movie to add. We can skip over this logic as it's just sample code and go straight to the final two lines of code where we obtain a reference to the [command publisher](https://chinchilla-software-com.github.io/CQRS/wiki/docs/api/html/wiki/docs/api/2.2/html/Cqrs.Commands.ICommandPublisher-1.html) in-order to issue the command, this is done with the `Publish()` method. The final line is a single call to that `Publish()` method providing it with the command we created previously. Those two lines of code is now all that is needed to have a fully-functional CQRS system!
 
 # Order of Execution
 At a high level, the order of execution when you publish a command is:
