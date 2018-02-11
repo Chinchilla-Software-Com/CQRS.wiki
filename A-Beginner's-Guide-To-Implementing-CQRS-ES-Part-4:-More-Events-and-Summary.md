@@ -135,7 +135,18 @@ Let's see the new `Movie` `Aggregate Root` class first:
 			private set { Id = value; }
 		}
 
+		/// <summary>
+		/// Instantiates a new instance of a new movie.
+		/// </summary>
 		public Movie(Guid rsn)
+		{
+			Rsn = rsn;
+		}
+
+		/// <summary>
+		/// Instantiates a new instance of an existing movie.
+		/// </summary>
+		public Movie(IDependencyResolver dependencyResolver, ILogger logger, Guid rsn)
 		{
 			Rsn = rsn;
 		}
@@ -153,7 +164,7 @@ Let's see the new `Movie` `Aggregate Root` class first:
 		}
 	}
 
-One of the nice benefits to CQRS/ES is that your can have as much or as little detail as you want when it comes to commands as well as recording and logging events. In this case we have discrete commands that make it clear what the intent was, rather than guessing what was intended by comparing data. Bugs and flaws in the software issuing requests can mean that a user may ask for one thing to happen, but because the wrong data was sent, we take the wrong action.
+One interesting curiosity is the new constructor. This is required for the automated systems within CQRS that will give you an existing `Aggregate Root` with it's correct state. One of the nice benefits to CQRS/ES is that your can have as much or as little detail as you want when it comes to commands as well as recording and logging events. In this case we have discrete commands that make it clear what the intent was, rather than guessing what was intended by comparing data. Bugs and flaws in the software issuing requests can mean that a user may ask for one thing to happen, but because the wrong data was sent, we take the wrong action.
 
 Of course, if you want this level of detail, you have to modify your event handlers to match. In our case, we have one event handler class that handles all events that affect the `MovieEntity`:
 
