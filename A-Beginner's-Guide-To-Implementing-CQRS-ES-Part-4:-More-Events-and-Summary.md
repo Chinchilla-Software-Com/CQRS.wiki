@@ -206,6 +206,24 @@ Of course, if you want this level of detail, you have to modify your event handl
 		}
 	}
 
+	using System;
+	using Cqrs.Events;
+
+	public class SendConsoleFeedbackEventHandler
+		: IEventHandler<string, MovieCreatedEvent>
+		, IEventHandler<string, MovieTitleUpdatedEvent>
+	{
+		public void Handle(MovieCreatedEvent createdEvent)
+		{
+			Console.WriteLine("A new movie was added with the title {0}.", createdEvent.Title);
+		}
+
+		public void Handle(MovieTitleUpdatedEvent updatedEvent)
+		{
+			Console.WriteLine("The movie was renamed to {0}.", updatedEvent.Title);
+		}
+	}
+
 Note that we explicitly load the existing entity, edit it and explicitly update it. We don't do an insert if the entity is not found as this would imply that the datastore is corrupt. You would have no idea what events may have come before-hand and thus cannot know the values of the other properties. It is for this very reason you should always be explicit and clear in your handling of data so you don't hide bugs and corrupt data.
 
 We now have the ability to change the title. While this is an extremely simple example, the principal is key to learning CQRS/ES.
