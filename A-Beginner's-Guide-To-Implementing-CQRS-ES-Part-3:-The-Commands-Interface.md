@@ -110,4 +110,87 @@ At a high level, the order of execution when you publish a command is:
 8. All `Event Handlers` which have subscribed (are listening for) a `MovieCreatedEvent` are delivered the event and processes it.
 9. In our specific case, the `MovieCreatedEventHandler` saves the current state to the `DataStore`.
 
+# Querying
+
+The one part we've not covered yet is querying the datastore. One of the main benefits of CQRS is that you can store your eventstore (used for your command handlers) and datastores (used for your queries) on different servers. Introducing a heavy workload on one will not affect the other. Any outage of your eventstore may mean you can't make changes to your data, but you can still read from you data store. Logging in and displaying dashboards etc. will all still be possible if you were to suffer such an outage. Infact, you can use read-only clones of your datastores (a feature built into SQLServer and Azure) so that even if you suffered a major outage, if at-least just one of your clone datastores is available... your application is still available and online. A very basic implementation might look like this:
+
+	using System;
+	using System.Data.Linq;
+	using System.Linq;
+	using Cqrs.Commands;
+	using Cqrs.Configuration;
+
+	static class Program
+	{
+		public static void Main()
+		{
+			using (new SqlSampleRuntime<string, CreateMovieCommandHandler>())
+			{
+				string command = "Help";
+				while (HandleUserEntry(command))
+				{
+					command = Console.ReadLine();
+				}
+			}
+		}
+
+		private static bool HandleUserEntry(string text)
+		{
+			switch (text.ToLowerInvariant())
+			{
+				case "help":
+					Console.WriteLine("Add Movie");
+					Console.WriteLine("\tWill allow you to add a new movie.");
+					Console.WriteLine("Get All Movies");
+					Console.WriteLine("\tWill get a list of all movies.");
+					Console.WriteLine("Quit");
+					Console.WriteLine("\tWill exit the running program.");
+					Console.WriteLine("Help");
+					Console.WriteLine("\tWill display this help menu.");
+					break;
+				case "add movie":
+				case "addmovie":
+					Console.WriteLine("Enter the title for a new movie.");
+					string title = Console.ReadLine();
+
+					int duration;
+					do
+					{
+						Console.WriteLine("Enter the duration (how long) in minutes, the new movie runs for.");
+						string durationValue = Console.ReadLine();
+						if (int.TryParse(durationValue, out duration))
+							break;
+						Console.WriteLine("The entered value of {0} was not a whole number.", durationValue);
+					} while (true);
+
+					var commandPublisher = DependencyResolver.Current.Resolve<ICommandPublisher<string>>();
+					commandPublisher.Publish(new CreateMovieCommand(title, DateTime.Now, duration));
+
+					break;
+				case "get all movies":
+				case "list all movies":
+				case "getallmovies":
+				case "listallmovies":
+					using (DataContext dbDataContext = new DataContext(System.Configuration.ConfigurationManager.ConnectionStrings["MoviesDataStore"].ConnectionString))
+					{
+						Table<MovieEntity> table = dbDataContext.GetTable<MovieEntity>();
+
+						foreach (MovieEntity movie in table)
+						{
+							Console.WriteLine("Title: {0}", movie.Title);
+							Console.WriteLine("       {0:N0} minute{1} long.", movie.RunningTimeMinutes, movie.RunningTimeMinutes == 1 ? null : "s");
+						}
+
+						int movieTotal = table.Count();
+						Console.WriteLine("A total of {0} movie{1}", movieTotal, movieTotal == 1 ? null : "s");
+					}
+					break;
+				case "quit":
+				case "exit":
+					return false;
+			}
+			return true;
+		}
+	}
+
 There you have it! We've got a fully-functional CQRS/ES application, with a console application front end, and a full event store. In the [next and final part of this series](https://github.com/Chinchilla-Software-Com/CQRS/wiki/A-Beginner's-Guide-To-Implementing-CQRS-ES-Part-4:-More-Events-and-Summary) we'll add some more events and commands, specifically ones that implement changes being made to an already-existing `Aggregate Root`, as well as list some drawbacks of this particular solution.
