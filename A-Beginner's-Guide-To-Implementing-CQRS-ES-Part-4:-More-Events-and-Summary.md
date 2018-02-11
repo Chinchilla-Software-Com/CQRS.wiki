@@ -206,7 +206,11 @@ Of course, if you want this level of detail, you have to modify your event handl
 		}
 	}
 
-And because our sample application has a user friendly interface, we'll inform the user of the change via the `Console`
+Note that we explicitly load the existing entity, edit it and explicitly update it. We don't do an insert if the entity is not found as this would imply that the datastore is corrupt. You would have no idea what events may have come before-hand and thus cannot know the values of the other properties. It is for this very reason you should always be explicit and clear in your handling of data so you don't hide bugs and corrupt data.
+
+We now have the ability to change the title. While this is an extremely simple example, the principal is key to learning CQRS/ES.
+
+Because our sample application has a user friendly interface, we'll inform the user of the change via the `Console`
 
 	using System;
 	using Cqrs.Events;
@@ -225,10 +229,6 @@ And because our sample application has a user friendly interface, we'll inform t
 			Console.WriteLine("The movie was renamed to {0}.", updatedEvent.Title);
 		}
 	}
-
-Note that we explicitly load the existing entity, edit it and explicitly update it. We don't do an insert if the entity is not found as this would imply that the datastore is corrupt. You would have no idea what events may have come before-hand and thus cannot know the values of the other properties. It is for this very reason you should always be explicit and clear in your handling of data so you don't hide bugs and corrupt data.
-
-We now have the ability to change the title. While this is an extremely simple example, the principal is key to learning CQRS/ES.
 
 #An Important Note
 At this point it may seem that implementing CQRS/ES is a lot of work when you first get starting developing any application with it, but any subsequent work (e.g. implementing new actions and commands) will always be of the same difficulty, rather than getting more difficult.
