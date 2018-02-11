@@ -207,7 +207,9 @@ Of course, if you want this level of detail, you have to modify your event handl
 				{
 					Table<MovieEntity> table = dbDataContext.GetTable<MovieEntity>();
 
-					var entity = table.Single(movie => movie.Rsn == updatedEvent.Rsn);
+					var entity = table
+						.Select(x => x)
+						.Single(movie => movie.Rsn == updatedEvent.Rsn);
 					entity.Title = @updatedEvent.Title;
 
 					dbDataContext.SubmitChanges();
@@ -217,7 +219,7 @@ Of course, if you want this level of detail, you have to modify your event handl
 		}
 	}
 
-Note that we explicitly load the existing entity, edit it and explicitly update it. We don't do an insert if the entity is not found as this would imply that the datastore is corrupt. You would have no idea what events may have come before-hand and thus cannot know the values of the other properties. It is for this very reason you should always be explicit and clear in your handling of data so you don't hide bugs and corrupt data.
+Note that we explicitly load the existing entity, edit it and explicitly update it. We don't do an insert if the entity is not found as this would imply that the datastore is corrupt. You would have no idea what events may have come before-hand and thus cannot know the values of the other properties. It is for this very reason you should always be explicit and clear in your handling of data so you don't hide bugs and corrupt data. Also, because we are using EntityFramework the operation `.Select(x => x)` needs to be appended... just an oddity if using EntityFramework. In a later tutorial we'll cover how to build an application that will let you more easily switch between SQLServer and other things like MongoDB.
 
 We now have the ability to change the title. While this is an extremely simple example, the principal is key to learning CQRS/ES.
 
