@@ -206,6 +206,8 @@ Of course, if you want this level of detail, you have to modify your event handl
 		}
 	}
 
+And because our sample application has a user friendly interface, we'll inform the user of the change via the `Console`
+
 	using System;
 	using Cqrs.Events;
 
