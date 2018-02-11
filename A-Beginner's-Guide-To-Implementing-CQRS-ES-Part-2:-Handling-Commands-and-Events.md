@@ -510,4 +510,4 @@ When creating events and event handlers:
 2. The event handler must implement IEventHandler<>, and can implement as many as necessary, with each one having a `Handle()` method implementation.
 3. The aggregate roots don't need to hold all their property values in memory if they aren't needed.
 
-Now we've created a CQRS/ES backend that we can start using! But how does an end-user call it? We'll discuss that in the next part of this series, which covers creating the end-user interface in the form of a console application and the order of execution for this system.
+Now we've created a CQRS/ES backend that we can start using! But how does an end-user call it? We'll discuss that in [the next part of this series](https://github.com/Chinchilla-Software-Com/CQRS/wiki/A-Beginner's-Guide-To-Implementing-CQRS-ES-Part-3:-The-Commands-Interface), which covers creating the end-user interface in the form of a console application and the order of execution for this system.
