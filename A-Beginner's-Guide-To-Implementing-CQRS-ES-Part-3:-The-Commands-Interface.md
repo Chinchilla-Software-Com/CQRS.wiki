@@ -80,7 +80,7 @@ With this runtime in place, we are ready to add a little logic:
 
 This simple console application presents a help menu, allows you to add a new movie asking for the `name` and `duration` of a movie to add to the database and to exit the program. Looking at the `Add Movie` operation, the beginning collects information from the 'user' about the movie to add. We can skip over this logic as it's just sample code and go straight to the final two lines of code where we obtain a reference to the [command publisher](https://chinchilla-software-com.github.io/CQRS/wiki/docs/api/html/wiki/docs/api/2.2/html/Cqrs.Commands.ICommandPublisher-1.html) in-order to issue the command, this is done with the `Publish()` method. The final line is a single call to that `Publish()` method providing it with the command we created previously. Those two lines of code is now all that is needed to have a fully-functional CQRS system!
 
-#User Friendly Interface
+# User Friendly Interface
 There is only one final step to make this console app a little more helpful though... something that isn't A CQRS based concern, just good user feedback... letting the user know the operation has completed. We'll do this in a CQRS manner though utilising a second `Event Handler` as follows:
 
 	using System;
