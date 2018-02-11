@@ -93,4 +93,4 @@ At a high level, the order of execution when you publish a command is:
 8. All `Event Handlers` which have subscribed (are listening for) a `MovieCreatedEvent` are delivered the event and processes it.
 9. In our specific case, the `MovieCreatedEventHandler` saves the current state to the `DataStore`.
 
-There you have it! We've got a fully-functional CQRS/ES application, with a console application front end, and a full event store. In the next and final part of this series we'll add some more events and commands, specifically ones that implement changes being made to an already-existing `Aggregate Root`, as well as list some drawbacks of this particular solution.
+There you have it! We've got a fully-functional CQRS/ES application, with a console application front end, and a full event store. In the [next and final part of this series](https://github.com/Chinchilla-Software-Com/CQRS/wiki/A-Beginner's-Guide-To-Implementing-CQRS-ES-Part-4:-More-Events-and-Summary) we'll add some more events and commands, specifically ones that implement changes being made to an already-existing `Aggregate Root`, as well as list some drawbacks of this particular solution.
