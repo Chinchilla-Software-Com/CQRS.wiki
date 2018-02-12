@@ -36,6 +36,8 @@ Aggregates roots represent the Command side of our application, not the query si
 * System.Data.Linq
 * System.Runtime.Serialization
 
+Your first aggregate roots will look be as follows:
+
 	using System;
 	using Cqrs.Domain;
 
