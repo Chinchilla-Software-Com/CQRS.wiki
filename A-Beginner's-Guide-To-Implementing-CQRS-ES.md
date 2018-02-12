@@ -32,7 +32,9 @@ We're going to use a simple architecture for this application, with the followin
 
 The purpose of an aggregate root is more than just holding the current values of it's properties AKA it's state. One key component of aggregates roots is to enforce business rules of the application through invariants. An invariant is a rule that must remain consistent. For example, if there was a business rule that users must validate the email address they provided is really theirs, we would be able to maintain this rule through the constraint of the Aggregate. An invariant is like validation on steroids.
 
-Aggregates roots represent the Command side of our application, not the query side, so in some cases they don't have all their properties... they may only have the properties that the business rules use.
+Aggregates roots represent the Command side of our application, not the query side, so in some cases they don't have all their properties... they may only have the properties that the business rules use. To start off, add the nuget package [CQRS.NET](https://www.nuget.org/packages/Cqrs/), at-least version 3 , and the following references from the GAC to your console project:
+* System.Data.Linq
+* System.Runtime.Serialization
 
 	using System;
 	using Cqrs.Domain;
