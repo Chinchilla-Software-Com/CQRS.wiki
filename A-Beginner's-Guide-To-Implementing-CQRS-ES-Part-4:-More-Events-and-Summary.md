@@ -2,7 +2,7 @@ _This is Part 4 of a four-part series describing how to build an application in 
 
 We've already dealt with commands and events that create new Aggregate Roots in [Part 2](https://github.com/Chinchilla-Software-Com/CQRS/wiki/A-Beginner's-Guide-To-Implementing-CQRS-ES-Part-2:-Handling-Commands-and-Events) of this series, and saw the order of execution for those events in [Part 3](https://github.com/Chinchilla-Software-Com/CQRS/wiki/A-Beginner's-Guide-To-Implementing-CQRS-ES-Part-3:-The-Commands-Interface). Now we can implement commands and events that update existing `Aggregate Roots`.
 
-# Updating an Existing Aggregate Roots
+# Updating an Existing Aggregate Root
 Let's imagine that we wish to implement an `UpdateMovieTitleCommand` that looks like this:
 
 	using System;
