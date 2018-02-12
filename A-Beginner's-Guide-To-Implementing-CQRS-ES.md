@@ -25,7 +25,7 @@ That's a lot of classes we need to build! Thankfully, there is a NuGet package o
 
 CQRS.NET implements a Command Bus, Event Bus, and interfaces which can be used to define our Commands, Events, Command Handlers, Event Handlers, Entities, and Event Store. Its GitHub repository is [here](https://github.com/Chinchilla-Software-Com/CQRS/), with complete [API Reference documentation](http://chinchilla-software-com.github.io/CQRS/wiki/docs) on it.
 
-#Aggregate Roots
+# Aggregate Roots
 We're going to use a simple architecture for this application, with the following aggregate roots:
 * **Movie**: Represents a Movie, with properties for the title, running time, and release date.
 * **Movie Review**: Represents a Review of said Movie, with properties for the review content, publication, and writer of the review. One Movie may have many Reviews, but each Review only corresponds to one Movie.
