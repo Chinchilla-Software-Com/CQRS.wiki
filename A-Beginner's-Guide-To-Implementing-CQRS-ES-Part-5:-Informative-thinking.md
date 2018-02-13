@@ -192,13 +192,18 @@ Of course, this asks the question of how do we apply the current value to the `T
 			ApplyChange(movieTitleUpdatedEvent);
 		}
 
+		private void Apply(MovieCreatedEvent movieCreatedEvent)
+		{
+			Title = movieCreatedEvent.Title;
+		}
+
 		private void Apply(MovieTitleUpdatedEvent movieTitleUpdatedEvent)
 		{
 			Title = movieTitleUpdatedEvent.Title;
 		}
 	}
 
-The `Apply()` method is called automatically, first, by the `ApplyChange` method, so the new state is immediately applied to any relevant properties, and each time, automatically, in an operation called `re-hydration`. Re-hydration is operation that replays all the changes/events, to the `Aggregate Root` by the `UnitOfWork` when you call the `UnitOfWork.Get()` method back in the command handler.
+The `Apply()` methods (One for each event that specify a `Title` value) are called automatically, first, by the `ApplyChange` method, so the new state is immediately applied to any relevant properties, and each time, automatically, in an operation called `re-hydration`. Re-hydration is operation that replays all the changes/events, to the `Aggregate Root` by the `UnitOfWork` when you call the `UnitOfWork.Get()` method back in the command handler.
 
 Because we now have more informative events, we can improve our sample application friendly user interface:
 
