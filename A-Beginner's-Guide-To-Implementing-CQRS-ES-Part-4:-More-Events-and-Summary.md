@@ -122,6 +122,8 @@ This command handler differs only slightly from the one for `CreateMovieCommand`
 Let's see the new `Movie` `Aggregate Root` class first:
 
 	using System;
+	using cdmdotnet.Logging;
+	using Cqrs.Configuration;
 	using Cqrs.Domain;
 
 	public class Movie : AggregateRoot<string>
@@ -161,6 +163,23 @@ Let's see the new `Movie` `Aggregate Root` class first:
 		{
 			MovieTitleUpdatedEvent movieTitleUpdatedEvent = new MovieTitleUpdatedEvent(Rsn, title);
 			ApplyChange(movieTitleUpdatedEvent);
+		}
+	}
+
+	public class MovieReview : AggregateRoot<string>
+	{
+		/// <summary>
+		/// The identifier of this review.
+		/// </summary>
+		public Guid Rsn
+		{
+			get { return Id; }
+			private set { Id = value; }
+		}
+
+		public MovieReview(Guid rsn)
+		{
+			Rsn = rsn;
 		}
 	}
 
