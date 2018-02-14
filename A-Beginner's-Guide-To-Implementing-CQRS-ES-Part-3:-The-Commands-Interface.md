@@ -121,6 +121,8 @@ And finally create a table in your SQL server for your Movie datastore as such:
 	ALTER TABLE [dbo].[Movies] ADD  CONSTRAINT [DF_Movies_SortingOrder]  DEFAULT ((0)) FOR [SortingOrder]
 	GO
 
+Locate the file `EventStoreTable-SqlServer.sql` in the tools folder of your project and execute that on your database as well.
+
 # User Friendly Interface
 There is only one final step to make this console app a little more helpful though... something that isn't A CQRS based concern, just good user feedback... letting the user know the operation has completed. We'll do this in a CQRS manner though utilising a second `Event Handler` as follows:
 
