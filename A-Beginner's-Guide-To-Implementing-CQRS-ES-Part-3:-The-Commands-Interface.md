@@ -80,6 +80,25 @@ With this runtime in place, we are ready to add a little logic:
 
 This simple console application presents a help menu, allows you to add a new movie asking for the `name` and `duration` of a movie to add to the database and to exit the program. Looking at the `Add Movie` operation, the beginning collects information from the 'user' about the movie to add. We can skip over this logic as it's just sample code and go straight to the final two lines of code where we obtain a reference to the [command publisher](https://chinchilla-software-com.github.io/CQRS/wiki/docs/api/html/wiki/docs/api/2.2/html/Cqrs.Commands.ICommandPublisher-1.html) in-order to issue the command, this is done with the `Publish()` method. The final line is a single call to that `Publish()` method providing it with the command we created previously. Those two lines of code is now all that is needed to have a fully-functional CQRS system!
 
+Finally to run the console application there are 3 updates to make to your app.config file:
+
+	<configSections>
+		<section name="entityFramework"
+			type="System.Data.Entity.Internal.ConfigFile.EntityFrameworkSection, EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+			requirePermission="false"/>
+		<section name="LoggerSettings" type="cdmdotnet.Logging.Configuration.LoggerSettingsConfigurationSection, cdmdotnet.Logging"/>
+	</configSections>
+	<LoggerSettings EnableInfo="true" EnableProgress="true" EnableSensitive="false" EnableDebug="false" EnableWarning="true" EnableError="true"
+		EnableFatalError="true" EnableThreadedLogging="true" ModuleName="MyCompany" Instance="MyApplication" EnvironmentInstance="Server1" Environment="Production"
+		EnableThreadedLoggingOutput="true" UseApplicationInsightTelemetryHelper="false" UsePerformanceCounters="false"
+		SqlDatabaseLogsConnectionStringName="SqlDatabaseLogs.Local" SqlDatabaseTableName="Logs"/>
+
+For now we don't log to SQL server, so don't worry about that for now. Also add a connection string making any modifications necessary for your local machine.
+
+	<add name="MoviesDataStore"
+		connectionString="Data Source=localhost;Initial Catalog=Movies;Integrated Security=True;MultipleActiveResultSets=True;App=Sample CQRS Movie Ppp."
+		providerName="System.Data.SqlClient"/>
+
 # User Friendly Interface
 There is only one final step to make this console app a little more helpful though... something that isn't A CQRS based concern, just good user feedback... letting the user know the operation has completed. We'll do this in a CQRS manner though utilising a second `Event Handler` as follows:
 
