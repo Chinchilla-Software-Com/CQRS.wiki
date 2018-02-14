@@ -95,9 +95,14 @@ Finally to run the console application there are a few updates to make to your a
 
 For now we don't log to SQL server, so don't worry about that for now. Also add a connection string making any modifications necessary for your local machine.
 
-	<add name="MoviesDataStore"
-		connectionString="Data Source=localhost;Initial Catalog=Movies;Integrated Security=True;MultipleActiveResultSets=True;App=Sample CQRS Movie Ppp."
-		providerName="System.Data.SqlClient"/>
+	<connectionStrings>
+		<add name="MoviesDataStore"
+			connectionString="Data Source=localhost;Initial Catalog=Movies;Integrated Security=True;MultipleActiveResultSets=True;App=Sample CQRS Movie App."
+			providerName="System.Data.SqlClient"/>
+		<add name="EventStore"
+			connectionString="Data Source=localhost;Initial Catalog=Movies;Integrated Security=True;MultipleActiveResultSets=True;Connect Timeout=30;Application Name=Sample CQRS Movie App Event Store;"
+			providerName="System.Data.SqlClient"/>
+	</connectionStrings>
 
 And finally create a table in your SQL server for your Movie datastore as such:
 
