@@ -126,7 +126,6 @@ From this model, we can create Entities that look like this:
 		public int RunningTimeMinutes { get; set; }
 
 		[DataMember]
-		[Column]
 		public List<MovieReviewEntity> Reviews { get; set; }
 
 		public MovieEntity()
