@@ -160,15 +160,11 @@ The corresponding event will look like this:
 		#endregion
 
 		[DataMember]
-		public string OriginalTitle { get; set; }
-
-		[DataMember]
 		public string Title { get; set; }
 
-		public MovieTitleUpdatedEvent(Guid rsn, string originalTitle, string title)
+		public MovieTitleUpdatedEvent(Guid rsn, string title)
 		{
 			Rsn = rsn;
-			OriginalTitle = originalTitle;
 			Title = title;
 		}
 	}
