@@ -8,35 +8,30 @@ Let's imagine that we wish to implement an `UpdateMovieTitleCommand` that looks 
 	using System;
 	using System.Collections.Generic;
 	using System.Runtime.Serialization;
+	using Cqrs.Commands;
 	using Cqrs.Domain;
-	using Cqrs.Events;
-	using Cqrs.Messages;
 
-	public class MovieTitleUpdatedEvent : IEventWithIdentity<string>
+	[Serializable]
+	[DataContract]
+	public class UpdateMovieTitleCommand : ICommandWithIdentity<string>
 	{
-		#region Implementation of IEvent
+		#region Implementation of ICommand
 
 		/// <summary>
-		/// The Id of the <see cref="IEvent{TAuthenticationToken}" /> itself, not the object that was created. This helps identify one event from another if two are sent with the same information.
+		/// The Id of the <see cref="ICommand{TAuthenticationToken}" /> itself, not the object being create. This helps identify one command from another if two are sent with the same information.
 		/// </summary>
 		[DataMember]
 		public Guid Id { get; set; }
 
 		/// <summary>
-		/// The version number the <see cref="AggregateRoot{TAuthenticationToken}">aggregate root</see> shifted to as a result of the request.
+		/// The version number you expect this command to shift the <see cref="AggregateRoot{TAuthenticationToken}">aggregate root</see> to. I.E. +1 from what you know it's current version to be.
 		/// </summary>
 		[DataMember]
-		public int Version { get; set; }
-
-		/// <summary>
-		/// The time the event was generated. Application of the event may happen at a different time.
-		/// </summary>
-		[DataMember]
-		public DateTimeOffset TimeStamp { get; set; }
+		public int ExpectedVersion { get; set; }
 
 		#endregion
 
-		#region Implementation of IMessageWithAuthenticationToken<Guid>
+		#region Implementation of IMessageWithAuthenticationToken<string>
 
 		/// <summary>
 		/// The authentication token used to identify the requester.
@@ -57,21 +52,19 @@ Let's imagine that we wish to implement an `UpdateMovieTitleCommand` that looks 
 		/// <summary>
 		/// The originating framework this message was sent from.
 		/// </summary>
-		[DataMember]
 		public string OriginatingFramework { get; set; }
 
 		/// <summary>
-		/// The frameworks this <see cref="IMessage"/> has been delivered to/sent via already.
+		/// The frameworks this <see cref="T:Cqrs.Messages.IMessage"/> has been delivered to/sent via already.
 		/// </summary>
-		[DataMember]
 		public IEnumerable<string> Frameworks { get; set; }
 
 		#endregion
 
-		#region Implementation of IEventWithIdentity
+		#region Implementation of ICommandWithIdentity
 
 		/// <summary>
-		/// The Rsn of the <see cref="AggregateRoot{TAuthenticationToken}">aggregate root</see> create.
+		/// The Rsn of the <see cref="AggregateRoot{TAuthenticationToken}">aggregate root</see> being created.
 		/// </summary>
 		[DataMember]
 		public Guid Rsn { get; set; }
@@ -81,8 +74,9 @@ Let's imagine that we wish to implement an `UpdateMovieTitleCommand` that looks 
 		[DataMember]
 		public string Title { get; set; }
 
-		public MovieTitleUpdatedEvent(Guid rsn, string title)
+		public UpdateMovieTitleCommand(Guid rsn, string title)
 		{
+			Id = Guid.NewGuid();
 			Rsn = rsn;
 			Title = title;
 		}
