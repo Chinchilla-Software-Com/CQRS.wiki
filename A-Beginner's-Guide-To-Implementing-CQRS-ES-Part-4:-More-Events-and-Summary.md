@@ -84,6 +84,95 @@ Let's imagine that we wish to implement an `UpdateMovieTitleCommand` that looks 
 
 Note that this class is the same as the `CreateMovieCommand` with the one exception that the identifier (`Rsn`) is required. Any command that operates on an already-existing `Aggregate Root` needs to provide the identifer.
 
+The corresponding event will look like this:
+
+	using System;
+	using System.Collections.Generic;
+	using System.Runtime.Serialization;
+	using Cqrs.Domain;
+	using Cqrs.Events;
+	using Cqrs.Messages;
+
+	public class MovieTitleUpdatedEvent : IEventWithIdentity<string>
+	{
+		#region Implementation of IEvent
+
+		/// <summary>
+		/// The Id of the <see cref="IEvent{TAuthenticationToken}" /> itself, not the object that was created. This helps identify one event from another if two are sent with the same information.
+		/// </summary>
+		[DataMember]
+		public Guid Id { get; set; }
+
+		/// <summary>
+		/// The version number the <see cref="AggregateRoot{TAuthenticationToken}">aggregate root</see> shifted to as a result of the request.
+		/// </summary>
+		[DataMember]
+		public int Version { get; set; }
+
+		/// <summary>
+		/// The time the event was generated. Application of the event may happen at a different time.
+		/// </summary>
+		[DataMember]
+		public DateTimeOffset TimeStamp { get; set; }
+
+		#endregion
+
+		#region Implementation of IMessageWithAuthenticationToken<Guid>
+
+		/// <summary>
+		/// The authentication token used to identify the requester.
+		/// </summary>
+		[DataMember]
+		public string AuthenticationToken { get; set; }
+
+		#endregion
+
+		#region Implementation of IMessage
+
+		/// <summary>
+		/// The correlation id used to group together events and notifications.
+		/// </summary>
+		[DataMember]
+		public Guid CorrelationId { get; set; }
+
+		/// <summary>
+		/// The originating framework this message was sent from.
+		/// </summary>
+		[DataMember]
+		public string OriginatingFramework { get; set; }
+
+		/// <summary>
+		/// The frameworks this <see cref="IMessage"/> has been delivered to/sent via already.
+		/// </summary>
+		[DataMember]
+		public IEnumerable<string> Frameworks { get; set; }
+
+		#endregion
+
+		#region Implementation of IEventWithIdentity
+
+		/// <summary>
+		/// The Rsn of the <see cref="AggregateRoot{TAuthenticationToken}">aggregate root</see> create.
+		/// </summary>
+		[DataMember]
+		public Guid Rsn { get; set; }
+
+		#endregion
+
+		[DataMember]
+		public string OriginalTitle { get; set; }
+
+		[DataMember]
+		public string Title { get; set; }
+
+		public MovieTitleUpdatedEvent(Guid rsn, string originalTitle, string title)
+		{
+			Rsn = rsn;
+			OriginalTitle = originalTitle;
+			Title = title;
+		}
+	}
+
 Now, let's implement the corresponding command handler:
 
 	using Cqrs.Commands;
