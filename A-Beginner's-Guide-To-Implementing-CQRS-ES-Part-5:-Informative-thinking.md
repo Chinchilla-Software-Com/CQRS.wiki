@@ -3,7 +3,7 @@ _This is Part 5 of a series describing how to build an application in .NET using
 We've already dealt with commands and events that create new and update existing `Aggregate Roots` in [Part 2](https://github.com/Chinchilla-Software-Com/CQRS/wiki/A-Beginner's-Guide-To-Implementing-CQRS-ES-Part-2:-Handling-Commands-and-Events) and [Part 4](https://github.com/Chinchilla-Software-Com/CQRS/wiki/A-Beginner's-Guide-To-Implementing-CQRS-ES-Part-4:-More-Events-and-Summary) of this series. Now we can look at more informative events.
 
 # Adding Further Information to Update Events
-Let's imagine that we want to know _if_ the title was actually changed or not, to do so we need a more informative  `UpdateMovieTitleCommand` that looks like this:
+Let's imagine that we want to know _if_ the title was actually changed or not, to do so we need a more informative  `MovieTitleUpdatedEvent` that looks like this:
 
 	using System;
 	using System.Collections.Generic;
