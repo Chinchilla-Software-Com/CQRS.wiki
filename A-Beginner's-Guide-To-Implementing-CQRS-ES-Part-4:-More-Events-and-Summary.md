@@ -268,6 +268,7 @@ Of course, if you want this level of detail, you have to modify your event handl
 
 	using System.Configuration;
 	using System.Data.Linq;
+	using System.Linq;
 	using System.Transactions;
 	using Cqrs.Events;
 
