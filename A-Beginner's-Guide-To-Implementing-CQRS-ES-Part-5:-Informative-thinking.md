@@ -228,3 +228,5 @@ Because we now have more informative events, we can improve our sample applicati
 # An Important Note
 It is important to note that we didn't change the name of the property `Title` on the event to something like `NewTitle`. The reason for this is that all your previously stored event in your `EventStore` wouldn't have a property called `NewTitle` so during `re-hydration` there would be no information to set. This choice not to rename the event property is also the reason we don't have to update the `UpdateMovieEntityEventHandler` class.
 This leeds specifically into one of the more advanced concepts of an event sourced application... event versioning. That is a topic we'll leave for a later date as there are multiple ways to handle that.
+
+The next article takes a deeper step, [moving from the console to the web](https://github.com/Chinchilla-Software-Com/CQRS/wiki/A-Beginner's-Guide-To-Implementing-CQRS-ES-Part-6:-Moving-from-the-console-to-the-web.).
