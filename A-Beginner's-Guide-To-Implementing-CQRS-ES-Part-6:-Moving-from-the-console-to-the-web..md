@@ -23,6 +23,51 @@ Update our web.config to match our app.config paying attention to the following 
 * add `connectionStrings`
 * add `entityFramework`
 
+Update the `Global.asax.cs` as follows:
+
+	using System;
+	using System.Web;
+	using System.Web.Http;
+	using System.Web.Mvc;
+	using System.Web.Optimization;
+	using System.Web.Routing;
+	using cdmdotnet.Logging;
+	using Cqrs.Configuration;
+	using Newtonsoft.Json;
+	using Newtonsoft.Json.Serialization;
+
+	public class MvcApplication : HttpApplication
+	{
+		private SampleRuntime<string, CreateMovieCommandHandler> SampleRuntime { get; set; }
+
+		protected void Application_Start()
+		{
+			SampleRuntime = new SqlSampleRuntime<string, CreateMovieCommandHandler>();
+			AreaRegistration.RegisterAllAreas();
+			FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
+			RouteConfig.RegisterRoutes(RouteTable.Routes);
+			BundleConfig.RegisterBundles(BundleTable.Bundles);
+
+			var formatter = GlobalConfiguration.Configuration.Formatters.JsonFormatter;
+			formatter.SerializerSettings = new JsonSerializerSettings
+			{
+				Formatting = Formatting.Indented,
+				TypeNameHandling = TypeNameHandling.Objects,
+				ContractResolver = new CamelCasePropertyNamesContractResolver()
+			};
+		}
+
+		protected void Application_BeginRequest(object sender, EventArgs e)
+		{
+			Cqrs.Configuration.DependencyResolver.Current.Resolve<ICorrelationIdHelper>().SetCorrelationId(Guid.NewGuid());
+		}
+
+		protected void Application_End(object sender, EventArgs e)
+		{
+			SampleRuntime.Dispose();
+		}
+	}
+
 # Added MVC controllers and views
 We now add a little basic UI in the form of a blank controller as follows
 
