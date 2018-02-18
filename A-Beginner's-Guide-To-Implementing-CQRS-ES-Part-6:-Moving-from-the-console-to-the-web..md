@@ -225,3 +225,27 @@ This adds very basic UI logic utilising JQuery to make calls to the newly create
 # Real-time events.
 
 The final modification to this would be to add real-time events into the application. We'll do this via SignalR.
+
+Add the following nuget packages:
+add nuget
+* Microsoft.AspNet.SignalR.JS
+* Microsoft.AspNet.SignalR
+
+Add a startup class as follows:
+
+	using Microsoft.Owin;
+
+	[assembly: OwinStartup(typeof(Intro.Web.SignalR))]
+
+	namespace Intro.Web
+	{
+		using Owin;
+
+		public class SignalR
+		{
+			public void Configuration(IAppBuilder app)
+			{
+				app.MapSignalR();
+			}
+		}
+	}
