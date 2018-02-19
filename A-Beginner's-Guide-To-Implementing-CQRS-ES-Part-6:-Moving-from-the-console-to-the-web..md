@@ -178,7 +178,7 @@ And update our `movies.js` javascript file as follows:
 	var getAllMovies = function () {
 		$.get("/Movies/GetAllMovies")
 			.then(function (data) {
-				var newTable = $("<table id='movieTable'><thead><tr><th>Title</<th><th>Running Time</<th></tr></thead><tbody id='movieTBody'></tbody></table>");
+				var newTable = $("<table id='movieTable' width='100%'><thead><tr><th>Title</<th><th>Running Time</<th></tr></thead><tbody id='movieTBody'></tbody></table>");
 				$("#myMovies").html("").append(newTable);
 				var movieTBody = $("#movieTBody");
 				$(data).each(function (index, item) {
@@ -322,7 +322,7 @@ Note the addition of SignalR scripts. Then update the `movie.js` file as follows
 	var getAllMovies = function () {
 		$.get("/Movies/GetAllMovies")
 			.then(function (data) {
-				var newTable = $("<table id='movieTable'><thead><tr><th>Title</<th><th>Running Time</<th></tr></thead><tbody id='movieTBody'></tbody></table>");
+				var newTable = $("<table id='movieTable' width='100%'><thead><tr><th>Title</<th><th>Running Time</<th></tr></thead><tbody id='movieTBody'></tbody></table>");
 				$("#myMovies").html("").append(newTable);
 				var movieTBody = $("#movieTBody");
 				$(data).each(function (index, item) {
