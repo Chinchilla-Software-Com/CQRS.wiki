@@ -284,9 +284,6 @@ Update the global.asax.cs file as follows:
 
 		protected void Application_BeginRequest(object sender, EventArgs e)
 		{
-			new BusRegistrar(Cqrs.Configuration.DependencyResolver.Current)
-				.Register(typeof(GlobalEventToHubProxy<>));
-
 			Cqrs.Configuration.DependencyResolver.Current.Resolve<ICorrelationIdHelper>().SetCorrelationId(Guid.NewGuid());
 		}
 
@@ -295,6 +292,8 @@ Update the global.asax.cs file as follows:
 			SampleRuntime.Dispose();
 		}
 	}
+
+The main addition here is a call to manually register an instance of the `GlobalEventToHubProxy` via the `RegisterGlobalEventHandler` method. This will automatically respond to all events published. 
 
 Update the `Index.cshtml` view as follows:
 
