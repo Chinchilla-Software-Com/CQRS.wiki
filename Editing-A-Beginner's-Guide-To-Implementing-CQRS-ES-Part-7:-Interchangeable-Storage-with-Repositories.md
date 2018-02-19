@@ -155,8 +155,6 @@ Update the console as follows:
 
 		private static IQueryFactory QueryFactory { get; set; }
 
-		private static MovieEntityRepository MovieEntityRepository { get; set; }
-
 		public static void Main()
 		{
 			SampleRuntime<string, CreateMovieCommandHandler>.CustomResolver = (resolver, type) =>
@@ -176,7 +174,6 @@ Update the console as follows:
 			{
 				CommandPublisher = DependencyResolver.Current.Resolve<ICommandPublisher<string>>();
 				QueryFactory = DependencyResolver.Current.Resolve<IQueryFactory>();
-				MovieEntityRepository = DependencyResolver.Current.Resolve<MovieEntityRepository>();
 				string command = "Help";
 				while (HandleUserEntry(command))
 				{
@@ -246,7 +243,8 @@ Update the console as follows:
 					ICollectionResultQuery<MovieQueryStrategy, MovieEntity> query = QueryFactory.CreateNewCollectionResultQuery<MovieQueryStrategy, MovieEntity>();
 
 					// Get resulting data
-					ICollectionResultQuery<MovieQueryStrategy, MovieEntity> data = MovieEntityRepository.Retrieve(query);
+					var movieEntityRepository = DependencyResolver.Current.Resolve<MovieEntityRepository>();
+					ICollectionResultQuery<MovieQueryStrategy, MovieEntity> data = movieEntityRepository.Retrieve(query);
 
 					int index = 1;
 					Movies = data.Result.ToDictionary(movie => index++);
@@ -287,13 +285,10 @@ Update the controller as follows:
 
 		private static IQueryFactory QueryFactory { get; set; }
 
-		private static MovieEntityRepository MovieEntityRepository { get; set; }
-
 		static MoviesController()
 		{
 			CommandPublisher = Cqrs.Configuration.DependencyResolver.Current.Resolve<ICommandPublisher<string>>();
 			QueryFactory = Cqrs.Configuration.DependencyResolver.Current.Resolve<IQueryFactory>();
-			MovieEntityRepository = Cqrs.Configuration.DependencyResolver.Current.Resolve<MovieEntityRepository>();
 		}
 
         public ActionResult Index()
@@ -307,7 +302,8 @@ Update the controller as follows:
 			ICollectionResultQuery<MovieQueryStrategy, MovieEntity> query = QueryFactory.CreateNewCollectionResultQuery<MovieQueryStrategy, MovieEntity>();
 
 			// Get resulting data
-			ICollectionResultQuery<MovieQueryStrategy, MovieEntity> data = MovieEntityRepository.Retrieve(query);
+			var movieEntityRepository = Cqrs.Configuration.DependencyResolver.Current.Resolve<MovieEntityRepository>();
+			ICollectionResultQuery<MovieQueryStrategy, MovieEntity> data = movieEntityRepository.Retrieve(query);
 
 			return Json(data.Result, JsonRequestBehavior.AllowGet);
 		}
