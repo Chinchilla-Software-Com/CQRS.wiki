@@ -68,6 +68,8 @@ Update the `Global.asax.cs` as follows:
 		}
 	}
 
+Simply put this adds the sample runtime to the website. The only new concept here is the content of the `Application_BeginRequest` method. One of the great feature of CQRS.NET is that it will correlate/group together all events that are triggered/raised as a result a single command. With this feature you can see EVERYTHING that happens as a result of sending a command. A great tool to have while debugging. The call to `SetCorrelationId` is what does this for us.
+
 # Added MVC controllers and views
 We now add a little basic UI in the form of a blank controller as follows
 
@@ -77,8 +79,6 @@ We now add a little basic UI in the form of a blank controller as follows
 	
 	public class MoviesController : Controller
     {
- 		private static IDictionary<int, MovieEntity> Movies { get; set; }
-
 		private static ICommandPublisher<string> CommandPublisher { get; set; }
 
 		static MoviesController()
@@ -99,7 +99,7 @@ Add a new view `Views/Movies/Index` as follows:
 	}
 
 	@section scripts {
-		<script type="text/javascript" src="/Scripts/movies.js"></script>
+		<script type="text/javascript" src="~/Scripts/movies.js"></script>
 	}
 
 	<div class="jumbotron">
@@ -222,30 +222,171 @@ And update our `movies.js` javascript file as follows:
 
 This adds very basic UI logic utilising JQuery to make calls to the newly created MVC controller that has the same logic as our console application.
 
+Here you'll see that after each call to the API we are reloading the movies. This is a guaranteed call to make though once we move into a asynchronous environment. A better way to handle this will be in a similar way to how we handled feedback in the console... as a result of an event. With that in-mind, lets move to SignalR as a mechanism to send feedback down tot he browser.
+
 # Real-time events.
 
 The final modification to this would be to add real-time events into the application. We'll do this via SignalR.
 
 Add the following nuget packages:
-add nuget
+* Cqrs.WebApi
 * Microsoft.AspNet.SignalR.JS
 * Microsoft.AspNet.SignalR
 
-Add a startup class as follows:
+Update the global.asax.cs file as follows:
 
-	using Microsoft.Owin;
+	using System;
+	using System.Web;
+	using System.Web.Http;
+	using System.Web.Mvc;
+	using System.Web.Optimization;
+	using System.Web.Routing;
+	using cdmdotnet.Logging;
+	using cdmdotnet.StateManagement;
+	using Cqrs.Authentication;
+	using Cqrs.Bus;
+	using Cqrs.Configuration;
+	using Cqrs.Events;
+	using Cqrs.WebApi.Events.Handlers;
+	using Cqrs.WebApi.SignalR.Hubs;
+	using Newtonsoft.Json;
+	using Newtonsoft.Json.Serialization;
 
-	[assembly: OwinStartup(typeof(Intro.Web.SignalR))]
-
-	namespace Intro.Web
+	public class MvcApplication : HttpApplication
 	{
-		using Owin;
+		private SampleRuntime<string, CreateMovieCommandHandler> SampleRuntime { get; set; }
 
-		public class SignalR
+		protected void Application_Start()
 		{
-			public void Configuration(IAppBuilder app)
+			SampleRuntime = new SqlSampleRuntime<string, CreateMovieCommandHandler>();
+			AreaRegistration.RegisterAllAreas();
+			FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
+			RouteConfig.RegisterRoutes(RouteTable.Routes);
+			BundleConfig.RegisterBundles(BundleTable.Bundles);
+
+			var formatter = GlobalConfiguration.Configuration.Formatters.JsonFormatter;
+			formatter.SerializerSettings = new JsonSerializerSettings
 			{
-				app.MapSignalR();
-			}
+				Formatting = Formatting.Indented,
+				TypeNameHandling = TypeNameHandling.Objects,
+				ContractResolver = new CamelCasePropertyNamesContractResolver()
+			};
+
+			var eventHandlerRegistrar = Cqrs.Configuration.DependencyResolver.Current.Resolve<IEventHandlerRegistrar>();
+			var proxy = new GlobalEventToHubProxy<string>
+			(
+				Cqrs.Configuration.DependencyResolver.Current.Resolve<ILogger>(),
+				new NotificationHub(Cqrs.Configuration.DependencyResolver.Current.Resolve<ILogger>(), Cqrs.Configuration.DependencyResolver.Current.Resolve<ICorrelationIdHelper>()),
+				new AuthenticationTokenHelper<string>(Cqrs.Configuration.DependencyResolver.Current.Resolve<IContextItemCollectionFactory>())
+			);
+			eventHandlerRegistrar.RegisterGlobalEventHandler<IEvent<string>>(proxy.Handle, false);
+		}
+
+		protected void Application_BeginRequest(object sender, EventArgs e)
+		{
+			new BusRegistrar(Cqrs.Configuration.DependencyResolver.Current)
+				.Register(typeof(GlobalEventToHubProxy<>));
+
+			Cqrs.Configuration.DependencyResolver.Current.Resolve<ICorrelationIdHelper>().SetCorrelationId(Guid.NewGuid());
+		}
+
+		protected void Application_End(object sender, EventArgs e)
+		{
+			SampleRuntime.Dispose();
 		}
 	}
+
+Update the `Index.cshtml` view as follows:
+
+	@{
+		ViewBag.Title = "Movies";
+	}
+
+	@section scripts {
+		<script type="text/javascript" src="~/Scripts/movies.js"></script>
+		<!--Reference the SignalR library. -->
+		<script src="~/Scripts/jquery.signalR-2.2.2.min.js"></script>
+		<!--Reference the autogenerated SignalR hub script. -->
+		<script src="~/signalr/hubs"></script>
+	}
+
+	<div class="jumbotron">
+		<h1>My Movies</h1>
+	</div>
+
+	<div id="myMovies">
+
+	</div>
+
+Note the addition of SignalR scripts. Then update the `movie.js` file as follows:
+
+	var getAllMovies = function () {
+		$.get("/Movies/GetAllMovies")
+			.then(function (data) {
+				var newTable = $("<table id='movieTable'><thead><tr><th>Title</<th><th>Running Time</<th></tr></thead><tbody id='movieTBody'></tbody></table>");
+				$("#myMovies").html("").append(newTable);
+				var movieTBody = $("#movieTBody");
+				$(data).each(function (index, item) {
+					movieTBody.append("<tr><td><a href='javascript:renameMovie(\"" + item.Rsn + "\")'>" + item.Title + "</a></td><td>" + item.RunningTimeMinutes + "</td></tr>");
+				});
+				newTable.append("<tfoot><tr><td colspan='2'><a href='javascript:addMovie()'>Add a new movie</a></td></tr><tfoot>");
+			});
+	};
+
+	var renameMovie = function(rsn) {
+		var newTitle = window.prompt("Enter new movie title");
+		if (newTitle == null)
+			return;
+		$.ajax({
+			url: "/Movies/RenameMovie/" + rsn.replace(/-/gi, ""),
+			data: { "newTitle": newTitle },
+			type: 'POST'
+		});
+	}
+
+	var addMovie = function () {
+		var title = window.prompt("Enter the title for a new movie.");
+		if (title == null)
+			return;
+		var durationValue = window.prompt("Enter the duration (how long) in minutes, the new movie runs for.");
+		if (durationValue == null)
+			return;
+		var duration = parseInt(durationValue);
+		$.ajax({
+			url: "/Movies/AddMovie",
+			data: { "title": title, "duration": duration },
+			type: 'POST'
+		});
+	}
+
+	$(function () {
+		getAllMovies();
+	});
+
+	$(function () {
+		var eventHandlers =
+		{
+			"Intro.MovieCreatedEvent": function(eventData) {
+				getAllMovies();
+			},
+			"Intro.MovieTitleUpdatedEvent": function(eventData) {
+				getAllMovies();
+			}
+		};
+
+		// Reference the auto-generated proxy for the hub.  
+		var notifications = $.connection.notificationHub;
+		// Create a function that the hub can call back to display messages.
+		notifications.client.notifyEvent = function (event) {
+			eventHandlers[event.Type](event.Data);
+		};
+		$.connection.hub.qs = { "X-Token" : "SampleUser"}
+		$.connection.hub.start();
+	});
+	// This optional function html-encodes messages for display in the page.
+	function htmlEncode(value) {
+		var encodedValue = $('<div />').text(value).html();
+		return encodedValue;
+	}
+
+Here you will see we've added some function to respond to our events... although they simply reload the data, you could do anything you want to with the data passed in. We've also removed the manual calls to `getAllMovies()` that we previously added. The final step to make this all work is to decorate our events indicating we want to send them to the browser... not all events will want to be sent to the user after all. Add the `NotifyEveryoneEvent` attribute to both the `MovieTitleUpdatedEvent` and `MovieCreatedEvent` events.
