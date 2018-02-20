@@ -234,6 +234,32 @@ This adds very basic UI logic utilising JQuery to make calls to the newly create
 
 Here you'll see that after each call to the API we are reloading the movies. This is NOT a guaranteed call to make though once we move into a asynchronous environment. A better way to handle this will be in a similar way to how we handled feedback in the console... as a result of an event. With that in-mind, lets move to SignalR as a mechanism to send feedback down to the browser.
 
+Finally add a new route for our update API calls as follows:
+
+	using System;
+	using System.Web.Mvc;
+	using System.Web.Routing;
+
+	public class RouteConfig
+	{
+		public static void RegisterRoutes(RouteCollection routes)
+		{
+			routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
+
+			routes.MapRoute(
+				name: "Cqrs",
+				url: "{controller}/{action}/{rsn}",
+				defaults: new { controller = "Home", action = "Index", id = Guid.Empty }
+			);
+
+			routes.MapRoute(
+				name: "Default",
+				url: "{controller}/{action}/{id}",
+				defaults: new { controller = "Home", action = "Index", id = UrlParameter.Optional }
+			);
+		}
+	}
+
 # Real-time events.
 
 The final modification to this would be to add real-time events into the application. We'll do this via SignalR.
