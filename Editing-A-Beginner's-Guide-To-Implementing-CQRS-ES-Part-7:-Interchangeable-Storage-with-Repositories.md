@@ -70,7 +70,7 @@ Let's look at the matching `query strategy builder`:
 
 			return query.Where
 			(
-				descriptor => descriptor.Rsn == rsn
+				movie => movie.Rsn == rsn
 			);
 		}
 
@@ -81,7 +81,7 @@ Let's look at the matching `query strategy builder`:
 
 			return query.Where
 			(
-				descriptor => descriptor.Ratings.Contains("G", "PG", "M", "R13")
+				movie => movie.Ratings.Contains("G", "PG", "M", "R13")
 			);
 		}
 		*/
