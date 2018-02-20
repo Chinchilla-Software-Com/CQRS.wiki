@@ -426,4 +426,4 @@ Note the addition of SignalR scripts. Then update the `movie.js` file as follows
 
 Here you will see we've added some function to respond to our events... although they simply reload the data, you could do anything you want to with the data passed in. We've also removed the manual calls to `getAllMovies()` that we previously added. The final step to make this all work is to decorate our events indicating we want to send them to the browser... not all events will want to be sent to the user after all. Add the `NotifyEveryoneEvent` attribute to both the `MovieTitleUpdatedEvent` and `MovieCreatedEvent` events.
 
-The next article takes a deeper step, [interchangeable storage](https://github.com/Chinchilla-Software-Com/CQRS/wiki/A-Beginner's-Guide-To-Implementing-CQRS-ES-Part-7:-Interchangeable-Storage-with-Repositories).
+The next article takes a deeper step, [interchangeable storage](https://github.com/Chinchilla-Software-Com/CQRS/wiki/Editing-A-Beginner's-Guide-To-Implementing-CQRS-ES-Part-7:-Interchangeable-Storage-with-Repositories).
