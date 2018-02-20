@@ -16,6 +16,7 @@ Followed by the following `GAC references`:
 * `System.Web.Http`
 * `System.Web.Http.WebHost`
 * `System.Net.Http.Formatting`
+* AND Reference your console application.
 
 Update our web.config to match our app.config paying attention to the following sections:
 * add `configSections`
