@@ -232,7 +232,7 @@ And update our `movies.js` javascript file as follows:
 
 This adds very basic UI logic utilising JQuery to make calls to the newly created MVC controller that has the same logic as our console application.
 
-Here you'll see that after each call to the API we are reloading the movies. This is a guaranteed call to make though once we move into a asynchronous environment. A better way to handle this will be in a similar way to how we handled feedback in the console... as a result of an event. With that in-mind, lets move to SignalR as a mechanism to send feedback down tot he browser.
+Here you'll see that after each call to the API we are reloading the movies. This is NOT a guaranteed call to make though once we move into a asynchronous environment. A better way to handle this will be in a similar way to how we handled feedback in the console... as a result of an event. With that in-mind, lets move to SignalR as a mechanism to send feedback down tot he browser.
 
 # Real-time events.
 
