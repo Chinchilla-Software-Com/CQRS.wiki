@@ -249,7 +249,7 @@ Finally add a new route for our update API calls as follows in file `App_Start/R
 			routes.MapRoute(
 				name: "Cqrs",
 				url: "{controller}/{action}/{rsn}",
-				defaults: new { controller = "Home", action = "Index", id = Guid.Empty }
+				defaults: new { controller = "Home", action = "Index", rsn = Guid.Empty }
 			);
 
 			routes.MapRoute(
