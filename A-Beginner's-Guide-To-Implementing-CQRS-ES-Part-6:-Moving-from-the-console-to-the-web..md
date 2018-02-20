@@ -10,6 +10,7 @@ Let's imagine that we want to provide the same functionality in a website. First
 Next we add the following `nuget packages`:
 * `Cqrs.NET`
 * `EntityFramework`
+
 Followed by the following `GAC references`:
 * `System.Data.Linq`
 * `System.Web.Http`
