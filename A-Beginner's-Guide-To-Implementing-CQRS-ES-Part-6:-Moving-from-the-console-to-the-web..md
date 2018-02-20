@@ -114,10 +114,16 @@ Add a new view `Views/Movies/Index` as follows:
 Add a new, empty javascript file `Scripts/movies.js`. This doesn't need any content just yet.
 
 Finally update the menu in `Views/Shared/_Layout.cshtml` as follows:
+`
+<!-- html -->
 	<li>@Html.ActionLink("Home", "Index", "Home")</li>
+
 	<li>@Html.ActionLink("Movies", "Index", "Movies")</li>
+
 	<li>@Html.ActionLink("About", "About", "Home")</li>
+
 	<li>@Html.ActionLink("Contact", "Contact", "Home")</li>
+`
 
 At this point you will have a blank view accessible from the main menu at the top of the page.
 
