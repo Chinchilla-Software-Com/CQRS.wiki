@@ -72,6 +72,8 @@ Update the `Global.asax.cs` as follows:
 
 Simply put this adds the sample runtime to the website. The only new concept here is the content of the `Application_BeginRequest` method. One of the great feature of CQRS.NET is that it will correlate/group together all events that are triggered/raised as a result a single command. With this feature you can see EVERYTHING that happens as a result of sending a command. A great tool to have while debugging. The call to `SetCorrelationId` is what does this for us.
 
+*Note* Make sure you don't remove the namespace from the `Global.asax.cs` file or you MVC application won't load.
+
 # Added MVC controllers and views
 We now add a little basic UI in the form of a blank controller as follows
 
